@@ -1,0 +1,149 @@
+{
+  "_": "Template catalog for the EVA platform. product: factory (FAiCTORY, fixed template per type) or studio. status: production = approved in a client review; experiment = kept for reference; planned = not built yet. fit: which source content the template was designed for; the director refuses content that does not fit.",
+  "templates": [
+    {
+      "id": "vacancy-journey",
+      "product": "factory",
+      "type": "vacancy",
+      "label": "Vacature als film",
+      "status": "production",
+      "duration": [
+        45,
+        60
+      ],
+      "formats": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "sampleJob": "jobs/coolblue-teamlead-v3.json",
+      "fit": "Vacancies in logistics / delivery / warehouse (hero object = parcel, van, route). Other sectors: flag for a template variant.",
+      "description": "One continuous day in the role: hook → team → morning meeting → on route → interviews → profile → offer counted up on the desk → apply button."
+    },
+    {
+      "id": "news-map",
+      "product": "factory",
+      "type": "news",
+      "label": "Nieuws op de kaart",
+      "status": "production",
+      "duration": [
+        25,
+        40
+      ],
+      "formats": [
+        "9:16",
+        "16:9"
+      ],
+      "sampleJob": "jobs/treinreiziger-meppel-leeuwarden.json",
+      "fit": "Travel / infrastructure news that happens on a map: a closed line or road, dates, replacement routes with real stops (OpenStreetMap land + real coordinates). Needs a geo cut (tools/geomap.py).",
+      "description": "Hook on the map → calendar with the dates → push into the work → replacement routes light up stop by stop → source + brand."
+    },
+    {
+      "id": "elearn-scenario",
+      "product": "factory",
+      "type": "elearning",
+      "label": "Scenario-les",
+      "status": "production",
+      "duration": [
+        60,
+        90
+      ],
+      "formats": [
+        "16:9"
+      ],
+      "sampleJob": "jobs/havenstad-elearning-phishing.json",
+      "fit": "Micro-lessons that play out on a screen (email, portal, chat): phishing, data handling, a process in a system. The viewer is the cursor.",
+      "description": "Desk → monitor is the stage → wrong way → rewind → right way → recap on a sticky note → lesson complete."
+    },
+    {
+      "id": "vacancy-mg",
+      "product": "factory",
+      "type": "vacancy",
+      "label": "Vacature (motion graphics, oud)",
+      "status": "experiment",
+      "duration": [
+        40,
+        55
+      ],
+      "formats": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "sampleJob": "jobs/coolblue-teamlead-v2.json",
+      "fit": "Reference only.",
+      "description": "Earlier scene-by-scene version."
+    },
+    {
+      "id": "vacancy",
+      "product": "factory",
+      "type": "vacancy",
+      "label": "Vacature v1 (oud)",
+      "status": "experiment",
+      "duration": [
+        30,
+        45
+      ],
+      "formats": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "sampleJob": "jobs/havenstad-teamlead.json",
+      "fit": "Reference only.",
+      "description": "First 6-beat template."
+    },
+    {
+      "id": "listing-walkthrough",
+      "product": "factory",
+      "type": "listing",
+      "label": "Woning rondleiding",
+      "status": "planned",
+      "duration": [
+        30,
+        60
+      ],
+      "formats": [
+        "16:9",
+        "9:16"
+      ],
+      "fit": "Real-estate listings with photos and a floor plan.",
+      "description": "Planned: map fly-in → façade → rooms in visit order → floor plan → key facts → contact."
+    },
+    {
+      "id": "geo-answer",
+      "product": "factory",
+      "type": "faq",
+      "label": "GEO-antwoord",
+      "status": "planned",
+      "duration": [
+        15,
+        40
+      ],
+      "formats": [
+        "9:16",
+        "1:1"
+      ],
+      "fit": "One question, one answer from the client's own page.",
+      "description": "Planned: answer first, 2–3 supporting points, source + brand."
+    },
+    {
+      "id": "studio-custom",
+      "product": "studio",
+      "type": "explainer",
+      "label": "Studio explainer",
+      "status": "production",
+      "duration": [
+        60,
+        90
+      ],
+      "formats": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "fit": "Custom explainers from a brief; concept → script → beat sheet → storyboard → render, built per project on the film kit.",
+      "description": "Problem → solution → how it works → benefits → CTA, one continuous world, characters only where the story has a person."
+    }
+  ]
+}

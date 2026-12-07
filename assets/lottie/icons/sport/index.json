@@ -1,0 +1,62 @@
+[
+ {
+  "name": "01.Baseball",
+  "file": "01_baseball.json",
+  "frames": 101,
+  "unknown": []
+ },
+ {
+  "name": "02.Basketball",
+  "file": "02_basketball.json",
+  "frames": 101,
+  "unknown": []
+ },
+ {
+  "name": "03.Cup",
+  "file": "03_cup.json",
+  "frames": 119,
+  "unknown": []
+ },
+ {
+  "name": "04.Dummbells",
+  "file": "04_dummbells.json",
+  "frames": 106,
+  "unknown": []
+ },
+ {
+  "name": "05.Football",
+  "file": "05_football.json",
+  "frames": 155,
+  "unknown": []
+ },
+ {
+  "name": "06.Golf",
+  "file": "06_golf.json",
+  "frames": 104,
+  "unknown": []
+ },
+ {
+  "name": "07.Ping_Pong",
+  "file": "07_ping_pong.json",
+  "frames": 101,
+  "unknown": []
+ },
+ {
+  "name": "08.Rugby",
+  "file": "08_rugby.json",
+  "frames": 94,
+  "unknown": []
+ },
+ {
+  "name": "09.Supplements",
+  "file": "09_supplements.json",
+  "frames": 115,
+  "unknown": []
+ },
+ {
+  "name": "10.Whistle",
+  "file": "10_whistle.json",
+  "frames": 124,
+  "unknown": []
+ }
+]

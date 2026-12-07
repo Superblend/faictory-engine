@@ -1,0 +1,32 @@
+{
+  "name": "eva-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "EVA Studio platform: API, worker and client portal on top of the EVA engine.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "start": "node src/server.ts",
+    "seed": "node src/cli.ts seed",
+    "cli": "node src/cli.ts",
+    "typecheck": "tsc -p .",
+    "web:install": "npm --prefix web install",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build",
+    "test": "node --import ./test/setup.ts --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@hono/node-server": "^2.1.8",
+    "hono": "^4.13.22",
+    "redis": "^4.7.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

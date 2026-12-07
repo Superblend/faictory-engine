@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200">
+  <g transform="translate(30,30)"><path d="M70,140 C10,100 0,60 20,30 C40,0 70,10 70,40 C70,10 100,0 120,30 C140,60 130,100 70,140Z" fill="#D9486B"/><path d="M70,140 L70,60" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>
+  <text x="200" y="112" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#2B1B3D">Linde</text>
+  <text x="203" y="158" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="7" fill="#6A4C93">ZORGGROEP</text>
+</svg>

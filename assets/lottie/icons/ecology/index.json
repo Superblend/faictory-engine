@@ -1,0 +1,72 @@
+[
+ {
+  "name": "01.Electric_Tank",
+  "file": "01_electric_tank.json",
+  "frames": 111,
+  "unknown": []
+ },
+ {
+  "name": "02.Green Battery",
+  "file": "02_green_battery.json",
+  "frames": 116,
+  "unknown": []
+ },
+ {
+  "name": "03.Green_Energy",
+  "file": "03_green_energy.json",
+  "frames": 102,
+  "unknown": []
+ },
+ {
+  "name": "04.Green_Light",
+  "file": "04_green_light.json",
+  "frames": 119,
+  "unknown": []
+ },
+ {
+  "name": "05.Green_World",
+  "file": "05_green_world.json",
+  "frames": 100,
+  "unknown": []
+ },
+ {
+  "name": "06.Recycling_1",
+  "file": "06_recycling_1.json",
+  "frames": 117,
+  "unknown": []
+ },
+ {
+  "name": "07.Recycling_2",
+  "file": "07_recycling_2.json",
+  "frames": 102,
+  "unknown": [
+   "ADBE Vector Rotation"
+  ]
+ },
+ {
+  "name": "08.Solar_Energy",
+  "file": "08_solar_energy.json",
+  "frames": 92,
+  "unknown": []
+ },
+ {
+  "name": "09.Water_Energy",
+  "file": "09_water_energy.json",
+  "frames": 104,
+  "unknown": []
+ },
+ {
+  "name": "10.Wind_Turibane",
+  "file": "10_wind_turibane.json",
+  "frames": 112,
+  "unknown": []
+ },
+ {
+  "name": "1920x1080 FULL HD",
+  "file": "1920x1080_full_hd.json",
+  "frames": 31,
+  "unknown": [
+   "layer:AVLayer"
+  ]
+ }
+]

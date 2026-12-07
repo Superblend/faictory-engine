@@ -1,0 +1,100 @@
+[
+ {
+  "name": "01.24_hour",
+  "file": "01_24_hour.json",
+  "frames": 101,
+  "unknown": []
+ },
+ {
+  "name": "02.Bar_Code",
+  "file": "02_bar_code.json",
+  "frames": 94,
+  "unknown": []
+ },
+ {
+  "name": "03.Cash_Reg",
+  "file": "03_cash_reg.json",
+  "frames": 119,
+  "unknown": []
+ },
+ {
+  "name": "04.Credit_card_1",
+  "file": "04_credit_card_1.json",
+  "frames": 95,
+  "unknown": []
+ },
+ {
+  "name": "05.Credit_card_2",
+  "file": "05_credit_card_2.json",
+  "frames": 97,
+  "unknown": []
+ },
+ {
+  "name": "06.Credit_card_3",
+  "file": "06_credit_card_3.json",
+  "frames": 94,
+  "unknown": []
+ },
+ {
+  "name": "07.Delivery_track",
+  "file": "07_delivery_track.json",
+  "frames": 99,
+  "unknown": []
+ },
+ {
+  "name": "08.Invoice",
+  "file": "08_invoice.json",
+  "frames": 95,
+  "unknown": []
+ },
+ {
+  "name": "09.POS",
+  "file": "09_pos.json",
+  "frames": 106,
+  "unknown": []
+ },
+ {
+  "name": "10.Promotion",
+  "file": "10_promotion.json",
+  "frames": 113,
+  "unknown": []
+ },
+ {
+  "name": "11.Sales_tag",
+  "file": "11_sales_tag.json",
+  "frames": 101,
+  "unknown": []
+ },
+ {
+  "name": "12.Shop",
+  "file": "12_shop.json",
+  "frames": 111,
+  "unknown": []
+ },
+ {
+  "name": "13.Shopping_bag",
+  "file": "13_shopping_bag.json",
+  "frames": 108,
+  "unknown": []
+ },
+ {
+  "name": "14.Basket",
+  "file": "14_basket.json",
+  "frames": 108,
+  "unknown": []
+ },
+ {
+  "name": "15.Shopping_Cart",
+  "file": "15_shopping_cart.json",
+  "frames": 99,
+  "unknown": []
+ },
+ {
+  "name": "1920x1080 FULL HD",
+  "file": "1920x1080_full_hd.json",
+  "frames": 31,
+  "unknown": [
+   "layer:AVLayer"
+  ]
+ }
+]

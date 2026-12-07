@@ -1,0 +1,17 @@
+{
+  "name": "Treinreiziger.nl",
+  "logo": null,
+  "logo_note": "site only has a 225px grey PNG; ask for vector logo",
+  "colors": {
+    "primary": "#E5303C",
+    "ink": "#535353",
+    "background": "#FFFFFF",
+    "grey": "#E1E1E1"
+  },
+  "fonts": {
+    "heading": "Open Sans 700",
+    "body": "Open Sans"
+  },
+  "tone": "news, factual",
+  "source": "treinreiziger.nl (scanned 2026-11-25)"
+}

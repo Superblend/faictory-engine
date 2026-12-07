@@ -1,0 +1,122 @@
+[
+ {
+  "name": "Calender",
+  "file": "calender.json",
+  "frames": 120,
+  "unknown": []
+ },
+ {
+  "name": "Clipper",
+  "file": "clipper.json",
+  "frames": 129,
+  "unknown": []
+ },
+ {
+  "name": "Coffee_To_Go",
+  "file": "coffee_to_go.json",
+  "frames": 115,
+  "unknown": []
+ },
+ {
+  "name": "Computer_Chair",
+  "file": "computer_chair.json",
+  "frames": 119,
+  "unknown": []
+ },
+ {
+  "name": "Desk_Lamp",
+  "file": "desk_lamp.json",
+  "frames": 129,
+  "unknown": []
+ },
+ {
+  "name": "Files",
+  "file": "files.json",
+  "frames": 116,
+  "unknown": []
+ },
+ {
+  "name": "Files_2",
+  "file": "files_2.json",
+  "frames": 116,
+  "unknown": []
+ },
+ {
+  "name": "Flash_Disk",
+  "file": "flash_disk.json",
+  "frames": 119,
+  "unknown": []
+ },
+ {
+  "name": "Notebook",
+  "file": "notebook.json",
+  "frames": 119,
+  "unknown": []
+ },
+ {
+  "name": "Pen",
+  "file": "pen.json",
+  "frames": 119,
+  "unknown": []
+ },
+ {
+  "name": "Pintool",
+  "file": "pintool.json",
+  "frames": 121,
+  "unknown": []
+ },
+ {
+  "name": "Presentation",
+  "file": "presentation.json",
+  "frames": 119,
+  "unknown": []
+ },
+ {
+  "name": "Printer",
+  "file": "printer.json",
+  "frames": 127,
+  "unknown": []
+ },
+ {
+  "name": "Projector",
+  "file": "projector.json",
+  "frames": 119,
+  "unknown": []
+ },
+ {
+  "name": "Rubber",
+  "file": "rubber.json",
+  "frames": 116,
+  "unknown": []
+ },
+ {
+  "name": "Ruler",
+  "file": "ruler.json",
+  "frames": 119,
+  "unknown": []
+ },
+ {
+  "name": "Stamp",
+  "file": "stamp.json",
+  "frames": 119,
+  "unknown": []
+ },
+ {
+  "name": "Stickey_note",
+  "file": "stickey_note.json",
+  "frames": 119,
+  "unknown": []
+ },
+ {
+  "name": "Sticky_Note_2",
+  "file": "sticky_note_2.json",
+  "frames": 119,
+  "unknown": []
+ },
+ {
+  "name": "Task_List",
+  "file": "task_list.json",
+  "frames": 119,
+  "unknown": []
+ }
+]

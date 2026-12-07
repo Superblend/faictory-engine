@@ -1,0 +1,313 @@
+{
+ "id": "coolblue-teamlead-v2",
+ "template": "vacancy-mg",
+ "brand": "../brands/clients/coolblue.json",
+ "formats": [
+  "16:9"
+ ],
+ "captions": true,
+ "data": {
+  "hookText": "Elk pakket met een glimlach?",
+  "hookHighlight": "glimlach",
+  "hookNote": "jij?",
+  "role": "Logistiek Teamleider Bezorging",
+  "roleSub": "Almere · 40 uur · mbo",
+  "city": "Almere",
+  "teamLabel": "jouw team",
+  "morningLabel": "startoverleg",
+  "scoreLabel": "Teamscore",
+  "betterLabel": "beter!",
+  "youLabel": "jij",
+  "onRouteLabel": "onderweg!",
+  "adminLabel": "administratie & analyses",
+  "floorLabel": "meehelpen op de vloer",
+  "card1Title": "Sollicitatiegesprek",
+  "card1Time": "10:00",
+  "card2Title": "Beoordelingsgesprek",
+  "card2Time": "14:30",
+  "contactLabel": "eerste aanspreekpunt",
+  "profileTitle": "PROFIEL",
+  "requirementsShort": [
+   "mbo-niveau",
+   "hands-on op de vloer",
+   "schakelt makkelijk"
+  ],
+  "matchLabel": "Yes, match!",
+  "benefits": [
+   {
+    "kind": "coins",
+    "title": "€3.500 – €4.200",
+    "sub": "bruto per maand"
+   },
+   {
+    "kind": "calendar",
+    "big": "29",
+    "title": "vakantiedagen",
+    "sub": "bij een fulltime contract"
+   },
+   {
+    "kind": "tag",
+    "big": "€500",
+    "title": "tot €500 korting",
+    "sub": "op je Coolblue-aankopen"
+   },
+   {
+    "kind": "steps",
+    "title": "doorgroeien",
+    "sub": "naar Teammanager Logistiek"
+   }
+  ],
+  "ctaButton": "Solliciteer direct",
+  "ctaUrl": "coolblue.nl/vacatures",
+  "ctaNote": "Tot snel!"
+ },
+ "script": [
+  {
+   "vo": "Wil jij zorgen dat elk pakket met een glimlach aankomt?",
+   "caption": "Wil jij zorgen dat elk pakket met een glimlach aankomt?"
+  },
+  {
+   "vo": "Als Logistiek Teamleider Bezorging in Almere leid je je eigen team bezorgers.",
+   "caption": "Als Logistiek Teamleider Bezorging in Almere leid je je eigen team bezorgers."
+  },
+  {
+   "vo": "Je dag start met het startoverleg: jullie bespreken de scores, en wat er beter kan.",
+   "caption": "Je dag start met het startoverleg: jullie bespreken de scores en wat er beter kan."
+  },
+  {
+   "vo": "Is je team onderweg? Dan pak jij de administratie en analyses op, en help je mee op de vloer.",
+   "caption": "Is je team onderweg? Dan pak jij de administratie en analyses op, en help je mee op de vloer."
+  },
+  {
+   "vo": "Je voert sollicitatie- en beoordelingsgesprekken, en je bent het eerste aanspreekpunt voor je team.",
+   "caption": "Je voert sollicitatie- en beoordelingsgesprekken, en je bent het eerste aanspreekpunt voor je team."
+  },
+  {
+   "vo": "Je hebt mbo-niveau, staat graag zelf op de vloer, en schakelt makkelijk.",
+   "caption": "Je hebt mbo-niveau, staat graag zelf op de vloer en schakelt makkelijk."
+  },
+  {
+   "vo": "Daarvoor krijg je drieduizend vijfhonderd tot vierduizend tweehonderd euro per maand, negenentwintig vakantiedagen, tot vijfhonderd euro korting op je Coolblue-aankopen, en doorgroeikansen naar Teammanager.",
+   "caption": "Daarvoor krijg je €3.500 tot €4.200 per maand, 29 vakantiedagen, tot €500 korting op je Coolblue-aankopen en doorgroeikansen naar Teammanager."
+  },
+  {
+   "vo": "Klinkt als jij? Solliciteer direct, op coolblue punt n l.",
+   "caption": "Klinkt als jij? Solliciteer direct op coolblue.nl"
+  }
+ ],
+ "lotties": {
+  "delivery": {
+   "path": "assets/lottie/collab/delivery_guy_handing_a_b.json",
+   "recolor": [
+    {
+     "from": "#5765ac",
+     "to": "#0090e3"
+    },
+    {
+     "from": "#6c7aba",
+     "to": "#47aeea"
+    },
+    {
+     "from": "#475598",
+     "to": "#0072d1"
+    },
+    {
+     "from": "#f28e22",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#f78f1e",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#e56823",
+     "to": "#e04f00"
+    },
+    {
+     "from": "#f28c3b",
+     "to": "#ff7a2e"
+    },
+    {
+     "from": "#ca4440",
+     "to": "#1d3f73"
+    },
+    {
+     "from": "#e05c57",
+     "to": "#2f5794"
+    },
+    {
+     "from": "#d2706e",
+     "to": "#46679c"
+    },
+    {
+     "from": "#a41f21",
+     "to": "#0f2240"
+    }
+   ],
+   "hide": [
+    "bush",
+    "background"
+   ]
+  },
+  "team": {
+   "path": "assets/lottie/collab/diverse_team_welcoming_e.json",
+   "recolor": [
+    {
+     "from": "#5765ac",
+     "to": "#0090e3"
+    },
+    {
+     "from": "#6c7aba",
+     "to": "#47aeea"
+    },
+    {
+     "from": "#475598",
+     "to": "#0072d1"
+    },
+    {
+     "from": "#f28e22",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#f78f1e",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#e56823",
+     "to": "#e04f00"
+    },
+    {
+     "from": "#f28c3b",
+     "to": "#ff7a2e"
+    },
+    {
+     "from": "#ca4440",
+     "to": "#1d3f73"
+    },
+    {
+     "from": "#e05c57",
+     "to": "#2f5794"
+    },
+    {
+     "from": "#d2706e",
+     "to": "#46679c"
+    },
+    {
+     "from": "#a41f21",
+     "to": "#0f2240"
+    }
+   ],
+   "hide": [
+    "bush",
+    "background"
+   ]
+  },
+  "highfive": {
+   "path": "assets/lottie/collab/two_folks_high-fiving.json",
+   "recolor": [
+    {
+     "from": "#5765ac",
+     "to": "#0090e3"
+    },
+    {
+     "from": "#6c7aba",
+     "to": "#47aeea"
+    },
+    {
+     "from": "#475598",
+     "to": "#0072d1"
+    },
+    {
+     "from": "#f28e22",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#f78f1e",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#e56823",
+     "to": "#e04f00"
+    },
+    {
+     "from": "#f28c3b",
+     "to": "#ff7a2e"
+    },
+    {
+     "from": "#ca4440",
+     "to": "#1d3f73"
+    },
+    {
+     "from": "#e05c57",
+     "to": "#2f5794"
+    },
+    {
+     "from": "#d2706e",
+     "to": "#46679c"
+    },
+    {
+     "from": "#a41f21",
+     "to": "#0f2240"
+    }
+   ],
+   "hide": [
+    "bush",
+    "background"
+   ]
+  },
+  "interview": {
+   "path": "assets/lottie/collab/two_young_professionals_.json",
+   "recolor": [
+    {
+     "from": "#5765ac",
+     "to": "#0090e3"
+    },
+    {
+     "from": "#6c7aba",
+     "to": "#47aeea"
+    },
+    {
+     "from": "#475598",
+     "to": "#0072d1"
+    },
+    {
+     "from": "#f28e22",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#f78f1e",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#e56823",
+     "to": "#e04f00"
+    },
+    {
+     "from": "#f28c3b",
+     "to": "#ff7a2e"
+    },
+    {
+     "from": "#ca4440",
+     "to": "#1d3f73"
+    },
+    {
+     "from": "#e05c57",
+     "to": "#2f5794"
+    },
+    {
+     "from": "#d2706e",
+     "to": "#46679c"
+    },
+    {
+     "from": "#a41f21",
+     "to": "#0f2240"
+    }
+   ],
+   "hide": [
+    "bush",
+    "background",
+    "evaporation"
+   ]
+  }
+ }
+}

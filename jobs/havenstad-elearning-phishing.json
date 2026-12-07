@@ -1,0 +1,247 @@
+{
+ "id": "havenstad-elearning-phishing",
+ "template": "elearn-scenario",
+ "brand": "../brands/havenstad.json",
+ "formats": [
+  "16:9"
+ ],
+ "captions": true,
+ "music": {
+  "bpm": 92
+ },
+ "lotties": {
+  "it": {
+   "path": "assets/lottie/collab/two_young_professionals_.json",
+   "recolor": [
+    {
+     "from": "#5765ac",
+     "to": "#0F6E8C"
+    },
+    {
+     "from": "#3d4d99",
+     "to": "#0B5870"
+    },
+    {
+     "from": "#f28e22",
+     "to": "#FFB020"
+    },
+    {
+     "from": "#f78f1e",
+     "to": "#FFB020"
+    },
+    {
+     "from": "#e66925",
+     "to": "#E39A1E"
+    },
+    {
+     "from": "#d5682a",
+     "to": "#C9820F"
+    }
+   ],
+   "hide": [
+    "bush",
+    "background"
+   ],
+   "tol": 0.07
+  }
+ },
+ "data": {
+  "beats": [
+   0,
+   4.4,
+   10.2,
+   16,
+   22.6,
+   28.4,
+   31.6,
+   38,
+   44.2,
+   52.4,
+   58.6,
+   62.8,
+   68.4,
+   73
+  ],
+  "appName": "Havenstad Mail",
+  "clock": "ma 08:47",
+  "academy": "Havenstad Academy",
+  "phish": {
+   "name": "IT Servicedesk Havenstad",
+   "address": "servicedesk@havenstad-logistlcs.nl",
+   "time": "08:47",
+   "subject": "Actie vereist: je account wordt vandaag geblokkeerd",
+   "toast": [
+    "Actie vereist: je account wordt",
+    "vandaag geblokkeerd"
+   ],
+   "body": [
+    "Beste collega,",
+    "",
+    "We zien ongebruikelijke activiteit op je account.",
+    "Je account wordt vandaag geblokkeerd, tenzij je",
+    "binnen 1 uur je wachtwoord bevestigt."
+   ],
+   "button": "Wachtwoord bevestigen"
+  },
+  "realDomain": "havenstad-logistics.nl",
+  "inbox": [
+   [
+    "Sanne de Vries",
+    "Planning week 48",
+    "08:12",
+    true
+   ],
+   [
+    "Teamleiders",
+    "Notulen startoverleg",
+    "07:58",
+    false
+   ],
+   [
+    "HR Havenstad",
+    "Nieuwe verlofregeling 2027",
+    "vr",
+    false
+   ],
+   [
+    "Mark Jansen",
+    "Route Rotterdam-Zuid",
+    "vr",
+    false
+   ],
+   [
+    "Facilitair",
+    "Parkeren tijdens de verbouwing",
+    "do",
+    false
+   ],
+   [
+    "Kantine",
+    "Menu deze week",
+    "do",
+    false
+   ],
+   [
+    "Planning",
+    "Rooster december",
+    "wo",
+    false
+   ]
+  ],
+  "fakeUrl": "havenstad-login.account-check.net/verify",
+  "userEmail": "jouw.naam@havenstad-logistics.nl",
+  "question": "Wat doe jij?",
+  "choiceA": "Klikken",
+  "choiceB": "Eerst checken",
+  "scammer": "oplichter",
+  "reach": [
+   {
+    "icon": "envelope-simple",
+    "label": "Mail"
+   },
+   {
+    "icon": "folder",
+    "label": "Bestanden"
+   },
+   {
+    "icon": "users-three",
+    "label": "Klantgegevens"
+   }
+  ],
+  "unlockAt": [
+   3,
+   3.8,
+   4.6
+  ],
+  "howTitle": "Zo herken je phishing",
+  "signs": [
+   "Afzender",
+   "Druk",
+   "Link"
+  ],
+  "realTag": "echt",
+  "fakeTag": "nep",
+  "pressure": [
+   [
+    3,
+    "vandaag geblokkeerd"
+   ],
+   [
+    4,
+    "binnen 1 uur"
+   ]
+  ],
+  "pressureNote": "Haast + dreigen = alarmsignaal",
+  "linkUrl": "https://havenstad-login.account-check.net/verify",
+  "linkDomain": "account-check.net",
+  "noClick": "Niet klikken",
+  "reportedTitle": "Gemeld bij de IT-servicedesk",
+  "reportedSub": "Bedankt! Zij bekijken deze mail.",
+  "itLabel": "IT-servicedesk",
+  "colleagues": [
+   "SV",
+   "MJ",
+   "AB",
+   "KD"
+  ],
+  "itCrop": [
+   430,
+   120,
+   900,
+   900
+  ],
+  "recap": [
+   {
+    "icon": "at",
+    "label": "Afzender"
+   },
+   {
+    "icon": "timer",
+    "label": "Druk"
+   },
+   {
+    "icon": "link",
+    "label": "Link"
+   }
+  ],
+  "recapAt": [
+   1,
+   1.7,
+   2.4
+  ],
+  "doneLabel": "Les 3 voltooid",
+  "lessonTitle": "Phishing herkennen",
+  "lessons": 8,
+  "progressLabel": "3 van 8 lessen · Veilig online werken",
+  "nextLabel": "Volgende les: Sterke wachtwoorden",
+  "reachWords": [
+   "mail",
+   "bestanden",
+   "klantgegevens"
+  ]
+ },
+ "script": [
+  "Maandagochtend. Er komt een mail binnen van de IT-servicedesk.",
+  "Je account wordt vandaag geblokkeerd, tenzij je binnen één uur je wachtwoord bevestigt.",
+  "Wat doe jij? Klik je op de knop, of check je eerst?",
+  "Stel, je klikt. De inlogpagina lijkt echt, maar je wachtwoord gaat rechtstreeks naar een oplichter.",
+  "Met dat wachtwoord komt de oplichter in je mail, je bestanden en je klantgegevens.",
+  "Spoel terug. Zo herken je phishing.",
+  "Eén: check de afzender. Niet de naam, maar het adres. Hier is één letter anders.",
+  "Twee: let op druk. Haast en dreigen met blokkeren: ze willen dat je niet nadenkt.",
+  "Drie: ga met je muis over de link, zonder te klikken. Klopt het adres niet? Dan klik je niet.",
+  "Twijfel je? Klik niet, maar meld de mail bij IT met de knop Phishing melden.",
+  "De servicedesk checkt de mail, en waarschuwt je collega's.",
+  "Onthoud: afzender, druk, link. Check ze alle drie, voordat je klikt.",
+  "Les drie voltooid. Volgende les: sterke wachtwoorden."
+ ],
+ "voice": {
+  "voice_id": "YUdpWWny7k5yb4QCeweX",
+  "name": "Ruth - Warm and Dynamic Narrator",
+  "style": 0.15,
+  "replace": {
+   "IT-servicedesk": "ie-tie-servicedesk",
+   "IT": "ie-tie"
+  }
+ }
+}

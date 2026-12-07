@@ -1,0 +1,15 @@
+# Only what the render worker image needs is uploaded (see Dockerfile.worker).
+.env
+.env.*
+platform/
+backend/
+vendor/
+tools/
+out/
+cache/
+jobs/
+docs/
+**/__pycache__/
+**/node_modules/
+*.mp4
+.work_*/

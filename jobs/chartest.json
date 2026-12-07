@@ -1,0 +1,41 @@
+{
+ "id": "chartest",
+ "template": "chartest",
+ "brand": "../brands/clients/coolblue.json",
+ "formats": [
+  "16:9"
+ ],
+ "captions": false,
+ "kits": {
+  "w1": {
+   "path": "assets/chars/w1/parts.json",
+   "recolor": {
+    "#f6c500": "#ff6600",
+    "#dd9a00": "#e05200",
+    "#0089ff": "#1d3f73",
+    "#c3e6f9": "#d4e9f8"
+   }
+  },
+  "m1": {
+   "path": "assets/chars/m1/parts.json",
+   "recolor": {
+    "#6040ff": "#0090e3",
+    "#3832b6": "#0072d1",
+    "#37202c": "#1b2a44"
+   }
+  },
+  "m2": {
+   "path": "assets/chars/m2/parts.json",
+   "recolor": {
+    "#d51147": "#0090e3",
+    "#ff415e": "#33a6ea",
+    "#6040ff": "#1d3f73",
+    "#5417c7": "#142c52",
+    "#300b90": "#0f2240"
+   }
+  }
+ },
+ "script": [
+  ""
+ ]
+}

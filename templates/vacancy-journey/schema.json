@@ -1,0 +1,154 @@
+{
+  "template": "vacancy-journey",
+  "story": [
+    "HOOK: the job's best moment as a question (1–2 s to the point)",
+    "ROLE: title + city + 'your own team' (the viewer's badge)",
+    "MORNING: start meeting, scores and what can improve",
+    "ON ROUTE: team is out → admin/analyses and helping on the floor",
+    "PEOPLE: interviews and being the first contact",
+    "PROFILE: 3 short requirements",
+    "OFFER: salary, holidays, extra, growth (numbers count up on the desk)",
+    "CTA: apply button + URL"
+  ],
+  "scriptLines": 8,
+  "beats": [
+    0,
+    4.4,
+    9.6,
+    15.6,
+    23.2,
+    29.2,
+    34.4,
+    43.4,
+    49
+  ],
+  "rules": [
+    "Every data field must come from the vacancy text; unknown → keep the generic label from the sample job",
+    "Numbers (salary, days, discount) copied exactly: written form in caption, spoken form in vo",
+    "VO lines ≤ 24 words; caption is the written form"
+  ],
+  "data": {
+    "hookChip": {
+      "type": "string",
+      "max": 34,
+      "ex": "Vacature · Coolblue",
+      "note": "small label above the hook; default \"Vacature · <brand name>\""
+    },
+    "hookText": {
+      "type": "string",
+      "max": 40,
+      "ex": "Elk pakket met een glimlach?",
+      "note": "question, ends with ?"
+    },
+    "hookHighlight": {
+      "type": "string",
+      "ex": "glimlach",
+      "note": "one word from hookText"
+    },
+    "hookNote": {
+      "type": "string",
+      "ex": "jij?"
+    },
+    "role": {
+      "type": "string",
+      "ex": "Logistiek Teamleider Bezorging"
+    },
+    "roleSub": {
+      "type": "string",
+      "ex": "Almere · 40 uur · mbo",
+      "note": "up to 3 facts split by · (city · hours · education), shown as chips"
+    },
+    "city": {
+      "type": "string"
+    },
+    "teamLabel": {
+      "type": "string",
+      "ex": "jouw team"
+    },
+    "morningLabel": {
+      "type": "string",
+      "ex": "startoverleg"
+    },
+    "scoreLabel": {
+      "type": "string",
+      "ex": "Teamscore"
+    },
+    "betterLabel": {
+      "type": "string",
+      "ex": "beter!"
+    },
+    "youLabel": {
+      "type": "string",
+      "ex": "jij"
+    },
+    "onRouteLabel": {
+      "type": "string",
+      "ex": "onderweg!"
+    },
+    "adminLabel": {
+      "type": "string",
+      "ex": "administratie & analyses"
+    },
+    "floorLabel": {
+      "type": "string",
+      "ex": "meehelpen op de vloer"
+    },
+    "card1Title": {
+      "type": "string",
+      "ex": "Sollicitatiegesprek"
+    },
+    "card1Time": {
+      "type": "string",
+      "ex": "10:00"
+    },
+    "card2Title": {
+      "type": "string",
+      "ex": "Beoordelingsgesprek"
+    },
+    "card2Time": {
+      "type": "string",
+      "ex": "14:30"
+    },
+    "contactLabel": {
+      "type": "string",
+      "ex": "eerste aanspreekpunt"
+    },
+    "profileTitle": {
+      "type": "string",
+      "ex": "Wie zoeken we?",
+      "note": "title on the back of the badge (profile scene)"
+    },
+    "requirementsShort": {
+      "type": "string[]",
+      "len": 3,
+      "max": 22
+    },
+    "matchLabel": {
+      "type": "string",
+      "ex": "Yes, match!"
+    },
+    "benefits": {
+      "type": "object[]",
+      "len": 4,
+      "shape": {
+        "kind": "coins|calendar|tag|steps",
+        "title": "string ≤ 22",
+        "sub": "string ≤ 30",
+        "big": "string? (number shown large)"
+      },
+      "note": "coins = salary (title holds the amount or range), calendar = holidays (big = number), tag = discount (big = amount; leave out to hide the tag), steps = growth (sub \"naar <next role>\")"
+    },
+    "ctaButton": {
+      "type": "string",
+      "ex": "Solliciteer direct"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "ex": "coolblue.nl/vacatures"
+    },
+    "ctaNote": {
+      "type": "string",
+      "ex": "Tot snel!"
+    }
+  }
+}

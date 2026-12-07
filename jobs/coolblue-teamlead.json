@@ -1,0 +1,98 @@
+{
+  "id": "coolblue-teamlead",
+  "template": "vacancy-route",
+  "brand": "../brands/clients/coolblue.json",
+  "formats": [
+    "16:9"
+  ],
+  "captions": true,
+  "data": {
+    "hookText": "Elk pakket met een glimlach?",
+    "hookHighlight": "glimlach",
+    "hookNote": "jij?",
+    "role": "Logistiek Teamleider Bezorging",
+    "roleSub": "Almere · 40 uur · mbo",
+    "city": "Almere",
+    "teamLabel": "jouw team",
+    "morningLabel": "startoverleg",
+    "scoreLabel": "Teamscore",
+    "betterLabel": "beter!",
+    "youLabel": "jij",
+    "onRouteLabel": "onderweg!",
+    "adminLabel": "administratie & analyses",
+    "floorLabel": "meehelpen op de vloer",
+    "card1Title": "Sollicitatiegesprek",
+    "card1Time": "10:00",
+    "card2Title": "Beoordelingsgesprek",
+    "card2Time": "14:30",
+    "contactLabel": "eerste aanspreekpunt",
+    "profileTitle": "PROFIEL",
+    "requirementsShort": [
+      "mbo-niveau",
+      "hands-on op de vloer",
+      "schakelt makkelijk"
+    ],
+    "matchLabel": "Yes, match!",
+    "benefits": [
+      {
+        "kind": "coins",
+        "title": "€3.500 – €4.200",
+        "sub": "bruto per maand"
+      },
+      {
+        "kind": "calendar",
+        "big": "29",
+        "title": "vakantiedagen",
+        "sub": "bij een fulltime contract"
+      },
+      {
+        "kind": "tag",
+        "big": "€500",
+        "title": "tot €500 korting",
+        "sub": "op je Coolblue-aankopen"
+      },
+      {
+        "kind": "steps",
+        "title": "doorgroeien",
+        "sub": "naar Teammanager Logistiek"
+      }
+    ],
+    "ctaButton": "Solliciteer direct",
+    "ctaUrl": "coolblue.nl/vacatures",
+    "ctaNote": "Tot snel!"
+  },
+  "script": [
+    {
+      "vo": "Wil jij zorgen dat elk pakket met een glimlach aankomt?",
+      "caption": "Wil jij zorgen dat elk pakket met een glimlach aankomt?"
+    },
+    {
+      "vo": "Als Logistiek Teamleider Bezorging in Almere leid je je eigen team bezorgers.",
+      "caption": "Als Logistiek Teamleider Bezorging in Almere leid je je eigen team bezorgers."
+    },
+    {
+      "vo": "Je dag start met het startoverleg: jullie bespreken de scores, en wat er beter kan.",
+      "caption": "Je dag start met het startoverleg: jullie bespreken de scores en wat er beter kan."
+    },
+    {
+      "vo": "Is je team onderweg? Dan pak jij de administratie en analyses op, en help je mee op de vloer.",
+      "caption": "Is je team onderweg? Dan pak jij de administratie en analyses op, en help je mee op de vloer."
+    },
+    {
+      "vo": "Je voert sollicitatie- en beoordelingsgesprekken, en je bent het eerste aanspreekpunt voor je team.",
+      "caption": "Je voert sollicitatie- en beoordelingsgesprekken, en je bent het eerste aanspreekpunt voor je team."
+    },
+    {
+      "vo": "Je hebt mbo-niveau, staat graag zelf op de vloer, en schakelt makkelijk.",
+      "caption": "Je hebt mbo-niveau, staat graag zelf op de vloer en schakelt makkelijk."
+    },
+    {
+      "vo": "Daarvoor krijg je drieduizend vijfhonderd tot vierduizend tweehonderd euro per maand, negenentwintig vakantiedagen, tot vijfhonderd euro korting op je Coolblue-aankopen, en doorgroeikansen naar Teammanager.",
+      "caption": "Daarvoor krijg je €3.500 tot €4.200 per maand, 29 vakantiedagen, tot €500 korting op je Coolblue-aankopen en doorgroeikansen naar Teammanager."
+    },
+    {
+      "vo": "Klinkt als jij? Solliciteer direct, op coolblue punt n l.",
+      "caption": "Klinkt als jij? Solliciteer direct op coolblue.nl"
+    }
+  ]
+}

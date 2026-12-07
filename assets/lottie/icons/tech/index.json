@@ -1,0 +1,70 @@
+[
+ {
+  "name": "01.Arcade",
+  "file": "01_arcade.json",
+  "frames": 99,
+  "unknown": []
+ },
+ {
+  "name": "02.Memory_Card",
+  "file": "02_memory_card.json",
+  "frames": 99,
+  "unknown": []
+ },
+ {
+  "name": "03.Mouse",
+  "file": "03_mouse.json",
+  "frames": 97,
+  "unknown": []
+ },
+ {
+  "name": "04.PC",
+  "file": "04_pc.json",
+  "frames": 101,
+  "unknown": []
+ },
+ {
+  "name": "05.Router",
+  "file": "05_router.json",
+  "frames": 105,
+  "unknown": []
+ },
+ {
+  "name": "06.Server",
+  "file": "06_server.json",
+  "frames": 117,
+  "unknown": []
+ },
+ {
+  "name": "07.Smartphone",
+  "file": "07_smartphone.json",
+  "frames": 99,
+  "unknown": []
+ },
+ {
+  "name": "08.Tablet",
+  "file": "08_tablet.json",
+  "frames": 99,
+  "unknown": []
+ },
+ {
+  "name": "09.USB Cable",
+  "file": "09_usb_cable.json",
+  "frames": 108,
+  "unknown": []
+ },
+ {
+  "name": "10.SmartWatch",
+  "file": "10_smartwatch.json",
+  "frames": 98,
+  "unknown": []
+ },
+ {
+  "name": "1920x1080 All preview HD",
+  "file": "1920x1080_all_preview_hd.json",
+  "frames": 31,
+  "unknown": [
+   "layer:AVLayer"
+  ]
+ }
+]

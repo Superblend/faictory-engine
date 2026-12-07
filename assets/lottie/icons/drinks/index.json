@@ -1,0 +1,70 @@
+[
+ {
+  "name": "Beer_Icon",
+  "file": "beer_icon.json",
+  "frames": 92,
+  "unknown": []
+ },
+ {
+  "name": "Cola_Icon",
+  "file": "cola_icon.json",
+  "frames": 92,
+  "unknown": []
+ },
+ {
+  "name": "Energy_Drink",
+  "file": "energy_drink.json",
+  "frames": 92,
+  "unknown": []
+ },
+ {
+  "name": "Juice_Package_Icon",
+  "file": "juice_package_icon.json",
+  "frames": 92,
+  "unknown": []
+ },
+ {
+  "name": "Multiple_Drink_Icon",
+  "file": "multiple_drink_icon.json",
+  "frames": 92,
+  "unknown": []
+ },
+ {
+  "name": "Smoothie_Icon",
+  "file": "smoothie_icon.json",
+  "frames": 92,
+  "unknown": []
+ },
+ {
+  "name": "Teapot_Icon",
+  "file": "teapot_icon.json",
+  "frames": 92,
+  "unknown": []
+ },
+ {
+  "name": "Tee_Icon",
+  "file": "tee_icon.json",
+  "frames": 92,
+  "unknown": []
+ },
+ {
+  "name": "Water_Icon",
+  "file": "water_icon.json",
+  "frames": 92,
+  "unknown": []
+ },
+ {
+  "name": "Whiskey_Icon",
+  "file": "whiskey_icon.json",
+  "frames": 92,
+  "unknown": []
+ },
+ {
+  "name": "1920x1080 FULL HD",
+  "file": "1920x1080_full_hd.json",
+  "frames": 31,
+  "unknown": [
+   "layer:AVLayer"
+  ]
+ }
+]

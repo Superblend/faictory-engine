@@ -1,0 +1,114 @@
+[
+ {
+  "name": "01.Bird",
+  "file": "01_bird.json",
+  "frames": 117,
+  "unknown": []
+ },
+ {
+  "name": "02.Butterfly",
+  "file": "02_butterfly.json",
+  "frames": 124,
+  "unknown": []
+ },
+ {
+  "name": "03.Cloud",
+  "file": "03_cloud.json",
+  "frames": 111,
+  "unknown": []
+ },
+ {
+  "name": "04.Fire",
+  "file": "04_fire.json",
+  "frames": 97,
+  "unknown": [
+   "ADBE Vector Filter - Roughen"
+  ]
+ },
+ {
+  "name": "05.Fish",
+  "file": "05_fish.json",
+  "frames": 114,
+  "unknown": []
+ },
+ {
+  "name": "06.Flower",
+  "file": "06_flower.json",
+  "frames": 119,
+  "unknown": []
+ },
+ {
+  "name": "07.Landscape",
+  "file": "07_landscape.json",
+  "frames": 98,
+  "unknown": []
+ },
+ {
+  "name": "08.Leaves",
+  "file": "08_leaves.json",
+  "frames": 106,
+  "unknown": []
+ },
+ {
+  "name": "09.Multiple Tree",
+  "file": "09_multiple_tree.json",
+  "frames": 114,
+  "unknown": []
+ },
+ {
+  "name": "10.RainBow",
+  "file": "10_rainbow.json",
+  "frames": 91,
+  "unknown": []
+ },
+ {
+  "name": "11.RainyCloud",
+  "file": "11_rainycloud.json",
+  "frames": 107,
+  "unknown": []
+ },
+ {
+  "name": "12.Single Leave",
+  "file": "12_single_leave.json",
+  "frames": 99,
+  "unknown": []
+ },
+ {
+  "name": "13.Sun",
+  "file": "13_sun.json",
+  "frames": 105,
+  "unknown": []
+ },
+ {
+  "name": "14.Vase",
+  "file": "14_vase.json",
+  "frames": 104,
+  "unknown": []
+ },
+ {
+  "name": "15.Tree",
+  "file": "15_tree.json",
+  "frames": 109,
+  "unknown": []
+ },
+ {
+  "name": "16.Tempreture",
+  "file": "16_tempreture.json",
+  "frames": 102,
+  "unknown": []
+ },
+ {
+  "name": "17.Double Leave",
+  "file": "17_double_leave.json",
+  "frames": 109,
+  "unknown": []
+ },
+ {
+  "name": "1920x1080 FULL HD",
+  "file": "1920x1080_full_hd.json",
+  "frames": 31,
+  "unknown": [
+   "layer:AVLayer"
+  ]
+ }
+]

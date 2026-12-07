@@ -1,0 +1,21 @@
+{
+  "name": "Salland Zorgverzekeringen",
+  "logo": "salland-logo-navy.svg",
+  "logo_variants": {
+    "white": "salland-logo-white.svg",
+    "tagline": "salland-wij-zijn-er-voor-je.svg"
+  },
+  "colors": {
+    "primary": "#09355A",
+    "accent": "#FFCE32",
+    "red": "#E42038",
+    "gold": "#FFBE40",
+    "background": "#FFFFFF"
+  },
+  "fonts": {
+    "heading": "from brand book (ask)",
+    "body": "from brand book (ask)"
+  },
+  "tone": "warm, close-by ('Wij zijn er voor je.')",
+  "source": "Salland Werkgever project files (EVA)"
+}

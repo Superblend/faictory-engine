@@ -1,0 +1,11 @@
+out/
+cache/
+.env
+__pycache__/
+*.tmp.mp4
+vendor/node_modules/
+.work_*/
+platform/node_modules/
+platform/web/node_modules/
+platform/web/dist/
+platform/data/

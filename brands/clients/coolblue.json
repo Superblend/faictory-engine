@@ -1,0 +1,19 @@
+{
+  "name": "Coolblue",
+  "logo": "coolblue-logo.svg",
+  "colors": {
+    "primary": "#0090E3",
+    "accent": "#FF6600",
+    "ink": "#1B1E24",
+    "background": "#F2F7FC",
+    "cta": "#008A00",
+    "link": "#0072D1",
+    "cream": "#FFF9E6"
+  },
+  "fonts": {
+    "heading": "DobraSlab Medium (licensed, ask client)",
+    "body": "Open Sans"
+  },
+  "tone": "playful, direct, short Dutch lines ('Gewoon doen.', 'Yes! We zijn een match.')",
+  "source": "coolblue.nl/vacatures (scanned 2026-11-25)"
+}

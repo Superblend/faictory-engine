@@ -1,0 +1,75 @@
+{
+  "id": "havenstad-teamlead",
+  "template": "vacancy",
+  "brand": "../brands/havenstad.json",
+  "formats": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "captions": true,
+  "data": {
+    "company": "Havenstad Logistics",
+    "role": "Warehouse Team Lead",
+    "location": "Rotterdam",
+    "city": "Rotterdam Waalhaven",
+    "hours": "32–40 hours",
+    "hook": "Love keeping things moving?",
+    "hookHighlight": "moving?",
+    "about": "We get 40,000 parcels a day to the right door, on time.",
+    "facts": [
+      "250 colleagues",
+      "Since 1998",
+      "Rotterdam port"
+    ],
+    "tasks": [
+      "Lead a team of 12 on the evening shift",
+      "Plan the shift so every truck leaves on time",
+      "Coach new colleagues on the floor",
+      "Solve problems before they slow us down"
+    ],
+    "requirements": [
+      "2+ years in logistics",
+      "Experience leading a team",
+      "Calm under pressure",
+      "Good Dutch or English"
+    ],
+    "benefits": [
+      {
+        "value": "€3,400–€4,100",
+        "label": "per month"
+      },
+      {
+        "label": "Lease bike or travel costs paid"
+      },
+      {
+        "label": "Paid training and growth"
+      },
+      {
+        "label": "27 vacation days"
+      }
+    ],
+    "cta": {
+      "headline": "Sound like you?",
+      "button": "Apply now",
+      "url": "werkenbij.havenstad.nl"
+    }
+  },
+  "script": [
+    "Love keeping things moving?",
+    {
+      "vo": "At Havenstad Logistics, we get forty thousand parcels a day to the right door, on time.",
+      "caption": "At Havenstad Logistics, we get 40,000 parcels a day to the right door, on time."
+    },
+    "As Warehouse Team Lead, you lead the evening shift, plan it so every truck leaves on time, and coach new colleagues.",
+    "You bring two years in logistics, team lead experience, and you stay calm when it gets busy.",
+    {
+      "vo": "In return: a strong salary, a lease bike, paid training, and twenty-seven vacation days.",
+      "caption": "In return: a strong salary, a lease bike, paid training, and 27 vacation days."
+    },
+    {
+      "vo": "Sound like you? Apply in two minutes at werkenbij dot havenstad dot n l.",
+      "caption": "Sound like you? Apply in two minutes at werkenbij.havenstad.nl"
+    }
+  ]
+}

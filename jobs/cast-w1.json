@@ -1,0 +1,20 @@
+{
+ "id": "cast-w1",
+ "template": "cast",
+ "brand": "../brands/clients/coolblue.json",
+ "formats": [
+  "16:9"
+ ],
+ "captions": false,
+ "rigs": {
+  "w1": {
+   "path": "assets/chars/w1/rig.json",
+   "recolor": {
+    "#f6c500": "#ff6600",
+    "#dd9a00": "#e05200",
+    "#0089ff": "#1d3f73",
+    "#c3e6f9": "#d4e9f8"
+   }
+  }
+ }
+}

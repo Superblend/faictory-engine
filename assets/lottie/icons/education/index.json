@@ -1,0 +1,88 @@
+[
+ {
+  "name": "01.Art_Painting",
+  "file": "01_art_painting.json",
+  "frames": 111,
+  "unknown": []
+ },
+ {
+  "name": "02.Book",
+  "file": "02_book.json",
+  "frames": 107,
+  "unknown": []
+ },
+ {
+  "name": "03.Calculator",
+  "file": "03_calculator.json",
+  "frames": 126,
+  "unknown": []
+ },
+ {
+  "name": "04.Chemistery",
+  "file": "04_chemistery.json",
+  "frames": 126,
+  "unknown": []
+ },
+ {
+  "name": "05.Double_Book",
+  "file": "05_double_book.json",
+  "frames": 107,
+  "unknown": []
+ },
+ {
+  "name": "06.Geometry_Sign",
+  "file": "06_geometry_sign.json",
+  "frames": 104,
+  "unknown": []
+ },
+ {
+  "name": "07.Laborarty",
+  "file": "07_laborarty.json",
+  "frames": 169,
+  "unknown": []
+ },
+ {
+  "name": "08.Microscope",
+  "file": "08_microscope.json",
+  "frames": 124,
+  "unknown": []
+ },
+ {
+  "name": "09.Pencil",
+  "file": "09_pencil.json",
+  "frames": 104,
+  "unknown": []
+ },
+ {
+  "name": "10.Science",
+  "file": "10_science.json",
+  "frames": 126,
+  "unknown": []
+ },
+ {
+  "name": "11.School",
+  "file": "11_school.json",
+  "frames": 109,
+  "unknown": []
+ },
+ {
+  "name": "12.Spaceship",
+  "file": "12_spaceship.json",
+  "frames": 126,
+  "unknown": []
+ },
+ {
+  "name": "13.University",
+  "file": "13_university.json",
+  "frames": 114,
+  "unknown": []
+ },
+ {
+  "name": "1920x1080 ALL PREVIEW",
+  "file": "1920x1080_all_preview.json",
+  "frames": 31,
+  "unknown": [
+   "layer:AVLayer"
+  ]
+ }
+]

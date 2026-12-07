@@ -1,0 +1,174 @@
+{
+  "template": "elearn-scenario",
+  "story": [
+    "SETUP: morning, a mail arrives (app, clock)",
+    "PRESSURE: the mail's urgent demand (toast, subject)",
+    "QUESTION: 'Wat doe jij?' with two choices, thinking bar",
+    "WRONG WAY: click → fake page → credentials → the scammer's reach spreads",
+    "REWIND: frames run backwards to the question",
+    "RIGHT WAY: check sender domain, hover link, spot pressure",
+    "SIGNS: the 3 signs listed on the real mail (focus spotlight)",
+    "REPORT: 'Phishing melden' → IT confirms (character vignette)",
+    "RECAP: sticky note with 3 lessons",
+    "DONE: lesson complete page"
+  ],
+  "scriptLines": 13,
+  "beats": [
+    0,
+    4.4,
+    10.2,
+    16,
+    22.6,
+    28.4,
+    31.6,
+    38,
+    44.2,
+    52.4,
+    58.6,
+    62.8,
+    68.4,
+    73
+  ],
+  "rules": [
+    "Content must match the client's own policy/source: domains, button labels, who to report to",
+    "Fictional names for colleagues; never a real person",
+    "Signs and lessons: 3 each, ≤ 6 words"
+  ],
+  "data": {
+    "appName": {
+      "type": "string"
+    },
+    "clock": {
+      "type": "string",
+      "ex": "ma 08:47"
+    },
+    "academy": {
+      "type": "string",
+      "ex": "Havenstad Academy"
+    },
+    "phish": {
+      "type": "object",
+      "shape": {
+        "name": "sender name",
+        "address": "look-alike address",
+        "time": "08:47",
+        "subject": "string",
+        "toast": "string[2]",
+        "body": "string[] lines",
+        "button": "string"
+      }
+    },
+    "realDomain": {
+      "type": "string"
+    },
+    "inbox": {
+      "type": "array",
+      "note": "[[from, subject, when, unread], ...] 6 rows, fictional"
+    },
+    "fakeUrl": {
+      "type": "string"
+    },
+    "userEmail": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string",
+      "ex": "Wat doe jij?"
+    },
+    "choiceA": {
+      "type": "string",
+      "ex": "Klikken"
+    },
+    "choiceB": {
+      "type": "string",
+      "ex": "Eerst checken"
+    },
+    "scammer": {
+      "type": "string"
+    },
+    "reach": {
+      "type": "string[]",
+      "note": "what the scammer reaches: mail, files, colleagues…"
+    },
+    "reachWords": {
+      "type": "string[]"
+    },
+    "howTitle": {
+      "type": "string"
+    },
+    "signs": {
+      "type": "string[]",
+      "len": 3
+    },
+    "realTag": {
+      "type": "string"
+    },
+    "fakeTag": {
+      "type": "string"
+    },
+    "pressure": {
+      "type": "string"
+    },
+    "pressureNote": {
+      "type": "string"
+    },
+    "linkUrl": {
+      "type": "string"
+    },
+    "linkDomain": {
+      "type": "string"
+    },
+    "noClick": {
+      "type": "string"
+    },
+    "reportedTitle": {
+      "type": "string"
+    },
+    "reportedSub": {
+      "type": "string"
+    },
+    "itLabel": {
+      "type": "string"
+    },
+    "colleagues": {
+      "type": "string[]"
+    },
+    "recap": {
+      "type": "string[]",
+      "len": 3
+    },
+    "doneLabel": {
+      "type": "string"
+    },
+    "lessonTitle": {
+      "type": "string"
+    },
+    "lessons": {
+      "type": "string[]",
+      "len": 3
+    },
+    "progressLabel": {
+      "type": "string"
+    },
+    "nextLabel": {
+      "type": "string"
+    },
+    "unlockAt": {
+      "type": "number?"
+    },
+    "recapAt": {
+      "type": "number?"
+    },
+    "arriveAt": {
+      "type": "number?"
+    },
+    "itCrop": {
+      "type": "object?",
+      "note": "keep from sample job"
+    },
+    "focus": {
+      "type": "object?",
+      "note": "keep from sample job"
+    }
+  }
+}

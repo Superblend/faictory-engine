@@ -1,0 +1,17 @@
+{
+  "name": "ANWB",
+  "logo": "anwb-logo.svg",
+  "colors": {
+    "primary": "#003D86",
+    "accent": "#FFCD00",
+    "ink": "#000307",
+    "background": "#F2F2F2",
+    "link": "#0071A4"
+  },
+  "fonts": {
+    "heading": "Clan Pro (licensed)",
+    "body": "Bernina Sans (licensed)"
+  },
+  "tone": "friendly, helpful ('We helpen je graag op weg')",
+  "source": "anwb.nl energie page (scanned 2026-11-25)"
+}

@@ -1,0 +1,329 @@
+{
+ "id": "coolblue-0KcH3mQD",
+ "template": "vacancy-journey",
+ "brand": "../brands/clients/coolblue.json",
+ "formats": [
+  "16:9"
+ ],
+ "captions": true,
+ "data": {
+  "hookText": "Elk pakket met een glimlach?",
+  "hookHighlight": "glimlach",
+  "hookNote": "jij?",
+  "role": "Planner Transport",
+  "roleSub": "Rotterdam · 40 uur · mbo",
+  "city": "Rotterdam",
+  "teamLabel": "jouw team",
+  "morningLabel": "startoverleg",
+  "scoreLabel": "Teamscore",
+  "betterLabel": "beter!",
+  "youLabel": "jij",
+  "onRouteLabel": "onderweg!",
+  "adminLabel": "administratie & analyses",
+  "floorLabel": "meehelpen op de vloer",
+  "card1Title": "Sollicitatiegesprek",
+  "card1Time": "10:00",
+  "card2Title": "Beoordelingsgesprek",
+  "card2Time": "14:30",
+  "contactLabel": "eerste aanspreekpunt",
+  "profileTitle": "PROFIEL",
+  "requirementsShort": [
+   "mbo-niveau",
+   "hands-on op de vloer",
+   "schakelt makkelijk"
+  ],
+  "matchLabel": "Yes, match!",
+  "benefits": [
+   {
+    "kind": "coins",
+    "title": "€3.000 – €3.600",
+    "sub": "bruto per maand"
+   },
+   {
+    "kind": "calendar",
+    "big": "27",
+    "title": "vakantiedagen",
+    "sub": "bij een fulltime contract"
+   },
+   {
+    "kind": "tag",
+    "big": "€500",
+    "title": "tot €500 korting",
+    "sub": "op je Coolblue-aankopen"
+   },
+   {
+    "kind": "steps",
+    "title": "doorgroeien",
+    "sub": "naar Teammanager Logistiek"
+   }
+  ],
+  "ctaButton": "Solliciteer direct",
+  "ctaUrl": "coolblue.nl/vacatures",
+  "ctaNote": "Tot snel!",
+  "beats": [
+   0,
+   4.4,
+   9.6,
+   15.6,
+   23.2,
+   29.2,
+   34.4,
+   43.4,
+   49
+  ]
+ },
+ "script": [
+  {
+   "vo": "Wil jij zorgen dat elk pakket met een glimlach aankomt?",
+   "caption": "Wil jij zorgen dat elk pakket met een glimlach aankomt?"
+  },
+  {
+   "vo": "Als Planner Transport in Rotterdam leid je je eigen team.",
+   "caption": "Als Planner Transport in Rotterdam leid je je eigen team."
+  },
+  {
+   "vo": "Je dag start met het startoverleg: jullie bespreken de scores, en wat er beter kan.",
+   "caption": "Je dag start met het startoverleg: jullie bespreken de scores en wat er beter kan."
+  },
+  {
+   "vo": "Is je team onderweg? Dan pak jij de administratie en analyses op, en help je mee op de vloer.",
+   "caption": "Is je team onderweg? Dan pak jij de administratie en analyses op, en help je mee op de vloer."
+  },
+  {
+   "vo": "Je voert sollicitatie- en beoordelingsgesprekken, en je bent het eerste aanspreekpunt voor je team.",
+   "caption": "Je voert sollicitatie- en beoordelingsgesprekken, en je bent het eerste aanspreekpunt voor je team."
+  },
+  {
+   "vo": "Je hebt mbo-niveau, staat graag zelf op de vloer, en schakelt makkelijk.",
+   "caption": "Je hebt mbo-niveau, staat graag zelf op de vloer en schakelt makkelijk."
+  },
+  {
+   "vo": "Daarvoor krijg je 3000 – 3600 euro per maand, 27 vakantiedagen, tot €500 korting en doorgroeien.",
+   "caption": "Daarvoor krijg je €3.000 – €3.600 per maand, 27 vakantiedagen, tot €500 korting en doorgroeien."
+  },
+  {
+   "vo": "Klinkt als jij? Solliciteer direct, op coolblue punt n l.",
+   "caption": "Klinkt als jij? Solliciteer direct op coolblue.nl"
+  }
+ ],
+ "lotties": {
+  "delivery": {
+   "path": "assets/lottie/collab/delivery_guy_handing_a_b.json",
+   "recolor": [
+    {
+     "from": "#5765ac",
+     "to": "#0090e3"
+    },
+    {
+     "from": "#6c7aba",
+     "to": "#47aeea"
+    },
+    {
+     "from": "#475598",
+     "to": "#0072d1"
+    },
+    {
+     "from": "#f28e22",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#f78f1e",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#e56823",
+     "to": "#e04f00"
+    },
+    {
+     "from": "#f28c3b",
+     "to": "#ff7a2e"
+    },
+    {
+     "from": "#ca4440",
+     "to": "#1d3f73"
+    },
+    {
+     "from": "#e05c57",
+     "to": "#2f5794"
+    },
+    {
+     "from": "#d2706e",
+     "to": "#46679c"
+    },
+    {
+     "from": "#a41f21",
+     "to": "#0f2240"
+    }
+   ],
+   "hide": [
+    "bush",
+    "background"
+   ]
+  },
+  "team": {
+   "path": "assets/lottie/collab/diverse_team_welcoming_e.json",
+   "recolor": [
+    {
+     "from": "#5765ac",
+     "to": "#0090e3"
+    },
+    {
+     "from": "#6c7aba",
+     "to": "#47aeea"
+    },
+    {
+     "from": "#475598",
+     "to": "#0072d1"
+    },
+    {
+     "from": "#f28e22",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#f78f1e",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#e56823",
+     "to": "#e04f00"
+    },
+    {
+     "from": "#f28c3b",
+     "to": "#ff7a2e"
+    },
+    {
+     "from": "#ca4440",
+     "to": "#1d3f73"
+    },
+    {
+     "from": "#e05c57",
+     "to": "#2f5794"
+    },
+    {
+     "from": "#d2706e",
+     "to": "#46679c"
+    },
+    {
+     "from": "#a41f21",
+     "to": "#0f2240"
+    }
+   ],
+   "hide": [
+    "bush",
+    "background"
+   ]
+  },
+  "highfive": {
+   "path": "assets/lottie/collab/two_folks_high-fiving.json",
+   "recolor": [
+    {
+     "from": "#5765ac",
+     "to": "#0090e3"
+    },
+    {
+     "from": "#6c7aba",
+     "to": "#47aeea"
+    },
+    {
+     "from": "#475598",
+     "to": "#0072d1"
+    },
+    {
+     "from": "#f28e22",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#f78f1e",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#e56823",
+     "to": "#e04f00"
+    },
+    {
+     "from": "#f28c3b",
+     "to": "#ff7a2e"
+    },
+    {
+     "from": "#ca4440",
+     "to": "#1d3f73"
+    },
+    {
+     "from": "#e05c57",
+     "to": "#2f5794"
+    },
+    {
+     "from": "#d2706e",
+     "to": "#46679c"
+    },
+    {
+     "from": "#a41f21",
+     "to": "#0f2240"
+    }
+   ],
+   "hide": [
+    "bush",
+    "background"
+   ]
+  },
+  "interview": {
+   "path": "assets/lottie/collab/two_young_professionals_.json",
+   "recolor": [
+    {
+     "from": "#5765ac",
+     "to": "#0090e3"
+    },
+    {
+     "from": "#6c7aba",
+     "to": "#47aeea"
+    },
+    {
+     "from": "#475598",
+     "to": "#0072d1"
+    },
+    {
+     "from": "#f28e22",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#f78f1e",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#e56823",
+     "to": "#e04f00"
+    },
+    {
+     "from": "#f28c3b",
+     "to": "#ff7a2e"
+    },
+    {
+     "from": "#ca4440",
+     "to": "#1d3f73"
+    },
+    {
+     "from": "#e05c57",
+     "to": "#2f5794"
+    },
+    {
+     "from": "#d2706e",
+     "to": "#46679c"
+    },
+    {
+     "from": "#a41f21",
+     "to": "#0f2240"
+    }
+   ],
+   "hide": [
+    "bush",
+    "background",
+    "evaporation"
+   ]
+  }
+ },
+ "voice": {
+  "voice_id": "7qdUFMklKPaaAVMsBTBt",
+  "name": "Roos dutch professional voice",
+  "style": 0.25
+ }
+}

@@ -1,0 +1,106 @@
+{
+  "template": "news-map",
+  "story": [
+    "HOOK: the line/road beyond a point turns red, big number + sub ('9 dagen' / 'geen treinen')",
+    "DATES: month calendar fills from first to last day",
+    "WORK: push into the closed stretch, who does what (source wording)",
+    "ROUTE A: replacement route strip with its stops; stops light up on the map",
+    "ROUTE B: second replacement route",
+    "END: source + brand"
+  ],
+  "scriptLines": 6,
+  "beats": [
+    0,
+    3.2,
+    7.4,
+    10.8,
+    16,
+    21.4,
+    25
+  ],
+  "geo": "needs geo.map cut with tools/geomap.py around the stations' bounding box",
+  "rules": [
+    "Only stations/stops named in the article; coordinates real (lon, lat)",
+    "Dates checked against the real calendar; source name on screen",
+    "highlight: words in the VO to mark in captions"
+  ],
+  "data": {
+    "stations": {
+      "type": "object",
+      "note": "name → [lon, lat] for every station or stop used"
+    },
+    "railStations": {
+      "type": "string[]",
+      "note": "closed stretch in order"
+    },
+    "openLine": {
+      "type": "string[]",
+      "note": "where trains still run, ending at the closure point"
+    },
+    "snelbus": {
+      "type": "string[]",
+      "note": "route A stops"
+    },
+    "stopbus": {
+      "type": "string[]",
+      "note": "route B stops"
+    },
+    "hookBig": {
+      "type": "string",
+      "ex": "9 dagen"
+    },
+    "hookSub": {
+      "type": "string",
+      "ex": "geen treinen"
+    },
+    "calTitle": {
+      "type": "string",
+      "ex": "november 2026"
+    },
+    "snelLabel": {
+      "type": "string",
+      "ex": "Snelbus"
+    },
+    "snelSub": {
+      "type": "string",
+      "ex": "3 stations"
+    },
+    "stopLabel": {
+      "type": "string",
+      "ex": "Stopbus"
+    },
+    "stopSub": {
+      "type": "string",
+      "ex": "6 stations"
+    },
+    "brandWord": {
+      "type": "string",
+      "ex": "Treinreiziger.nl"
+    },
+    "endLine": {
+      "type": "string",
+      "ex": "Meer reisnieuws"
+    },
+    "highlight": {
+      "type": "string[]"
+    },
+    "source": {
+      "type": "string",
+      "ex": "Bron: treinreiziger.nl, 16 nov 2026"
+    },
+    "labelLeft": {
+      "type": "string?"
+    },
+    "routeLabel": {
+      "type": "string?"
+    },
+    "workLabel": {
+      "type": "string",
+      "ex": "ProRail vernieuwt het spoor"
+    },
+    "busTitle": {
+      "type": "string",
+      "ex": "Bussen in plaats van treinen"
+    }
+  }
+}

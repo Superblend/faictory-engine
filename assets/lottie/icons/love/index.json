@@ -1,0 +1,80 @@
+[
+ {
+  "name": "01.Broken Heart",
+  "file": "01_broken_heart.json",
+  "frames": 97,
+  "unknown": []
+ },
+ {
+  "name": "02.Colorful Hearts",
+  "file": "02_colorful_hearts.json",
+  "frames": 112,
+  "unknown": []
+ },
+ {
+  "name": "03.Heart",
+  "file": "03_heart.json",
+  "frames": 97,
+  "unknown": []
+ },
+ {
+  "name": "04.InLove",
+  "file": "04_inlove.json",
+  "frames": 107,
+  "unknown": []
+ },
+ {
+  "name": "05.LoveChat",
+  "file": "05_lovechat.json",
+  "frames": 100,
+  "unknown": []
+ },
+ {
+  "name": "06.LoveGift",
+  "file": "06_lovegift.json",
+  "frames": 109,
+  "unknown": []
+ },
+ {
+  "name": "07.LoveKey",
+  "file": "07_lovekey.json",
+  "frames": 106,
+  "unknown": []
+ },
+ {
+  "name": "08.LoveLetter",
+  "file": "08_loveletter.json",
+  "frames": 122,
+  "unknown": []
+ },
+ {
+  "name": "09.LoveLock",
+  "file": "09_lovelock.json",
+  "frames": 112,
+  "unknown": []
+ },
+ {
+  "name": "10.LoveSearch",
+  "file": "10_lovesearch.json",
+  "frames": 108,
+  "unknown": []
+ },
+ {
+  "name": "11.OnlineChat",
+  "file": "11_onlinechat.json",
+  "frames": 106,
+  "unknown": []
+ },
+ {
+  "name": "12.Rose",
+  "file": "12_rose.json",
+  "frames": 111,
+  "unknown": []
+ },
+ {
+  "name": "13.Shopping",
+  "file": "13_shopping.json",
+  "frames": 99,
+  "unknown": []
+ }
+]

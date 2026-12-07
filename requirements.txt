@@ -1,0 +1,7 @@
+playwright
+numpy
+scipy
+pillow
+fastapi
+uvicorn
+python-multipart

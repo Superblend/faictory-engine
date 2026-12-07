@@ -1,0 +1,70 @@
+[
+ {
+  "name": "01.Airplane",
+  "file": "01_airplane.json",
+  "frames": 108,
+  "unknown": []
+ },
+ {
+  "name": "02.Bicycle",
+  "file": "02_bicycle.json",
+  "frames": 123,
+  "unknown": []
+ },
+ {
+  "name": "03.Boat",
+  "file": "03_boat.json",
+  "frames": 104,
+  "unknown": []
+ },
+ {
+  "name": "04.Bus",
+  "file": "04_bus.json",
+  "frames": 109,
+  "unknown": []
+ },
+ {
+  "name": "05.Car",
+  "file": "05_car.json",
+  "frames": 100,
+  "unknown": []
+ },
+ {
+  "name": "06.Map",
+  "file": "06_map.json",
+  "frames": 97,
+  "unknown": []
+ },
+ {
+  "name": "07.Ship",
+  "file": "07_ship.json",
+  "frames": 117,
+  "unknown": []
+ },
+ {
+  "name": "08.Taxi",
+  "file": "08_taxi.json",
+  "frames": 111,
+  "unknown": []
+ },
+ {
+  "name": "09.Train",
+  "file": "09_train.json",
+  "frames": 128,
+  "unknown": []
+ },
+ {
+  "name": "10.Truck",
+  "file": "10_truck.json",
+  "frames": 106,
+  "unknown": []
+ },
+ {
+  "name": "4096X2160 _ 4K_ALL PREVIEW",
+  "file": "4096x2160_4k_all_preview.json",
+  "frames": 31,
+  "unknown": [
+   "layer:AVLayer"
+  ]
+ }
+]

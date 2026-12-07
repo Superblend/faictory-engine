@@ -1,0 +1,70 @@
+[
+ {
+  "name": "01.Apple",
+  "file": "01_apple.json",
+  "frames": 108,
+  "unknown": []
+ },
+ {
+  "name": "02.Avacado",
+  "file": "02_avacado.json",
+  "frames": 105,
+  "unknown": []
+ },
+ {
+  "name": "03.Bannana",
+  "file": "03_bannana.json",
+  "frames": 112,
+  "unknown": []
+ },
+ {
+  "name": "04.Cherry",
+  "file": "04_cherry.json",
+  "frames": 114,
+  "unknown": []
+ },
+ {
+  "name": "05.Lemon",
+  "file": "05_lemon.json",
+  "frames": 102,
+  "unknown": []
+ },
+ {
+  "name": "06.Orange_Slice",
+  "file": "06_orange_slice.json",
+  "frames": 98,
+  "unknown": []
+ },
+ {
+  "name": "07.Orange",
+  "file": "07_orange.json",
+  "frames": 100,
+  "unknown": []
+ },
+ {
+  "name": "08.Pear",
+  "file": "08_pear.json",
+  "frames": 108,
+  "unknown": []
+ },
+ {
+  "name": "09.Strawberry",
+  "file": "09_strawberry.json",
+  "frames": 98,
+  "unknown": []
+ },
+ {
+  "name": "10.Watermelon",
+  "file": "10_watermelon.json",
+  "frames": 106,
+  "unknown": []
+ },
+ {
+  "name": "1920x1080 FULL HD (Resizable)",
+  "file": "1920x1080_full_hd_resizable.json",
+  "frames": 31,
+  "unknown": [
+   "layer:AVLayer"
+  ]
+ }
+]

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#000;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>const TEMPLATES = {};</script>
+<script src="core.js"></script>
+<script src="brand.js"></script>
+<script src="kit-flat.js"></script>
+<script src="rig.js"></script>
+<script src="../assets/rigs/fp/rig.js"></script><script src="../assets/rigs/fp/rig2.js"></script>
+<script src="lib/lottie_svg.min.js"></script><script src="lottie.js"></script><script src="lib/ph-icons.js"></script><script src="mg.js"></script><script src="film.js"></script>
+<script src="svgrig.js"></script><script src="skin.js"></script><script src="specs/fpspec.js"></script><script src="rigctl.js"></script>
+<script src="../assets/rigs/agency_man/spec.js"></script><script src="../assets/rigs/phone_man/spec.js"></script><script src="../assets/rigs/laptop_man/spec.js"></script>
+<script src="../templates/vacancy/template.js"></script>
+<script src="../templates/vacancy-route/template.js"></script>
+<script src="../templates/chartest/template.js"></script>
+<script src="../templates/cast/template.js"></script>
+<script src="../templates/vacancy-mg/template.js"></script>
+<script src="../templates/vacancy-journey/template.js"></script>
+<script src="../templates/news-map/template.js"></script>
+<script src="../templates/elearn-scenario/template.js"></script>
+<script>
+// Renderer contract:
+//   await setup(spec)  -> { duration, beats, captions }   (spec.brand is the brand object, logo as data URL)
+//   render(t)          -> draws frame t into the page
+const DEFS = `<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".14"/></filter></defs>`;
+let VIDEO = null;
+async function loadFonts(brand) {
+  const f = brand.font || {};
+  const files = f.files || { 500: 'fonts/pop500.woff2', 600: 'fonts/pop600.woff2', 700: 'fonts/pop700.woff2' };
+  await Promise.all(Object.entries(files).map(async ([w, url]) => { const ff = new FontFace('Brand', `url(${url})`, { weight: w }); await ff.load(); document.fonts.add(ff); }));
+  // house families used by the style kits (free fonts; a brand file can override them with its own files)
+  const fam = Object.assign({ Sans: { 400: 'fonts/open-sans-latin-400-normal.woff2', 600: 'fonts/open-sans-latin-600-normal.woff2', 700: 'fonts/open-sans-latin-700-normal.woff2', 800: 'fonts/open-sans-latin-800-normal.woff2' },
+    Slab: { 700: 'fonts/bitter-latin-700-normal.woff2', 800: 'fonts/bitter-latin-800-normal.woff2' }, Hand: { 600: 'fonts/caveat-latin-600-normal.woff2', 700: 'fonts/caveat-latin-700-normal.woff2' } }, f.families || {});
+  await Promise.all(Object.entries(fam).flatMap(([name, ws]) => Object.entries(ws).map(async ([w, url]) => { const ff = new FontFace(name, `url(${url})`, { weight: w }); await ff.load(); document.fonts.add(ff); })));
+}
+async function logoAspect(src) {
+  if (!src) return 3;
+  return new Promise(res => { const im = new Image(); im.onload = () => res(im.naturalWidth / im.naturalHeight || 3); im.onerror = () => res(3); im.src = src; });
+}
+window.setup = async function (spec) {
+  const [w, h] = spec.size;
+  STAGE = { W: w, H: h };
+  const svg = document.getElementById('s'); svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  await loadFonts(spec.brand);
+  spec.brand.logoAspect = spec.brand.logoAspect || await logoAspect(spec.brand.logo);
+  const T = makeTheme(spec.brand);
+  if (TEMPLATES[spec.template].init) await TEMPLATES[spec.template].init(spec, T);
+  VIDEO = TEMPLATES[spec.template].build(spec, T);
+  return { duration: VIDEO.duration, beats: VIDEO.beats.map(b => ({ t0: b.t0, t1: b.t1, vo: b.vo })), captions: VIDEO.captions, events: VIDEO.events || [] };
+};
+window.render = function (t) { _uid = 0; document.getElementById('s').innerHTML = DEFS + VIDEO.frame(t); };
+</script>
+</body></html>

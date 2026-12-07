@@ -1,0 +1,74 @@
+{
+  "id": "linde-verpleegkundige",
+  "template": "vacancy",
+  "brand": "../brands/linde.json",
+  "formats": [
+    "16:9"
+  ],
+  "captions": true,
+  "data": {
+    "company": "Zorggroep Linde",
+    "role": "Wijkverpleegkundige",
+    "location": "Utrecht-Oost",
+    "city": "Utrecht",
+    "hours": "24–36 uur",
+    "hook": "Zorg die écht verschil maakt?",
+    "hookHighlight": "verschil",
+    "about": "Wij helpen 1.200 cliënten om zo lang mogelijk thuis te wonen.",
+    "facts": [
+      "180 collega's",
+      "Kleine teams",
+      "Utrecht-Oost"
+    ],
+    "tasks": [
+      "Je bezoekt cliënten thuis in je eigen wijk",
+      "Je stelt samen met hen een zorgplan op",
+      "Je werkt nauw samen met huisartsen",
+      "Je coacht leerlingen in je team"
+    ],
+    "requirements": [
+      "Hbo-diploma verpleegkunde",
+      "BIG-registratie",
+      "Rijbewijs B",
+      "Zelfstandig en betrokken"
+    ],
+    "benefits": [
+      {
+        "value": "€3.300–€4.700",
+        "label": "per maand (CAO VVT)"
+      },
+      {
+        "label": "E-bike van de zaak"
+      },
+      {
+        "label": "Opleidingsbudget"
+      },
+      {
+        "label": "Flexibel rooster"
+      }
+    ],
+    "tasksTitle": "Als Wijkverpleegkundige:",
+    "youTitle": "Jouw profiel",
+    "matchLabel": "Match!",
+    "benefitsTitle": "Wat je krijgt",
+    "cta": {
+      "headline": "Herken je jezelf?",
+      "button": "Solliciteer nu",
+      "url": "werkenbij.linde.nl"
+    }
+  },
+  "script": [
+    "Zorg die écht verschil maakt?",
+    {
+      "vo": "Zorggroep Linde helpt twaalfhonderd cliënten om zo lang mogelijk thuis te wonen.",
+      "caption": "Zorggroep Linde helpt 1.200 cliënten om zo lang mogelijk thuis te wonen."
+    },
+    "Als wijkverpleegkundige bezoek je cliënten thuis, maak je samen een zorgplan en werk je nauw samen met huisartsen.",
+    "Je hebt een hbo-diploma, een BIG-registratie en een rijbewijs.",
+    "Daarvoor krijg je een goed salaris, een e-bike, opleidingsbudget en een flexibel rooster.",
+    {
+      "vo": "Herken je jezelf? Solliciteer in twee minuten via werkenbij punt linde punt n l.",
+      "caption": "Herken je jezelf? Solliciteer in twee minuten via werkenbij.linde.nl"
+    }
+  ]
+}

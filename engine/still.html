@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- STILL: render one frame of a job without Python.
+     chrome --headless=new --allow-file-access-from-files --virtual-time-budget=30000 --window-size=1920,1080
+            --screenshot=out.png "file:///.../engine/still.html?job=file:///.../jobs/x.json&t=4.2&w=1920&h=1080"
+     Loads the job like render/render.py load_job (brand, logo -> data URL, lotties, geo, kits, rigs), then setup + render(t).
+     Used by the platform worker for storyboard / QA stills on machines without the full render stack. -->
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#000;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>const TEMPLATES = {};</script>
+<script src="core.js"></script>
+<script src="brand.js"></script>
+<script src="kit-flat.js"></script>
+<script src="rig.js"></script>
+<script src="../assets/rigs/fp/rig.js"></script><script src="../assets/rigs/fp/rig2.js"></script>
+<script src="lib/lottie_svg.min.js"></script><script src="lottie.js"></script><script src="lib/ph-icons.js"></script><script src="mg.js"></script><script src="film.js"></script>
+<script src="svgrig.js"></script><script src="skin.js"></script><script src="specs/fpspec.js"></script><script src="rigctl.js"></script>
+<script src="../assets/rigs/agency_man/spec.js"></script><script src="../assets/rigs/phone_man/spec.js"></script><script src="../assets/rigs/laptop_man/spec.js"></script>
+<script src="../templates/vacancy/template.js"></script>
+<script src="../templates/vacancy-route/template.js"></script>
+<script src="../templates/chartest/template.js"></script>
+<script src="../templates/cast/template.js"></script>
+<script src="../templates/vacancy-mg/template.js"></script>
+<script src="../templates/vacancy-journey/template.js"></script>
+<script src="../templates/news-map/template.js"></script>
+<script src="../templates/elearn-scenario/template.js"></script>
+<script>
+const DEFS = `<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".14"/></filter></defs>`;
+let VIDEO = null;
+const Q = new URLSearchParams(location.search);
+const ROOT = new URL('../', location.href).href;            // repo root as file:// URL
+const JOB_URL = Q.get('job');
+const jobDir = JOB_URL.slice(0, JOB_URL.lastIndexOf('/') + 1);
+// fetch() refuses file:// even with --allow-file-access-from-files; XHR works.
+function get(url, type) {
+  return new Promise((res, rej) => {
+    const x = new XMLHttpRequest(); x.open('GET', url); x.responseType = type === 'blob' ? 'blob' : 'text';
+    x.onload = () => (x.status === 200 || x.status === 0) ? res(x.response) : rej(new Error('HTTP ' + x.status + ' ' + url));
+    x.onerror = () => rej(new Error('load failed ' + url)); x.send();
+  });
+}
+const getJSON = async u => JSON.parse(await get(u));
+function mime(u) { u = u.toLowerCase(); return u.endsWith('.svg') ? 'image/svg+xml' : u.endsWith('.png') ? 'image/png' : (u.endsWith('.jpg') || u.endsWith('.jpeg')) ? 'image/jpeg' : u.endsWith('.webp') ? 'image/webp' : 'application/octet-stream'; }
+const dataURL = async u => { const b = await get(u, 'blob'); return new Promise(res => { const r = new FileReader(); r.onload = () => res('data:' + mime(u) + ';base64,' + r.result.split(',')[1]); r.readAsDataURL(b); }); };
+async function loadJob() {
+  const job = await getJSON(JOB_URL);
+  const bURL = new URL(job.brand, jobDir).href, bDir = bURL.slice(0, bURL.lastIndexOf('/') + 1);
+  const brand = await getJSON(bURL);
+  if (brand.logo && !String(brand.logo).startsWith('data:')) brand.logo = await dataURL(new URL(brand.logo, bDir).href);
+  if (brand.font && brand.font.files) for (const w in brand.font.files) brand.font.files[w] = new URL(brand.font.files[w], bDir).href;
+  job.brand = brand;
+  for (const k in job.kits || {}) { const v = job.kits[k]; v.data = await getJSON(ROOT + v.path); try { v.headOffsets = await getJSON(ROOT + v.path.slice(0, v.path.lastIndexOf('/') + 1) + 'head_offsets.json'); } catch (e) {} }
+  for (const k in job.lotties || {}) job.lotties[k].data = await get(ROOT + job.lotties[k].path);
+  for (const k in job.geo || {}) job.geo[k] = await getJSON(ROOT + job.geo[k]);
+  for (const k in job.rigs || {}) job.rigs[k].data = await getJSON(ROOT + job.rigs[k].path);
+  if (job.vo && job.vo.file) job.vo.file = new URL(job.vo.file, jobDir).href;
+  if (Q.get('vo')) job.vo = await getJSON(Q.get('vo'));   // optional: a VO timeline JSON (beats + lines) from render/vo.py
+  return job;
+}
+async function loadFonts(brand) {
+  const f = brand.font || {};
+  const files = f.files || { 500: 'fonts/pop500.woff2', 600: 'fonts/pop600.woff2', 700: 'fonts/pop700.woff2' };
+  await Promise.all(Object.entries(files).map(async ([w, url]) => { const ff = new FontFace('Brand', `url(${url})`, { weight: w }); await ff.load(); document.fonts.add(ff); }));
+  const fam = Object.assign({ Sans: { 400: 'fonts/open-sans-latin-400-normal.woff2', 600: 'fonts/open-sans-latin-600-normal.woff2', 700: 'fonts/open-sans-latin-700-normal.woff2', 800: 'fonts/open-sans-latin-800-normal.woff2' },
+    Slab: { 700: 'fonts/bitter-latin-700-normal.woff2', 800: 'fonts/bitter-latin-800-normal.woff2' }, Hand: { 600: 'fonts/caveat-latin-600-normal.woff2', 700: 'fonts/caveat-latin-700-normal.woff2' } }, f.families || {});
+  await Promise.all(Object.entries(fam).flatMap(([name, ws]) => Object.entries(ws).map(async ([w, url]) => { const ff = new FontFace(name, `url(${url})`, { weight: w }); await ff.load(); document.fonts.add(ff); })));
+}
+// ?fieldmap=1: which beats does each data field draw in? Change one field at a time and compare the frames per beat.
+// Exact for any template (frame(t) is pure), no hand-kept mapping. The platform uses it to show feedback per scene.
+function fieldMap(spec, T, base) {
+  const beats = base.beats, times = beats.map(b => [.15, .5, .85].map(f => b.t0 + (b.t1 - b.t0) * f));
+  const frames = v => times.map(ts => ts.map(t => { _uid = 0; return v.frame(t); }).join('\u0001'));
+  const ref = frames(base);
+  const bump = x => typeof x === 'string' ? (/^-?\d+(\.\d+)?$/.test(x.trim()) ? String(+x + 7) : x + 'Zq9') : typeof x === 'number' ? x + 1.37 : Array.isArray(x) ? x.map(bump) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, bump(v)])) : x;
+  const out = {};
+  // also test schema fields the job does not have yet (?fields=a,b): set them to a probe value
+  const extra = (Q.get('fields') || '').split(',').filter(k => k && !(k in (spec.data || {})));
+  for (const k of [...Object.keys(spec.data || {}), ...extra]) {
+    if (k === 'beats') continue;
+    try {
+      const s2 = Object.assign({}, spec, { data: Object.assign({}, spec.data, { [k]: k in spec.data ? bump(spec.data[k]) : 'Zq9 probe' }) });
+      const f = frames(TEMPLATES[spec.template].build(s2, T));
+      out[k] = f.map((x, i) => x === ref[i] ? -1 : i).filter(i => i >= 0);
+    } catch (e) { out[k] = beats.map((_, i) => i); }   // the template cannot take a changed value here: treat as used everywhere
+  }
+  return { beats: beats.map(b => ({ t0: b.t0, t1: b.t1 })), fields: out };
+}
+function logoAspect(src) { if (!src) return 3; return new Promise(res => { const im = new Image(); im.onload = () => res(im.naturalWidth / im.naturalHeight || 3); im.onerror = () => res(3); im.src = src; }); }
+(async () => {
+  try {
+    const spec = await loadJob();
+    const w = +(Q.get('w') || 1920), h = +(Q.get('h') || 1080);
+    spec.size = [w, h];
+    STAGE = { W: w, H: h };
+    const svg = document.getElementById('s'); svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    await loadFonts(spec.brand);
+    spec.brand.logoAspect = spec.brand.logoAspect || await logoAspect(spec.brand.logo);
+    const T = makeTheme(spec.brand);
+    if (TEMPLATES[spec.template].init) await TEMPLATES[spec.template].init(spec, T);
+    VIDEO = TEMPLATES[spec.template].build(spec, T);
+    const info = { duration: VIDEO.duration, beats: VIDEO.beats.map(b => ({ t0: b.t0, t1: b.t1, vo: b.vo })), captions: VIDEO.captions, events: VIDEO.events || [] };
+    window.INFO = info;
+    if (Q.get('fieldmap') === '1') { document.body.setAttribute('data-fieldmap', JSON.stringify(fieldMap(spec, T, VIDEO))); document.title = 'ok'; return; }
+    const t = Q.has('t') ? +Q.get('t') : 0;
+    _uid = 0; svg.innerHTML = DEFS + VIDEO.frame(t);
+    document.title = 'ok';
+    document.body.setAttribute('data-info', JSON.stringify(info));   // read with --dump-dom to probe duration/beats
+  } catch (e) { document.title = 'error ' + e.message; document.body.setAttribute('data-error', String(e && e.stack || e)); }
+})();
+</script>
+</body></html>

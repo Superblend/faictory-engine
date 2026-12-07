@@ -1,0 +1,70 @@
+[
+ {
+  "name": "01.Arcade_Console",
+  "file": "01_arcade_console.json",
+  "frames": 98,
+  "unknown": []
+ },
+ {
+  "name": "02.Cards",
+  "file": "02_cards.json",
+  "frames": 93,
+  "unknown": []
+ },
+ {
+  "name": "03.Cheese",
+  "file": "03_cheese.json",
+  "frames": 111,
+  "unknown": []
+ },
+ {
+  "name": "04.Dice",
+  "file": "04_dice.json",
+  "frames": 102,
+  "unknown": []
+ },
+ {
+  "name": "05.Joystick",
+  "file": "05_joystick.json",
+  "frames": 114,
+  "unknown": []
+ },
+ {
+  "name": "06.Gaming_Console",
+  "file": "06_gaming_console.json",
+  "frames": 94,
+  "unknown": []
+ },
+ {
+  "name": "07.Joystick_2",
+  "file": "07_joystick_2.json",
+  "frames": 101,
+  "unknown": []
+ },
+ {
+  "name": "08.Joystick_3",
+  "file": "08_joystick_3.json",
+  "frames": 92,
+  "unknown": []
+ },
+ {
+  "name": "09.Console",
+  "file": "09_console.json",
+  "frames": 97,
+  "unknown": []
+ },
+ {
+  "name": "10.VR",
+  "file": "10_vr.json",
+  "frames": 132,
+  "unknown": []
+ },
+ {
+  "name": "1920x1080 FULL HD",
+  "file": "1920x1080_full_hd.json",
+  "frames": 31,
+  "unknown": [
+   "layer:AVLayer"
+  ]
+ }
+]

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200">
+  <g transform="translate(20,30)">
+    <rect x="0" y="70" width="64" height="64" rx="12" fill="#0F6E8C"/>
+    <rect x="72" y="70" width="64" height="64" rx="12" fill="#0F6E8C"/>
+    <rect x="36" y="0" width="64" height="64" rx="12" fill="#FFB020"/>
+  </g>
+  <text x="185" y="112" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#10263A">Havenstad</text>
+  <text x="188" y="160" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="9" fill="#0F6E8C">LOGISTICS</text>
+</svg>

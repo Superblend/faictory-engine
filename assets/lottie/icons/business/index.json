@@ -1,0 +1,154 @@
+[
+ {
+  "name": "01.BarGraph_1",
+  "file": "01_bargraph_1.json",
+  "frames": 107,
+  "unknown": []
+ },
+ {
+  "name": "02.BarGraph_2",
+  "file": "02_bargraph_2.json",
+  "frames": 38,
+  "unknown": []
+ },
+ {
+  "name": "03.Bitcoin",
+  "file": "03_bitcoin.json",
+  "frames": 44,
+  "unknown": []
+ },
+ {
+  "name": "04.Briefcase",
+  "file": "04_briefcase.json",
+  "frames": 31,
+  "unknown": []
+ },
+ {
+  "name": "05.Business Strategy",
+  "file": "05_business_strategy.json",
+  "frames": 115,
+  "unknown": []
+ },
+ {
+  "name": "06.Calclutor",
+  "file": "06_calclutor.json",
+  "frames": 33,
+  "unknown": []
+ },
+ {
+  "name": "07.Card",
+  "file": "07_card.json",
+  "frames": 31,
+  "unknown": []
+ },
+ {
+  "name": "08.Circle_Graph",
+  "file": "08_circle_graph.json",
+  "frames": 102,
+  "unknown": []
+ },
+ {
+  "name": "09.Dollar_Coin",
+  "file": "09_dollar_coin.json",
+  "frames": 42,
+  "unknown": []
+ },
+ {
+  "name": "10.Dollar_Sign",
+  "file": "10_dollar_sign.json",
+  "frames": 42,
+  "unknown": []
+ },
+ {
+  "name": "11.Dollar_Sign_Smartphone",
+  "file": "11_dollar_sign_smartphone.json",
+  "frames": 42,
+  "unknown": []
+ },
+ {
+  "name": "12.Dollar_Sign_Cloud",
+  "file": "12_dollar_sign_cloud.json",
+  "frames": 42,
+  "unknown": []
+ },
+ {
+  "name": "13.Dollar_Sign_Bill",
+  "file": "13_dollar_sign_bill.json",
+  "frames": 46,
+  "unknown": []
+ },
+ {
+  "name": "14.Dollar_Multiple_Bill",
+  "file": "14_dollar_multiple_bill.json",
+  "frames": 33,
+  "unknown": []
+ },
+ {
+  "name": "15.DoT_Graph",
+  "file": "15_dot_graph.json",
+  "frames": 101,
+  "unknown": []
+ },
+ {
+  "name": "16.Euro Bill",
+  "file": "16_euro_bill.json",
+  "frames": 38,
+  "unknown": []
+ },
+ {
+  "name": "17.Euro_Coin",
+  "file": "17_euro_coin.json",
+  "frames": 42,
+  "unknown": []
+ },
+ {
+  "name": "18.Invoice",
+  "file": "18_invoice.json",
+  "frames": 31,
+  "unknown": []
+ },
+ {
+  "name": "19.Money_Bag",
+  "file": "19_money_bag.json",
+  "frames": 115,
+  "unknown": [
+   "ADBE Vector Fill Opacity"
+  ]
+ },
+ {
+  "name": "20.Money_Bundle_Single",
+  "file": "20_money_bundle_single.json",
+  "frames": 33,
+  "unknown": []
+ },
+ {
+  "name": "21.Money_Bundle_Multiple",
+  "file": "21_money_bundle_multiple.json",
+  "frames": 45,
+  "unknown": []
+ },
+ {
+  "name": "22.Partnership",
+  "file": "22_partnership.json",
+  "frames": 95,
+  "unknown": []
+ },
+ {
+  "name": "23.Sales",
+  "file": "23_sales.json",
+  "frames": 95,
+  "unknown": []
+ },
+ {
+  "name": "24.Structure",
+  "file": "24_structure.json",
+  "frames": 92,
+  "unknown": []
+ },
+ {
+  "name": "25.Traget",
+  "file": "25_traget.json",
+  "frames": 101,
+  "unknown": []
+ }
+]

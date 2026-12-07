@@ -1,0 +1,82 @@
+[
+ {
+  "name": "3D_Glasses",
+  "file": "3d_glasses.json",
+  "frames": 98,
+  "unknown": []
+ },
+ {
+  "name": "Camera",
+  "file": "camera.json",
+  "frames": 97,
+  "unknown": []
+ },
+ {
+  "name": "Cassette",
+  "file": "cassette.json",
+  "frames": 94,
+  "unknown": []
+ },
+ {
+  "name": "Equalizer",
+  "file": "equalizer.json",
+  "frames": 97,
+  "unknown": []
+ },
+ {
+  "name": "Film Reel",
+  "file": "film_reel.json",
+  "frames": 99,
+  "unknown": []
+ },
+ {
+  "name": "Image",
+  "file": "image.json",
+  "frames": 100,
+  "unknown": []
+ },
+ {
+  "name": "Mic",
+  "file": "mic.json",
+  "frames": 94,
+  "unknown": []
+ },
+ {
+  "name": "Movie_Camera",
+  "file": "movie_camera.json",
+  "frames": 97,
+  "unknown": []
+ },
+ {
+  "name": "MP3_Player",
+  "file": "mp3_player.json",
+  "frames": 104,
+  "unknown": []
+ },
+ {
+  "name": "Play_Button",
+  "file": "play_button.json",
+  "frames": 93,
+  "unknown": []
+ },
+ {
+  "name": "Radio",
+  "file": "radio.json",
+  "frames": 113,
+  "unknown": []
+ },
+ {
+  "name": "Studio_Mic",
+  "file": "studio_mic.json",
+  "frames": 104,
+  "unknown": []
+ },
+ {
+  "name": "ALL PREVIEW",
+  "file": "all_preview.json",
+  "frames": 31,
+  "unknown": [
+   "layer:AVLayer"
+  ]
+ }
+]

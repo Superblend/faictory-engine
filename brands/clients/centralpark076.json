@@ -1,0 +1,21 @@
+{
+  "name": "Central Park 076",
+  "logo": "centralpark076-logo-gold.svg",
+  "logo_variants": {
+    "white": "centralpark076-logo.svg",
+    "black": "centralpark076-logo-black.svg"
+  },
+  "colors": {
+    "primary": "#B7A64F",
+    "ink": "#202020",
+    "background": "#F3F1EC",
+    "dark": "#000000"
+  },
+  "fonts": {
+    "heading": "Poppins 700/800",
+    "body": "Poppins"
+  },
+  "tone": "premium, calm, architectural",
+  "renders": "3072px header renders on centralpark076.nl (need download from client/agent)",
+  "source": "centralpark076.nl (scanned 2026-11-25)"
+}

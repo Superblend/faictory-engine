@@ -1,0 +1,70 @@
+[
+ {
+  "name": "Bread_piece",
+  "file": "bread_piece.json",
+  "frames": 94,
+  "unknown": []
+ },
+ {
+  "name": "Cheese",
+  "file": "cheese.json",
+  "frames": 92,
+  "unknown": []
+ },
+ {
+  "name": "Chicken Meat",
+  "file": "chicken_meat.json",
+  "frames": 94,
+  "unknown": []
+ },
+ {
+  "name": "Cupcake",
+  "file": "cupcake.json",
+  "frames": 101,
+  "unknown": []
+ },
+ {
+  "name": "Egg",
+  "file": "egg.json",
+  "frames": 94,
+  "unknown": []
+ },
+ {
+  "name": "Hot Dog",
+  "file": "hot_dog.json",
+  "frames": 100,
+  "unknown": []
+ },
+ {
+  "name": "Ice Cream",
+  "file": "ice_cream.json",
+  "frames": 97,
+  "unknown": []
+ },
+ {
+  "name": "Meat",
+  "file": "meat.json",
+  "frames": 98,
+  "unknown": []
+ },
+ {
+  "name": "Soup",
+  "file": "soup.json",
+  "frames": 94,
+  "unknown": []
+ },
+ {
+  "name": "Warp",
+  "file": "warp.json",
+  "frames": 111,
+  "unknown": []
+ },
+ {
+  "name": "1920x1080_FULL_HD",
+  "file": "1920x1080_full_hd.json",
+  "frames": 31,
+  "unknown": [
+   "layer:AVLayer"
+  ]
+ }
+]

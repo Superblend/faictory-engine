@@ -1,0 +1,19 @@
+{
+  "name": "Hartstichting",
+  "logo": null,
+  "logo_note": "logo at hartstichting.nl/images/spa/logo--hs.svg (10KB) — fetch when building",
+  "colors": {
+    "primary": "#E30820",
+    "ink": "#181717",
+    "background": "#FAF6F4",
+    "warm": "#FEF0EA",
+    "teal": "#D8F5F5",
+    "deep": "#701F29"
+  },
+  "fonts": {
+    "heading": "Campton 600 (licensed)",
+    "body": "Campton"
+  },
+  "tone": "warm, reassuring, action-oriented",
+  "source": "hartstichting.nl/reanimatie (scanned 2026-11-25)"
+}

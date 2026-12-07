@@ -1,0 +1,70 @@
+[
+ {
+  "name": "01.Earth",
+  "file": "01_earth.json",
+  "frames": 95,
+  "unknown": []
+ },
+ {
+  "name": "02.Moon",
+  "file": "02_moon.json",
+  "frames": 95,
+  "unknown": []
+ },
+ {
+  "name": "03.Sat",
+  "file": "03_sat.json",
+  "frames": 107,
+  "unknown": []
+ },
+ {
+  "name": "04.Saturn",
+  "file": "04_saturn.json",
+  "frames": 101,
+  "unknown": []
+ },
+ {
+  "name": "05.Solar_System",
+  "file": "05_solar_system.json",
+  "frames": 104,
+  "unknown": []
+ },
+ {
+  "name": "06.Space_Rocket",
+  "file": "06_space_rocket.json",
+  "frames": 192,
+  "unknown": []
+ },
+ {
+  "name": "07.Space_Station",
+  "file": "07_space_station.json",
+  "frames": 105,
+  "unknown": []
+ },
+ {
+  "name": "08.Sun",
+  "file": "08_sun.json",
+  "frames": 101,
+  "unknown": []
+ },
+ {
+  "name": "09.Telescope",
+  "file": "09_telescope.json",
+  "frames": 107,
+  "unknown": []
+ },
+ {
+  "name": "10.UFO",
+  "file": "10_ufo.json",
+  "frames": 104,
+  "unknown": []
+ },
+ {
+  "name": "1920x1080 FULL HD",
+  "file": "1920x1080_full_hd.json",
+  "frames": 31,
+  "unknown": [
+   "layer:AVLayer"
+  ]
+ }
+]

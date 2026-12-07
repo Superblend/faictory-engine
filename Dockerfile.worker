@@ -1,0 +1,19 @@
+# EVA render worker (Railway). Chromium + its system libraries come from the Playwright image; ffmpeg from apt.
+# Build context = repo root (engine, templates, assets, brands and render are baked in; client brands and jobs arrive with each task).
+FROM mcr.microsoft.com/playwright/python:v1.49.1-noble
+
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY render/requirements-worker.txt render/requirements-worker.txt
+RUN pip install --no-cache-dir -r render/requirements-worker.txt
+
+COPY engine engine
+COPY templates templates
+COPY assets assets
+COPY brands brands
+COPY render render
+
+# no CHROME path: render.py then uses Playwright's bundled Chromium
+ENV CHROME="" PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8
+CMD ["python", "render/worker.py"]

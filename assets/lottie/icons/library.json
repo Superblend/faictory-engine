@@ -1,0 +1,1886 @@
+[
+ {
+  "name": "01.BarGraph_1",
+  "file": "01_bargraph_1.json",
+  "frames": 107,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "02.BarGraph_2",
+  "file": "02_bargraph_2.json",
+  "frames": 38,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "03.Bitcoin",
+  "file": "03_bitcoin.json",
+  "frames": 44,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "04.Briefcase",
+  "file": "04_briefcase.json",
+  "frames": 31,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "05.Business Strategy",
+  "file": "05_business_strategy.json",
+  "frames": 115,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "06.Calclutor",
+  "file": "06_calclutor.json",
+  "frames": 33,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "07.Card",
+  "file": "07_card.json",
+  "frames": 31,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "08.Circle_Graph",
+  "file": "08_circle_graph.json",
+  "frames": 102,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "09.Dollar_Coin",
+  "file": "09_dollar_coin.json",
+  "frames": 42,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "10.Dollar_Sign",
+  "file": "10_dollar_sign.json",
+  "frames": 42,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "11.Dollar_Sign_Smartphone",
+  "file": "11_dollar_sign_smartphone.json",
+  "frames": 42,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "12.Dollar_Sign_Cloud",
+  "file": "12_dollar_sign_cloud.json",
+  "frames": 42,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "13.Dollar_Sign_Bill",
+  "file": "13_dollar_sign_bill.json",
+  "frames": 46,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "14.Dollar_Multiple_Bill",
+  "file": "14_dollar_multiple_bill.json",
+  "frames": 33,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "15.DoT_Graph",
+  "file": "15_dot_graph.json",
+  "frames": 101,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "16.Euro Bill",
+  "file": "16_euro_bill.json",
+  "frames": 38,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "17.Euro_Coin",
+  "file": "17_euro_coin.json",
+  "frames": 42,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "18.Invoice",
+  "file": "18_invoice.json",
+  "frames": 31,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "19.Money_Bag",
+  "file": "19_money_bag.json",
+  "frames": 115,
+  "unknown": [
+   "ADBE Vector Fill Opacity"
+  ],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "20.Money_Bundle_Single",
+  "file": "20_money_bundle_single.json",
+  "frames": 33,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "21.Money_Bundle_Multiple",
+  "file": "21_money_bundle_multiple.json",
+  "frames": 45,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "22.Partnership",
+  "file": "22_partnership.json",
+  "frames": 95,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "23.Sales",
+  "file": "23_sales.json",
+  "frames": 95,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "24.Structure",
+  "file": "24_structure.json",
+  "frames": 92,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "25.Traget",
+  "file": "25_traget.json",
+  "frames": 101,
+  "unknown": [],
+  "cat": "business",
+  "unsupported": []
+ },
+ {
+  "name": "01.Calling",
+  "file": "01_calling.json",
+  "frames": 95,
+  "unknown": [],
+  "cat": "communication",
+  "unsupported": []
+ },
+ {
+  "name": "02.Cell_Tower",
+  "file": "02_cell_tower.json",
+  "frames": 112,
+  "unknown": [],
+  "cat": "communication",
+  "unsupported": []
+ },
+ {
+  "name": "03.Chatting",
+  "file": "03_chatting.json",
+  "frames": 94,
+  "unknown": [],
+  "cat": "communication",
+  "unsupported": []
+ },
+ {
+  "name": "04.Email",
+  "file": "04_email.json",
+  "frames": 97,
+  "unknown": [],
+  "cat": "communication",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "05.Message",
+  "file": "05_message.json",
+  "frames": 93,
+  "unknown": [],
+  "cat": "communication",
+  "unsupported": []
+ },
+ {
+  "name": "06.Newspaper",
+  "file": "06_newspaper.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "communication",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "07.Telephone",
+  "file": "07_telephone.json",
+  "frames": 106,
+  "unknown": [],
+  "cat": "communication",
+  "unsupported": []
+ },
+ {
+  "name": "08.TV",
+  "file": "08_tv.json",
+  "frames": 95,
+  "unknown": [],
+  "cat": "communication",
+  "unsupported": []
+ },
+ {
+  "name": "09.Webcam",
+  "file": "09_webcam.json",
+  "frames": 102,
+  "unknown": [],
+  "cat": "communication",
+  "unsupported": []
+ },
+ {
+  "name": "10.Wifi",
+  "file": "10_wifi.json",
+  "frames": 101,
+  "unknown": [],
+  "cat": "communication",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "Beer_Icon",
+  "file": "beer_icon.json",
+  "frames": 92,
+  "unknown": [],
+  "cat": "drinks",
+  "unsupported": []
+ },
+ {
+  "name": "Cola_Icon",
+  "file": "cola_icon.json",
+  "frames": 92,
+  "unknown": [],
+  "cat": "drinks",
+  "unsupported": []
+ },
+ {
+  "name": "Energy_Drink",
+  "file": "energy_drink.json",
+  "frames": 92,
+  "unknown": [],
+  "cat": "drinks",
+  "unsupported": []
+ },
+ {
+  "name": "Juice_Package_Icon",
+  "file": "juice_package_icon.json",
+  "frames": 92,
+  "unknown": [],
+  "cat": "drinks",
+  "unsupported": []
+ },
+ {
+  "name": "Multiple_Drink_Icon",
+  "file": "multiple_drink_icon.json",
+  "frames": 92,
+  "unknown": [],
+  "cat": "drinks",
+  "unsupported": []
+ },
+ {
+  "name": "Smoothie_Icon",
+  "file": "smoothie_icon.json",
+  "frames": 92,
+  "unknown": [],
+  "cat": "drinks",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "Teapot_Icon",
+  "file": "teapot_icon.json",
+  "frames": 92,
+  "unknown": [],
+  "cat": "drinks",
+  "unsupported": []
+ },
+ {
+  "name": "Tee_Icon",
+  "file": "tee_icon.json",
+  "frames": 92,
+  "unknown": [],
+  "cat": "drinks",
+  "unsupported": []
+ },
+ {
+  "name": "Water_Icon",
+  "file": "water_icon.json",
+  "frames": 92,
+  "unknown": [],
+  "cat": "drinks",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "Whiskey_Icon",
+  "file": "whiskey_icon.json",
+  "frames": 92,
+  "unknown": [],
+  "cat": "drinks",
+  "unsupported": []
+ },
+ {
+  "name": "01.Electric_Tank",
+  "file": "01_electric_tank.json",
+  "frames": 111,
+  "unknown": [],
+  "cat": "ecology",
+  "unsupported": []
+ },
+ {
+  "name": "02.Green Battery",
+  "file": "02_green_battery.json",
+  "frames": 116,
+  "unknown": [],
+  "cat": "ecology",
+  "unsupported": []
+ },
+ {
+  "name": "03.Green_Energy",
+  "file": "03_green_energy.json",
+  "frames": 102,
+  "unknown": [],
+  "cat": "ecology",
+  "unsupported": []
+ },
+ {
+  "name": "04.Green_Light",
+  "file": "04_green_light.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "ecology",
+  "unsupported": []
+ },
+ {
+  "name": "05.Green_World",
+  "file": "05_green_world.json",
+  "frames": 100,
+  "unknown": [],
+  "cat": "ecology",
+  "unsupported": []
+ },
+ {
+  "name": "06.Recycling_1",
+  "file": "06_recycling_1.json",
+  "frames": 117,
+  "unknown": [],
+  "cat": "ecology",
+  "unsupported": []
+ },
+ {
+  "name": "07.Recycling_2",
+  "file": "07_recycling_2.json",
+  "frames": 102,
+  "unknown": [
+   "ADBE Vector Rotation"
+  ],
+  "cat": "ecology",
+  "unsupported": []
+ },
+ {
+  "name": "08.Solar_Energy",
+  "file": "08_solar_energy.json",
+  "frames": 92,
+  "unknown": [],
+  "cat": "ecology",
+  "unsupported": []
+ },
+ {
+  "name": "09.Water_Energy",
+  "file": "09_water_energy.json",
+  "frames": 104,
+  "unknown": [],
+  "cat": "ecology",
+  "unsupported": []
+ },
+ {
+  "name": "10.Wind_Turibane",
+  "file": "10_wind_turibane.json",
+  "frames": 112,
+  "unknown": [],
+  "cat": "ecology",
+  "unsupported": []
+ },
+ {
+  "name": "01.Art_Painting",
+  "file": "01_art_painting.json",
+  "frames": 111,
+  "unknown": [],
+  "cat": "education",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "02.Book",
+  "file": "02_book.json",
+  "frames": 107,
+  "unknown": [],
+  "cat": "education",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "03.Calculator",
+  "file": "03_calculator.json",
+  "frames": 126,
+  "unknown": [],
+  "cat": "education",
+  "unsupported": []
+ },
+ {
+  "name": "04.Chemistery",
+  "file": "04_chemistery.json",
+  "frames": 126,
+  "unknown": [],
+  "cat": "education",
+  "unsupported": []
+ },
+ {
+  "name": "05.Double_Book",
+  "file": "05_double_book.json",
+  "frames": 107,
+  "unknown": [],
+  "cat": "education",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "06.Geometry_Sign",
+  "file": "06_geometry_sign.json",
+  "frames": 104,
+  "unknown": [],
+  "cat": "education",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "07.Laborarty",
+  "file": "07_laborarty.json",
+  "frames": 169,
+  "unknown": [],
+  "cat": "education",
+  "unsupported": []
+ },
+ {
+  "name": "08.Microscope",
+  "file": "08_microscope.json",
+  "frames": 124,
+  "unknown": [],
+  "cat": "education",
+  "unsupported": []
+ },
+ {
+  "name": "09.Pencil",
+  "file": "09_pencil.json",
+  "frames": 104,
+  "unknown": [],
+  "cat": "education",
+  "unsupported": []
+ },
+ {
+  "name": "10.Science",
+  "file": "10_science.json",
+  "frames": 126,
+  "unknown": [],
+  "cat": "education",
+  "unsupported": []
+ },
+ {
+  "name": "11.School",
+  "file": "11_school.json",
+  "frames": 109,
+  "unknown": [],
+  "cat": "education",
+  "unsupported": []
+ },
+ {
+  "name": "12.Spaceship",
+  "file": "12_spaceship.json",
+  "frames": 126,
+  "unknown": [],
+  "cat": "education",
+  "unsupported": []
+ },
+ {
+  "name": "13.University",
+  "file": "13_university.json",
+  "frames": 114,
+  "unknown": [],
+  "cat": "education",
+  "unsupported": []
+ },
+ {
+  "name": "Bread_piece",
+  "file": "bread_piece.json",
+  "frames": 94,
+  "unknown": [],
+  "cat": "food",
+  "unsupported": []
+ },
+ {
+  "name": "Cheese",
+  "file": "cheese.json",
+  "frames": 92,
+  "unknown": [],
+  "cat": "food",
+  "unsupported": []
+ },
+ {
+  "name": "Chicken Meat",
+  "file": "chicken_meat.json",
+  "frames": 94,
+  "unknown": [],
+  "cat": "food",
+  "unsupported": []
+ },
+ {
+  "name": "Cupcake",
+  "file": "cupcake.json",
+  "frames": 101,
+  "unknown": [],
+  "cat": "food",
+  "unsupported": []
+ },
+ {
+  "name": "Egg",
+  "file": "egg.json",
+  "frames": 94,
+  "unknown": [],
+  "cat": "food",
+  "unsupported": []
+ },
+ {
+  "name": "Hot Dog",
+  "file": "hot_dog.json",
+  "frames": 100,
+  "unknown": [],
+  "cat": "food",
+  "unsupported": []
+ },
+ {
+  "name": "Ice Cream",
+  "file": "ice_cream.json",
+  "frames": 97,
+  "unknown": [],
+  "cat": "food",
+  "unsupported": []
+ },
+ {
+  "name": "Meat",
+  "file": "meat.json",
+  "frames": 98,
+  "unknown": [],
+  "cat": "food",
+  "unsupported": []
+ },
+ {
+  "name": "Soup",
+  "file": "soup.json",
+  "frames": 94,
+  "unknown": [],
+  "cat": "food",
+  "unsupported": []
+ },
+ {
+  "name": "Warp",
+  "file": "warp.json",
+  "frames": 111,
+  "unknown": [],
+  "cat": "food",
+  "unsupported": []
+ },
+ {
+  "name": "01.Apple",
+  "file": "01_apple.json",
+  "frames": 108,
+  "unknown": [],
+  "cat": "fruits",
+  "unsupported": []
+ },
+ {
+  "name": "02.Avacado",
+  "file": "02_avacado.json",
+  "frames": 105,
+  "unknown": [],
+  "cat": "fruits",
+  "unsupported": []
+ },
+ {
+  "name": "03.Bannana",
+  "file": "03_bannana.json",
+  "frames": 112,
+  "unknown": [],
+  "cat": "fruits",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "04.Cherry",
+  "file": "04_cherry.json",
+  "frames": 114,
+  "unknown": [],
+  "cat": "fruits",
+  "unsupported": []
+ },
+ {
+  "name": "05.Lemon",
+  "file": "05_lemon.json",
+  "frames": 102,
+  "unknown": [],
+  "cat": "fruits",
+  "unsupported": []
+ },
+ {
+  "name": "06.Orange_Slice",
+  "file": "06_orange_slice.json",
+  "frames": 98,
+  "unknown": [],
+  "cat": "fruits",
+  "unsupported": []
+ },
+ {
+  "name": "07.Orange",
+  "file": "07_orange.json",
+  "frames": 100,
+  "unknown": [],
+  "cat": "fruits",
+  "unsupported": []
+ },
+ {
+  "name": "08.Pear",
+  "file": "08_pear.json",
+  "frames": 108,
+  "unknown": [],
+  "cat": "fruits",
+  "unsupported": []
+ },
+ {
+  "name": "09.Strawberry",
+  "file": "09_strawberry.json",
+  "frames": 98,
+  "unknown": [],
+  "cat": "fruits",
+  "unsupported": []
+ },
+ {
+  "name": "10.Watermelon",
+  "file": "10_watermelon.json",
+  "frames": 106,
+  "unknown": [],
+  "cat": "fruits",
+  "unsupported": []
+ },
+ {
+  "name": "01.Arcade_Console",
+  "file": "01_arcade_console.json",
+  "frames": 98,
+  "unknown": [],
+  "cat": "gaming",
+  "unsupported": []
+ },
+ {
+  "name": "02.Cards",
+  "file": "02_cards.json",
+  "frames": 93,
+  "unknown": [],
+  "cat": "gaming",
+  "unsupported": []
+ },
+ {
+  "name": "03.Cheese",
+  "file": "03_cheese.json",
+  "frames": 111,
+  "unknown": [],
+  "cat": "gaming",
+  "unsupported": []
+ },
+ {
+  "name": "04.Dice",
+  "file": "04_dice.json",
+  "frames": 102,
+  "unknown": [],
+  "cat": "gaming",
+  "unsupported": []
+ },
+ {
+  "name": "05.Joystick",
+  "file": "05_joystick.json",
+  "frames": 114,
+  "unknown": [],
+  "cat": "gaming",
+  "unsupported": []
+ },
+ {
+  "name": "06.Gaming_Console",
+  "file": "06_gaming_console.json",
+  "frames": 94,
+  "unknown": [],
+  "cat": "gaming",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "07.Joystick_2",
+  "file": "07_joystick_2.json",
+  "frames": 101,
+  "unknown": [],
+  "cat": "gaming",
+  "unsupported": []
+ },
+ {
+  "name": "08.Joystick_3",
+  "file": "08_joystick_3.json",
+  "frames": 92,
+  "unknown": [],
+  "cat": "gaming",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "09.Console",
+  "file": "09_console.json",
+  "frames": 97,
+  "unknown": [],
+  "cat": "gaming",
+  "unsupported": []
+ },
+ {
+  "name": "10.VR",
+  "file": "10_vr.json",
+  "frames": 132,
+  "unknown": [],
+  "cat": "gaming",
+  "unsupported": []
+ },
+ {
+  "name": "01.Broken Heart",
+  "file": "01_broken_heart.json",
+  "frames": 97,
+  "unknown": [],
+  "cat": "love",
+  "unsupported": []
+ },
+ {
+  "name": "02.Colorful Hearts",
+  "file": "02_colorful_hearts.json",
+  "frames": 112,
+  "unknown": [],
+  "cat": "love",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "03.Heart",
+  "file": "03_heart.json",
+  "frames": 97,
+  "unknown": [],
+  "cat": "love",
+  "unsupported": []
+ },
+ {
+  "name": "04.InLove",
+  "file": "04_inlove.json",
+  "frames": 107,
+  "unknown": [],
+  "cat": "love",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "05.LoveChat",
+  "file": "05_lovechat.json",
+  "frames": 100,
+  "unknown": [],
+  "cat": "love",
+  "unsupported": []
+ },
+ {
+  "name": "06.LoveGift",
+  "file": "06_lovegift.json",
+  "frames": 109,
+  "unknown": [],
+  "cat": "love",
+  "unsupported": []
+ },
+ {
+  "name": "07.LoveKey",
+  "file": "07_lovekey.json",
+  "frames": 106,
+  "unknown": [],
+  "cat": "love",
+  "unsupported": []
+ },
+ {
+  "name": "08.LoveLetter",
+  "file": "08_loveletter.json",
+  "frames": 122,
+  "unknown": [],
+  "cat": "love",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "09.LoveLock",
+  "file": "09_lovelock.json",
+  "frames": 112,
+  "unknown": [],
+  "cat": "love",
+  "unsupported": []
+ },
+ {
+  "name": "10.LoveSearch",
+  "file": "10_lovesearch.json",
+  "frames": 108,
+  "unknown": [],
+  "cat": "love",
+  "unsupported": []
+ },
+ {
+  "name": "11.OnlineChat",
+  "file": "11_onlinechat.json",
+  "frames": 106,
+  "unknown": [],
+  "cat": "love",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "12.Rose",
+  "file": "12_rose.json",
+  "frames": 111,
+  "unknown": [],
+  "cat": "love",
+  "unsupported": []
+ },
+ {
+  "name": "13.Shopping",
+  "file": "13_shopping.json",
+  "frames": 99,
+  "unknown": [],
+  "cat": "love",
+  "unsupported": []
+ },
+ {
+  "name": "3D_Glasses",
+  "file": "3d_glasses.json",
+  "frames": 98,
+  "unknown": [],
+  "cat": "multimedia",
+  "unsupported": []
+ },
+ {
+  "name": "Camera",
+  "file": "camera.json",
+  "frames": 97,
+  "unknown": [],
+  "cat": "multimedia",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "Cassette",
+  "file": "cassette.json",
+  "frames": 94,
+  "unknown": [],
+  "cat": "multimedia",
+  "unsupported": []
+ },
+ {
+  "name": "Equalizer",
+  "file": "equalizer.json",
+  "frames": 97,
+  "unknown": [],
+  "cat": "multimedia",
+  "unsupported": []
+ },
+ {
+  "name": "Film Reel",
+  "file": "film_reel.json",
+  "frames": 99,
+  "unknown": [],
+  "cat": "multimedia",
+  "unsupported": []
+ },
+ {
+  "name": "Image",
+  "file": "image.json",
+  "frames": 100,
+  "unknown": [],
+  "cat": "multimedia",
+  "unsupported": []
+ },
+ {
+  "name": "Mic",
+  "file": "mic.json",
+  "frames": 94,
+  "unknown": [],
+  "cat": "multimedia",
+  "unsupported": []
+ },
+ {
+  "name": "Movie_Camera",
+  "file": "movie_camera.json",
+  "frames": 97,
+  "unknown": [],
+  "cat": "multimedia",
+  "unsupported": []
+ },
+ {
+  "name": "MP3_Player",
+  "file": "mp3_player.json",
+  "frames": 104,
+  "unknown": [],
+  "cat": "multimedia",
+  "unsupported": []
+ },
+ {
+  "name": "Play_Button",
+  "file": "play_button.json",
+  "frames": 93,
+  "unknown": [],
+  "cat": "multimedia",
+  "unsupported": []
+ },
+ {
+  "name": "Radio",
+  "file": "radio.json",
+  "frames": 113,
+  "unknown": [],
+  "cat": "multimedia",
+  "unsupported": []
+ },
+ {
+  "name": "Studio_Mic",
+  "file": "studio_mic.json",
+  "frames": 104,
+  "unknown": [],
+  "cat": "multimedia",
+  "unsupported": []
+ },
+ {
+  "name": "Drums",
+  "file": "drums.json",
+  "frames": 147,
+  "unknown": [],
+  "cat": "music",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "E_Guitar",
+  "file": "e_guitar.json",
+  "frames": 100,
+  "unknown": [],
+  "cat": "music",
+  "unsupported": []
+ },
+ {
+  "name": "Headphone",
+  "file": "headphone.json",
+  "frames": 104,
+  "unknown": [],
+  "cat": "music",
+  "unsupported": []
+ },
+ {
+  "name": "Keyboard",
+  "file": "keyboard.json",
+  "frames": 101,
+  "unknown": [],
+  "cat": "music",
+  "unsupported": []
+ },
+ {
+  "name": "Loud_Speaker",
+  "file": "loud_speaker.json",
+  "frames": 102,
+  "unknown": [],
+  "cat": "music",
+  "unsupported": []
+ },
+ {
+  "name": "Melody",
+  "file": "melody.json",
+  "frames": 117,
+  "unknown": [],
+  "cat": "music",
+  "unsupported": []
+ },
+ {
+  "name": "Record",
+  "file": "record.json",
+  "frames": 94,
+  "unknown": [],
+  "cat": "music",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "Trumpt",
+  "file": "trumpt.json",
+  "frames": 98,
+  "unknown": [],
+  "cat": "music",
+  "unsupported": []
+ },
+ {
+  "name": "Voilon",
+  "file": "voilon.json",
+  "frames": 101,
+  "unknown": [],
+  "cat": "music",
+  "unsupported": []
+ },
+ {
+  "name": "Waveform",
+  "file": "waveform.json",
+  "frames": 92,
+  "unknown": [],
+  "cat": "music",
+  "unsupported": []
+ },
+ {
+  "name": "01.Bird",
+  "file": "01_bird.json",
+  "frames": 117,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": []
+ },
+ {
+  "name": "02.Butterfly",
+  "file": "02_butterfly.json",
+  "frames": 124,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "03.Cloud",
+  "file": "03_cloud.json",
+  "frames": 111,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": []
+ },
+ {
+  "name": "04.Fire",
+  "file": "04_fire.json",
+  "frames": 97,
+  "unknown": [
+   "ADBE Vector Filter - Roughen"
+  ],
+  "cat": "nature",
+  "unsupported": [
+   "ADBE Vector Filter - Roughen"
+  ]
+ },
+ {
+  "name": "05.Fish",
+  "file": "05_fish.json",
+  "frames": 114,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "06.Flower",
+  "file": "06_flower.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": []
+ },
+ {
+  "name": "07.Landscape",
+  "file": "07_landscape.json",
+  "frames": 98,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "08.Leaves",
+  "file": "08_leaves.json",
+  "frames": 106,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": []
+ },
+ {
+  "name": "09.Multiple Tree",
+  "file": "09_multiple_tree.json",
+  "frames": 114,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": []
+ },
+ {
+  "name": "10.RainBow",
+  "file": "10_rainbow.json",
+  "frames": 91,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": []
+ },
+ {
+  "name": "11.RainyCloud",
+  "file": "11_rainycloud.json",
+  "frames": 107,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": []
+ },
+ {
+  "name": "12.Single Leave",
+  "file": "12_single_leave.json",
+  "frames": 99,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": []
+ },
+ {
+  "name": "13.Sun",
+  "file": "13_sun.json",
+  "frames": 105,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": []
+ },
+ {
+  "name": "14.Vase",
+  "file": "14_vase.json",
+  "frames": 104,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": []
+ },
+ {
+  "name": "15.Tree",
+  "file": "15_tree.json",
+  "frames": 109,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": []
+ },
+ {
+  "name": "16.Tempreture",
+  "file": "16_tempreture.json",
+  "frames": 102,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": []
+ },
+ {
+  "name": "17.Double Leave",
+  "file": "17_double_leave.json",
+  "frames": 109,
+  "unknown": [],
+  "cat": "nature",
+  "unsupported": []
+ },
+ {
+  "name": "Calender",
+  "file": "calender.json",
+  "frames": 120,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Clipper",
+  "file": "clipper.json",
+  "frames": 129,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "Coffee_To_Go",
+  "file": "coffee_to_go.json",
+  "frames": 115,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Computer_Chair",
+  "file": "computer_chair.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Desk_Lamp",
+  "file": "desk_lamp.json",
+  "frames": 129,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Files",
+  "file": "files.json",
+  "frames": 116,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Files_2",
+  "file": "files_2.json",
+  "frames": 116,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Flash_Disk",
+  "file": "flash_disk.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Notebook",
+  "file": "notebook.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Pen",
+  "file": "pen.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Pintool",
+  "file": "pintool.json",
+  "frames": 121,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Presentation",
+  "file": "presentation.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Printer",
+  "file": "printer.json",
+  "frames": 127,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Projector",
+  "file": "projector.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Rubber",
+  "file": "rubber.json",
+  "frames": 116,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Ruler",
+  "file": "ruler.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Stamp",
+  "file": "stamp.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Stickey_note",
+  "file": "stickey_note.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Sticky_Note_2",
+  "file": "sticky_note_2.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "Task_List",
+  "file": "task_list.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "office_elements",
+  "unsupported": []
+ },
+ {
+  "name": "01.24_hour",
+  "file": "01_24_hour.json",
+  "frames": 101,
+  "unknown": [],
+  "cat": "shopping",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "02.Bar_Code",
+  "file": "02_bar_code.json",
+  "frames": 94,
+  "unknown": [],
+  "cat": "shopping",
+  "unsupported": []
+ },
+ {
+  "name": "03.Cash_Reg",
+  "file": "03_cash_reg.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "shopping",
+  "unsupported": []
+ },
+ {
+  "name": "04.Credit_card_1",
+  "file": "04_credit_card_1.json",
+  "frames": 95,
+  "unknown": [],
+  "cat": "shopping",
+  "unsupported": []
+ },
+ {
+  "name": "05.Credit_card_2",
+  "file": "05_credit_card_2.json",
+  "frames": 97,
+  "unknown": [],
+  "cat": "shopping",
+  "unsupported": []
+ },
+ {
+  "name": "06.Credit_card_3",
+  "file": "06_credit_card_3.json",
+  "frames": 94,
+  "unknown": [],
+  "cat": "shopping",
+  "unsupported": []
+ },
+ {
+  "name": "07.Delivery_track",
+  "file": "07_delivery_track.json",
+  "frames": 99,
+  "unknown": [],
+  "cat": "shopping",
+  "unsupported": []
+ },
+ {
+  "name": "08.Invoice",
+  "file": "08_invoice.json",
+  "frames": 95,
+  "unknown": [],
+  "cat": "shopping",
+  "unsupported": []
+ },
+ {
+  "name": "09.POS",
+  "file": "09_pos.json",
+  "frames": 106,
+  "unknown": [],
+  "cat": "shopping",
+  "unsupported": []
+ },
+ {
+  "name": "10.Promotion",
+  "file": "10_promotion.json",
+  "frames": 113,
+  "unknown": [],
+  "cat": "shopping",
+  "unsupported": []
+ },
+ {
+  "name": "11.Sales_tag",
+  "file": "11_sales_tag.json",
+  "frames": 101,
+  "unknown": [],
+  "cat": "shopping",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "12.Shop",
+  "file": "12_shop.json",
+  "frames": 111,
+  "unknown": [],
+  "cat": "shopping",
+  "unsupported": []
+ },
+ {
+  "name": "13.Shopping_bag",
+  "file": "13_shopping_bag.json",
+  "frames": 108,
+  "unknown": [],
+  "cat": "shopping",
+  "unsupported": []
+ },
+ {
+  "name": "14.Basket",
+  "file": "14_basket.json",
+  "frames": 108,
+  "unknown": [],
+  "cat": "shopping",
+  "unsupported": []
+ },
+ {
+  "name": "15.Shopping_Cart",
+  "file": "15_shopping_cart.json",
+  "frames": 99,
+  "unknown": [],
+  "cat": "shopping",
+  "unsupported": []
+ },
+ {
+  "name": "01.Earth",
+  "file": "01_earth.json",
+  "frames": 95,
+  "unknown": [],
+  "cat": "space",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "02.Moon",
+  "file": "02_moon.json",
+  "frames": 95,
+  "unknown": [],
+  "cat": "space",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "03.Sat",
+  "file": "03_sat.json",
+  "frames": 107,
+  "unknown": [],
+  "cat": "space",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "04.Saturn",
+  "file": "04_saturn.json",
+  "frames": 101,
+  "unknown": [],
+  "cat": "space",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "05.Solar_System",
+  "file": "05_solar_system.json",
+  "frames": 104,
+  "unknown": [],
+  "cat": "space",
+  "unsupported": []
+ },
+ {
+  "name": "06.Space_Rocket",
+  "file": "06_space_rocket.json",
+  "frames": 192,
+  "unknown": [],
+  "cat": "space",
+  "unsupported": []
+ },
+ {
+  "name": "07.Space_Station",
+  "file": "07_space_station.json",
+  "frames": 105,
+  "unknown": [],
+  "cat": "space",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "08.Sun",
+  "file": "08_sun.json",
+  "frames": 101,
+  "unknown": [],
+  "cat": "space",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "09.Telescope",
+  "file": "09_telescope.json",
+  "frames": 107,
+  "unknown": [],
+  "cat": "space",
+  "unsupported": []
+ },
+ {
+  "name": "10.UFO",
+  "file": "10_ufo.json",
+  "frames": 104,
+  "unknown": [],
+  "cat": "space",
+  "unsupported": []
+ },
+ {
+  "name": "01.Baseball",
+  "file": "01_baseball.json",
+  "frames": 101,
+  "unknown": [],
+  "cat": "sport",
+  "unsupported": []
+ },
+ {
+  "name": "02.Basketball",
+  "file": "02_basketball.json",
+  "frames": 101,
+  "unknown": [],
+  "cat": "sport",
+  "unsupported": []
+ },
+ {
+  "name": "03.Cup",
+  "file": "03_cup.json",
+  "frames": 119,
+  "unknown": [],
+  "cat": "sport",
+  "unsupported": []
+ },
+ {
+  "name": "04.Dummbells",
+  "file": "04_dummbells.json",
+  "frames": 106,
+  "unknown": [],
+  "cat": "sport",
+  "unsupported": []
+ },
+ {
+  "name": "05.Football",
+  "file": "05_football.json",
+  "frames": 155,
+  "unknown": [],
+  "cat": "sport",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "06.Golf",
+  "file": "06_golf.json",
+  "frames": 104,
+  "unknown": [],
+  "cat": "sport",
+  "unsupported": []
+ },
+ {
+  "name": "07.Ping_Pong",
+  "file": "07_ping_pong.json",
+  "frames": 101,
+  "unknown": [],
+  "cat": "sport",
+  "unsupported": []
+ },
+ {
+  "name": "08.Rugby",
+  "file": "08_rugby.json",
+  "frames": 94,
+  "unknown": [],
+  "cat": "sport",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "09.Supplements",
+  "file": "09_supplements.json",
+  "frames": 115,
+  "unknown": [],
+  "cat": "sport",
+  "unsupported": []
+ },
+ {
+  "name": "10.Whistle",
+  "file": "10_whistle.json",
+  "frames": 124,
+  "unknown": [],
+  "cat": "sport",
+  "unsupported": []
+ },
+ {
+  "name": "01.Arcade",
+  "file": "01_arcade.json",
+  "frames": 99,
+  "unknown": [],
+  "cat": "tech",
+  "unsupported": []
+ },
+ {
+  "name": "02.Memory_Card",
+  "file": "02_memory_card.json",
+  "frames": 99,
+  "unknown": [],
+  "cat": "tech",
+  "unsupported": []
+ },
+ {
+  "name": "03.Mouse",
+  "file": "03_mouse.json",
+  "frames": 97,
+  "unknown": [],
+  "cat": "tech",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "04.PC",
+  "file": "04_pc.json",
+  "frames": 101,
+  "unknown": [],
+  "cat": "tech",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "05.Router",
+  "file": "05_router.json",
+  "frames": 105,
+  "unknown": [],
+  "cat": "tech",
+  "unsupported": []
+ },
+ {
+  "name": "06.Server",
+  "file": "06_server.json",
+  "frames": 117,
+  "unknown": [],
+  "cat": "tech",
+  "unsupported": []
+ },
+ {
+  "name": "07.Smartphone",
+  "file": "07_smartphone.json",
+  "frames": 99,
+  "unknown": [],
+  "cat": "tech",
+  "unsupported": []
+ },
+ {
+  "name": "08.Tablet",
+  "file": "08_tablet.json",
+  "frames": 99,
+  "unknown": [],
+  "cat": "tech",
+  "unsupported": []
+ },
+ {
+  "name": "09.USB Cable",
+  "file": "09_usb_cable.json",
+  "frames": 108,
+  "unknown": [],
+  "cat": "tech",
+  "unsupported": []
+ },
+ {
+  "name": "10.SmartWatch",
+  "file": "10_smartwatch.json",
+  "frames": 98,
+  "unknown": [],
+  "cat": "tech",
+  "unsupported": []
+ },
+ {
+  "name": "01.Airplane",
+  "file": "01_airplane.json",
+  "frames": 108,
+  "unknown": [],
+  "cat": "transport",
+  "unsupported": []
+ },
+ {
+  "name": "02.Bicycle",
+  "file": "02_bicycle.json",
+  "frames": 123,
+  "unknown": [],
+  "cat": "transport",
+  "unsupported": []
+ },
+ {
+  "name": "03.Boat",
+  "file": "03_boat.json",
+  "frames": 104,
+  "unknown": [],
+  "cat": "transport",
+  "unsupported": []
+ },
+ {
+  "name": "04.Bus",
+  "file": "04_bus.json",
+  "frames": 109,
+  "unknown": [],
+  "cat": "transport",
+  "unsupported": []
+ },
+ {
+  "name": "05.Car",
+  "file": "05_car.json",
+  "frames": 100,
+  "unknown": [],
+  "cat": "transport",
+  "unsupported": []
+ },
+ {
+  "name": "06.Map",
+  "file": "06_map.json",
+  "frames": 97,
+  "unknown": [],
+  "cat": "transport",
+  "unsupported": []
+ },
+ {
+  "name": "07.Ship",
+  "file": "07_ship.json",
+  "frames": 117,
+  "unknown": [],
+  "cat": "transport",
+  "unsupported": []
+ },
+ {
+  "name": "08.Taxi",
+  "file": "08_taxi.json",
+  "frames": 111,
+  "unknown": [],
+  "cat": "transport",
+  "unsupported": [
+   "merge"
+  ]
+ },
+ {
+  "name": "09.Train",
+  "file": "09_train.json",
+  "frames": 128,
+  "unknown": [],
+  "cat": "transport",
+  "unsupported": []
+ },
+ {
+  "name": "10.Truck",
+  "file": "10_truck.json",
+  "frames": 106,
+  "unknown": [],
+  "cat": "transport",
+  "unsupported": []
+ }
+]
