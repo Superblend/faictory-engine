@@ -235,7 +235,7 @@ TEMPLATES['vacancy-journey'] = {
       [[d.card1Time || '14:30', d.card1Title || 'Sollicitatiegesprek', .5], [d.card2Time || '16:00', d.card2Title || 'Beoordelingsgesprek', 1.1]].forEach(([tm, ti, t0], i) => {
         const p = spr(u, t0, 2.2, .65); if (p <= 0) return;
         const yy = y0 + 112 + i * 104;
-        s += g(`translate(${f1((1 - p) * 40)},0)`, rect(x0 + 28, yy, w - 56, 86, 18, i ? '#FFF3C4' : '#DDF0FF') + tf(x0 + 52, yy + 54, tm, 30, C.ink, 800, 'start', S) + tf(x0 + 160, yy + 54, ti, 28, C.ink, 700, 'start', S) + badge('check', x0 + w - 70, yy + 43, 18, C.green, '#fff', spr(u, t0 + .5, 2.6, .55), 'bold'), cl(p * 1.5));
+        s += g(`translate(${f1((1 - p) * 40)},0)`, rect(x0 + 28, yy, w - 56, 86, 18, i ? '#FFF3C4' : '#DDF0FF') + tf(x0 + 52, yy + 54, tm, 30, C.ink, 800, 'start', S) + tf(x0 + 160, yy + 54, ti, Math.min(28, (w - 56 - 132 - 64) / Math.max(1, twF(ti, 1, 700, S))), C.ink, 700, 'start', S) + badge('check', x0 + w - 70, yy + 43, 18, C.green, '#fff', spr(u, t0 + .5, 2.6, .55), 'bold'), cl(p * 1.5));
       });
       return s;
     }
@@ -345,7 +345,7 @@ TEMPLATES['vacancy-journey'] = {
         s += `<clipPath id="${idc}"><rect x="-600" y="-600" width="${W + 1200}" height="1210"/></clipPath><g clip-path="url(#${idc})">` + g(`translate(960,${f1(by)}) scale(${f4(Math.max(.3, up) * press)})`, btn) + '</g>';
       }
       const lp = spr(u, 1.2, 2.2, .7);
-      if (lp > 0) s += g(`translate(960,170) scale(${f4(lp)})`, logo(T, 0, 0, 100, 'middle'));
+      if (lp > 0) s += g(`translate(960,170) scale(${f4(lp)})`, logo(T, 0, 0, 100, 'middle', 1, C.blue));
       s += reveal(960, 360, ['Klinkt als jij?'], 100, '#fff', t, B[7] + 1.0, { anchor: 'middle' });
       s += g(`translate(0,${f1((1 - spr(u, 1.8, 2, .8)) * 20)})`, tf(960, 440, d.ctaUrl || 'coolblue.nl/vacatures', 34, mix(C.blue, '#fff', .8), 700, 'middle', S), cl(spr(u, 1.8, 2, .8)));
       const cu = cl((u - 1.8) / .7);

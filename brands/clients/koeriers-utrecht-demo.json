@@ -1,0 +1,21 @@
+{
+  "name": "Koeriers Utrecht (demo)",
+  "logo": null,
+  "colors": {
+    "primary": "#1F3A5F",
+    "accent": "#E4572E",
+    "ink": "#1A1F26",
+    "background": "#F7F4EF"
+  },
+  "fonts": {
+    "heading": "Poppins",
+    "body": "Open Sans"
+  },
+  "tone": "Nuchter, direct en warm: korte zinnen, 'jij' tegen de kijker, zonder poespas of grote beloftes. Praat als een collega die je de stad laat zien.",
+  "voice": {
+    "voice_id": "h6uBOiAjLKklte8hdYio",
+    "name": "Roland"
+  },
+  "source": "EVA platform onboarding 2026-12-07 · EVA platform 2026-12-07",
+  "logo_note": "Geen SVG-logo ontvangen: vraag het op (regel 11)."
+}

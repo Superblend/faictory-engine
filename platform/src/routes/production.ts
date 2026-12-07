@@ -106,6 +106,16 @@ prod.get('/videos/:id', c => { const v = get('SELECT * FROM videos WHERE id = ?'
   // the automatic QA (vision notes, truth table, score) is EVA's working tool: clients get the video, not the findings
   if (!c.get('can').agency) { delete out.qa; delete out.events; }
   return c.json(out); });
+// EVA checked a video QA held back (needs_look) or processed a change, and hands it to the client for review
+prod.post('/videos/:id/release', async c => {
+  const v = get('SELECT * FROM videos WHERE id = ?', c.req.param('id')); if (!v || !orgAccess(c, v.org_id)) return c.json({ error: 'Niet gevonden' }, 404);
+  if (!c.get('can').agency || !c.get('can').produce) return c.json({ error: 'Alleen het EVA-team geeft vrij' }, 403);
+  if (!['needs_look', 'changes'].includes(v.status)) return c.json({ error: `Vrijgeven kan niet in status ${v.status}` }, 400);
+  const b = await c.req.json().catch(() => ({}));
+  update('videos', v.id, { status: 'review', step: 'Wacht op review', error: null, updated_at: now() });
+  event(v.org_id, 'video', v.id, 'ready_for_review', { by: c.get('user').email, released: true, note: b.note || null }, c.get('user').id);
+  return c.json({ ok: true });
+});
 prod.post('/videos/:id/approve', c => {
   const v = get('SELECT * FROM videos WHERE id = ?', c.req.param('id')); if (!v || !orgAccess(c, v.org_id)) return c.json({ error: 'Niet gevonden' }, 404);
   if (!c.get('can').approve) return c.json({ error: 'Geen rechten' }, 403);

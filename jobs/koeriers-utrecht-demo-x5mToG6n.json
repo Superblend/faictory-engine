@@ -1,0 +1,327 @@
+{
+ "id": "koeriers-utrecht-demo-x5mToG6n",
+ "template": "vacancy-journey",
+ "brand": "../brands/clients/koeriers-utrecht-demo.json",
+ "formats": [
+  "16:9"
+ ],
+ "captions": true,
+ "data": {
+  "hookText": "Leid jij het team dat Utrecht bezorgt?",
+  "hookHighlight": "Utrecht",
+  "hookNote": "per bakfiets & e-bus",
+  "role": "Teamleider Bezorging",
+  "roleSub": "Utrecht · 32-40 uur · mbo",
+  "city": "Utrecht",
+  "teamLabel": "jouw team",
+  "morningLabel": "ochtendbriefing",
+  "scoreLabel": "routes verdelen",
+  "betterLabel": "verdeeld!",
+  "youLabel": "jij",
+  "onRouteLabel": "onderweg!",
+  "adminLabel": "problemen onderweg oplossen",
+  "floorLabel": "eerste aanspreekpunt",
+  "card1Title": "Sollicitatiegesprek",
+  "card1Time": "",
+  "card2Title": "Eerste week nieuwe collega",
+  "card2Time": "",
+  "contactLabel": "begeleider nieuwe collega's",
+  "profileTitle": "Wie zoeken we?",
+  "requirementsShort": [
+   "mbo · rijbewijs B",
+   "logistiek of horeca",
+   "overzicht bij drukte"
+  ],
+  "matchLabel": "Yes, match!",
+  "benefits": [
+   {
+    "kind": "coins",
+    "title": "€2.900 – €3.400",
+    "sub": "bruto per maand"
+   },
+   {
+    "kind": "calendar",
+    "big": "26",
+    "title": "vakantiedagen",
+    "sub": ""
+   },
+   {
+    "kind": "tag",
+    "title": "e-bike van de zaak",
+    "sub": "extra"
+   },
+   {
+    "kind": "steps",
+    "title": "doorgroeien",
+    "sub": "naar Operations Manager"
+   }
+  ],
+  "ctaButton": "Solliciteer direct",
+  "ctaUrl": "koeriers-utrecht.test/vacatures",
+  "ctaNote": "Tot snel!",
+  "beats": [
+   0,
+   4.4,
+   9.6,
+   15.6,
+   23.2,
+   29.2,
+   34.4,
+   43.4,
+   49
+  ]
+ },
+ "script": [
+  {
+   "vo": "Leid jij het team dat Utrecht bezorgt, per bakfiets en e-bus?",
+   "caption": "Leid jij het team dat Utrecht bezorgt, per bakfiets en e-bus?"
+  },
+  {
+   "vo": "Als Teamleider Bezorging in Utrecht, tweeëndertig tot veertig uur, stuur je je eigen team bezorgers aan.",
+   "caption": "Als Teamleider Bezorging in Utrecht (32-40 uur) stuur je je eigen team bezorgers aan."
+  },
+  {
+   "vo": "Je dag begint met de ochtendbriefing van je team. Daarna verdeel jij de routes.",
+   "caption": "Je dag begint met de ochtendbriefing van je team. Daarna verdeel jij de routes."
+  },
+  {
+   "vo": "Is je team onderweg? Dan los jij de problemen op, en ben je hun eerste aanspreekpunt.",
+   "caption": "Is je team onderweg? Dan los jij de problemen op en ben je hun eerste aanspreekpunt."
+  },
+  {
+   "vo": "Je voert sollicitatiegesprekken, en je begeleidt nieuwe collega's in hun eerste week.",
+   "caption": "Je voert sollicitatiegesprekken en begeleidt nieuwe collega's in hun eerste week."
+  },
+  {
+   "vo": "Je hebt mbo-niveau en rijbewijs B, ervaring in logistiek of horeca, en je houdt overzicht als het druk is.",
+   "caption": "Je hebt mbo-niveau en rijbewijs B, ervaring in logistiek of horeca, en je houdt overzicht als het druk is."
+  },
+  {
+   "vo": "Daarvoor krijg je tweeduizend negenhonderd tot drieduizend vierhonderd euro bruto per maand, zesentwintig vakantiedagen, een e-bike van de zaak, en doorgroeien naar Operations Manager.",
+   "caption": "Daarvoor krijg je €2.900 tot €3.400 bruto per maand, 26 vakantiedagen, een e-bike van de zaak en doorgroeien naar Operations Manager."
+  },
+  {
+   "vo": "Klinkt als jij? Solliciteer via koeriers-utrecht punt test slash vacatures.",
+   "caption": "Klinkt als jij? Solliciteer via koeriers-utrecht.test/vacatures"
+  }
+ ],
+ "lotties": {
+  "delivery": {
+   "path": "assets/lottie/collab/delivery_guy_handing_a_b.json",
+   "recolor": [
+    {
+     "from": "#5765ac",
+     "to": "#0090e3"
+    },
+    {
+     "from": "#6c7aba",
+     "to": "#47aeea"
+    },
+    {
+     "from": "#475598",
+     "to": "#0072d1"
+    },
+    {
+     "from": "#f28e22",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#f78f1e",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#e56823",
+     "to": "#e04f00"
+    },
+    {
+     "from": "#f28c3b",
+     "to": "#ff7a2e"
+    },
+    {
+     "from": "#ca4440",
+     "to": "#1d3f73"
+    },
+    {
+     "from": "#e05c57",
+     "to": "#2f5794"
+    },
+    {
+     "from": "#d2706e",
+     "to": "#46679c"
+    },
+    {
+     "from": "#a41f21",
+     "to": "#0f2240"
+    }
+   ],
+   "hide": [
+    "bush",
+    "background"
+   ]
+  },
+  "team": {
+   "path": "assets/lottie/collab/diverse_team_welcoming_e.json",
+   "recolor": [
+    {
+     "from": "#5765ac",
+     "to": "#0090e3"
+    },
+    {
+     "from": "#6c7aba",
+     "to": "#47aeea"
+    },
+    {
+     "from": "#475598",
+     "to": "#0072d1"
+    },
+    {
+     "from": "#f28e22",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#f78f1e",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#e56823",
+     "to": "#e04f00"
+    },
+    {
+     "from": "#f28c3b",
+     "to": "#ff7a2e"
+    },
+    {
+     "from": "#ca4440",
+     "to": "#1d3f73"
+    },
+    {
+     "from": "#e05c57",
+     "to": "#2f5794"
+    },
+    {
+     "from": "#d2706e",
+     "to": "#46679c"
+    },
+    {
+     "from": "#a41f21",
+     "to": "#0f2240"
+    }
+   ],
+   "hide": [
+    "bush",
+    "background"
+   ]
+  },
+  "highfive": {
+   "path": "assets/lottie/collab/two_folks_high-fiving.json",
+   "recolor": [
+    {
+     "from": "#5765ac",
+     "to": "#0090e3"
+    },
+    {
+     "from": "#6c7aba",
+     "to": "#47aeea"
+    },
+    {
+     "from": "#475598",
+     "to": "#0072d1"
+    },
+    {
+     "from": "#f28e22",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#f78f1e",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#e56823",
+     "to": "#e04f00"
+    },
+    {
+     "from": "#f28c3b",
+     "to": "#ff7a2e"
+    },
+    {
+     "from": "#ca4440",
+     "to": "#1d3f73"
+    },
+    {
+     "from": "#e05c57",
+     "to": "#2f5794"
+    },
+    {
+     "from": "#d2706e",
+     "to": "#46679c"
+    },
+    {
+     "from": "#a41f21",
+     "to": "#0f2240"
+    }
+   ],
+   "hide": [
+    "bush",
+    "background"
+   ]
+  },
+  "interview": {
+   "path": "assets/lottie/collab/two_young_professionals_.json",
+   "recolor": [
+    {
+     "from": "#5765ac",
+     "to": "#0090e3"
+    },
+    {
+     "from": "#6c7aba",
+     "to": "#47aeea"
+    },
+    {
+     "from": "#475598",
+     "to": "#0072d1"
+    },
+    {
+     "from": "#f28e22",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#f78f1e",
+     "to": "#ff6600"
+    },
+    {
+     "from": "#e56823",
+     "to": "#e04f00"
+    },
+    {
+     "from": "#f28c3b",
+     "to": "#ff7a2e"
+    },
+    {
+     "from": "#ca4440",
+     "to": "#1d3f73"
+    },
+    {
+     "from": "#e05c57",
+     "to": "#2f5794"
+    },
+    {
+     "from": "#d2706e",
+     "to": "#46679c"
+    },
+    {
+     "from": "#a41f21",
+     "to": "#0f2240"
+    }
+   ],
+   "hide": [
+    "bush",
+    "background",
+    "evaporation"
+   ]
+  }
+ },
+ "voice": {
+  "voice_id": "h6uBOiAjLKklte8hdYio",
+  "name": "Roland"
+ }
+}

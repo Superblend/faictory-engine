@@ -103,7 +103,7 @@ export function Summary({ result }: { result: any }) {
       <dl className="mt-4 grid gap-3 text-[13.5px] sm:grid-cols-2"><div><dt className="text-faint">Toon</dt><dd className="text-white">{c.profile.voice}</dd></div><div><dt className="text-faint">Lettertypen</dt><dd className="text-white">{c.fonts.heading} · {c.fonts.body}</dd></div><div><dt className="text-faint">Stijlpakket</dt><dd className="text-white">{c.stylePack} · {c.motion}</dd></div><div><dt className="text-faint">Stem</dt><dd className="text-white">{b?.voiceName || c.voiceSuggestion}</dd></div><div className="sm:col-span-2"><dt className="text-faint">Call-to-action</dt><dd className="text-white">{c.profile.ctaUrl}</dd></div></dl>
     </div>
     <div className="card p-5"><Mono className="mb-3">Open vragen voor de kick-off</Mono>
-      <ol className="space-y-3">{c.openQuestions.map((q: any, i: number) => <li key={i} className="flex gap-3 text-[14px]"><span className="font-mono text-[12px] text-sky-2">{String(i + 1).padStart(2, '0')}</span><div><div className="text-white">{q.question}</div><div className="text-[12.5px] text-muted">{q.why}</div>{q.answer ? <div className="mt-1 text-[13px] text-ok">→ {q.answer}</div> : null}</div></li>)}</ol>
+      <ol className="space-y-3">{c.openQuestions.map((q: any, i: number) => <li key={i} className="flex gap-3 text-[14px]"><span className="font-mono text-[12px] text-sky-2">{String(i + 1).padStart(2, '0')}</span><div><div className="text-white">{q.question}</div>{q.answer ? <div className="mt-1 text-[13px] text-ok">→ {q.answer}</div> : null}</div></li>)}</ol>
     </div>
     <p className="text-[13.5px] text-muted">Je contactpersoon bij EVA plant de kick-off. Daarna bevestigen we het profiel en start de productie.</p>
   </div>;

@@ -23,9 +23,20 @@ function makeTheme(brand) {
     grain: brand.grain != null ? brand.grain : .05,
   };
 }
-// logo at height h, anchored at (x,y) = left-centre (anchor 'start') or centre (anchor 'middle')
-function logo(T, x, y, h, anchor = 'start', op = 1) {
-  if (!T.logo) return txt(x, y + h * .35, T.name, h * .8, T.ink, 700, anchor);
+// relative luminance (WCAG) of a #rrggbb colour, and the more readable of dark ink / white on a background
+function lum(hex) {
+  const c = String(hex || '#ffffff').replace('#', ''), v = [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16) / 255 || 0);
+  const [r, g, b] = v.map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4);
+  return .2126 * r + .7152 * g + .0722 * b;
+}
+function readableOn(bg, dark, light = '#ffffff') {
+  const L = lum(bg), cr = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+  return cr(L, lum(dark)) >= cr(L, lum(light)) ? dark : light;
+}
+// logo at height h, anchored at (x,y) = left-centre (anchor 'start') or centre (anchor 'middle').
+// Without a logo file the name is set as text (never an invented logo), in ink or white, whichever reads on `bg`.
+function logo(T, x, y, h, anchor = 'start', op = 1, bg = null) {
+  if (!T.logo) return txt(x, y + h * .35, T.name, h * .8, bg ? readableOn(bg, T.ink) : T.ink, 700, anchor);
   const w = h * T.logoAspect, x0 = anchor === 'middle' ? x - w / 2 : x;
   return `<image href="${T.logo}" x="${f1(x0)}" y="${f1(y - h / 2)}" width="${f1(w)}" height="${f1(h)}" preserveAspectRatio="xMidYMid meet" opacity="${f1(op)}"/>`;
 }

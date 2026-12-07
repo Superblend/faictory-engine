@@ -26,7 +26,7 @@ export default function VideoPage() {
   const seek = (x: number) => { setT(x); if (videoRef.current) videoRef.current.currentTime = x; };
   const act = async (fn: () => Promise<any>, msg: string) => { setBusy(true); try { await fn(); toast(msg); reload(); } catch (e: any) { toast(e.message); } finally { setBusy(false); } };
   const busyStatus = isBusy(v.status);
-  const canApprove = me.can?.approve && (agency ? ['review', 'changes', 'needs_look'] : ['review']).includes(v.status);
+  const canApprove = me.can?.approve && (agency ? ['review', 'changes'] : ['review']).includes(v.status);  // needs_look has its own EVA panel (release / approve on behalf)
   const qa = v.qa || {}; const issues: any[] = qa.issues || [];
   const format = fmt || v.formats[0];
   const canRender = ['python', 'remote'].includes(me.system?.render); // this machine makes the mp4 itself (Python + ffmpeg)
@@ -78,6 +78,8 @@ export default function VideoPage() {
             <div className="mt-5 grid gap-2"><Btn v="white" busy={busy} onClick={() => act(() => api.post(`/api/videos/${v.id}/approve`), v.hasVideo ? 'Goedgekeurd en opgeleverd' : (canRender ? 'Goedgekeurd. Render de mp4 met Opnieuw renderen.' : 'Goedgekeurd. De renderserver levert de mp4.'))}><Check size={16} /> Goedkeuren</Btn><Btn v="glass" onClick={() => { setBody(''); setChanges(true); }}><MessageSquare size={16} /> Wijziging vragen op {fmtT(t)}</Btn></div></>
             : busyStatus ? <><h3 className="text-[22px] leading-tight">Wordt gemaakt</h3><p className="mt-2 text-[13.5px] text-white/55">{v.step}</p><div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-sky transition-all duration-1000" style={{ width: `${Math.max(4, (v.progress || 0) * 100)}%` }} /></div></>
             : ['approved', 'delivered'].includes(v.status) ? <><span className="grid size-10 place-items-center rounded-full bg-sky"><Check size={18} /></span><h3 className="mt-4 text-[22px] leading-tight">{v.status === 'delivered' ? 'Opgeleverd' : 'Goedgekeurd'}</h3><p className="mt-2 text-[13.5px] text-white/55">{v.status === 'delivered' ? 'Download de bestanden hieronder.' : (canRender ? 'Nog geen mp4: EVA rendert hem met Opnieuw renderen.' : 'De renderserver maakt de mp4, srt en json op dezelfde job.')}</p></>
+            : agency && me.can?.produce && v.status === 'needs_look' ? <><h3 className="text-[22px] leading-tight">Eerst even kijken</h3><p className="mt-2 text-[13.5px] text-white/55">De kwaliteitscheck hield deze versie tegen. Pas aan of renderen opnieuw, of geef hem vrij als hij goed is: dan ziet de klant hem.</p>
+              <div className="mt-5 grid gap-2"><Btn v="white" busy={busy} onClick={() => act(() => api.post(`/api/videos/${v.id}/release`, {}), 'Vrijgegeven: de klant kan nu beoordelen')}><Check size={16} /> Vrijgeven voor de klant</Btn><Btn v="glass" busy={busy} onClick={() => act(() => api.post(`/api/videos/${v.id}/approve`), v.hasVideo ? 'Goedgekeurd en opgeleverd' : 'Goedgekeurd')}>Namens de klant goedkeuren</Btn></div></>
             : <><h3 className="text-[22px] leading-tight">{v.status === 'changes' ? 'Wijziging bij EVA' : 'EVA kijkt mee'}</h3><p className="mt-2 text-[13.5px] text-white/55">{agency ? (v.error || v.step) : v.status === 'changes' ? 'EVA verwerkt je wijziging. Je krijgt een nieuwe versie om te bekijken.' : 'EVA controleert deze versie nog. Je kunt hem goedkeuren zodra hij voor review klaarstaat.'}</p></>}
         </div>
 
