@@ -145,4 +145,5 @@ export function qaTimes(p: Probe): number[] {
   for (const b of p.beats) { ts.add(+Math.min(p.duration - .1, b.t0 + .6).toFixed(1)); if (b.t0 > 0) ts.add(+Math.max(0, b.t0 - .15).toFixed(1)); }
   return [...ts].sort((a, b) => a - b);
 }
-export const storyboardTimes = (p: Probe) => p.beats.map(b => +Math.min(p.duration - .1, b.t0 + Math.min(1.4, (b.t1 - b.t0) * .45)).toFixed(1));
+// storyboard still per beat once its entrances settle (counters, reveals run ~1-2.2 s): reviewers and the vision check see final values
+export const storyboardTimes = (p: Probe) => p.beats.map(b => +Math.min(p.duration - .1, b.t0 + Math.min(2.4, (b.t1 - b.t0) * .5)).toFixed(1));

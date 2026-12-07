@@ -71,7 +71,22 @@
     },
     "scoreLabel": {
       "type": "string",
-      "ex": "Teamscore"
+      "ex": "Scores van het team"
+    },
+    "scoreValue": {
+      "type": "string",
+      "ex": "",
+      "note": "only a figure the source states (rule 22c); empty = schematic bars without a number"
+    },
+    "teamSize": {
+      "type": "string",
+      "ex": "",
+      "note": "number of team members if the source says it; empty = 'je team · online'"
+    },
+    "noteLabel": {
+      "type": "string",
+      "ex": "✓ planning",
+      "note": "sticky note on the desk; never an invented route or number"
     },
     "betterLabel": {
       "type": "string",

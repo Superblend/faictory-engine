@@ -131,7 +131,7 @@ TEMPLATES['vacancy-journey'] = {
     }
     function phone(x, y, msgs, t0, t) {
       let p = rect(-190, -360, 380, 760, 52, C.deep) + rect(-172, -342, 344, 724, 40, '#F7FAFD') + rect(-50, -330, 100, 22, 11, C.deep);
-      p += tf(-140, -270, 'Team ' + (d.city || 'Almere'), 28, C.ink, 800, 'start', S) + tf(-140, -238, '12 bezorgers · online', 20, C.muted, 600, 'start', S);
+      p += tf(-140, -270, 'Team ' + (d.city || 'Almere'), 28, C.ink, 800, 'start', S) + tf(-140, -238, d.teamSize ? `${d.teamSize} bezorgers · online` : 'je team · online', 20, C.muted, 600, 'start', S);
       msgs.forEach(([who, text, col], i) => {
         const q = spr(t, t0 + i * .45, 2.4, .65); if (q <= 0) return;
         const yy = -180 + i * 130;
@@ -232,7 +232,7 @@ TEMPLATES['vacancy-journey'] = {
       const w = 560, h = 330, x0 = x - w / 2, y0 = y - h / 2;
       let s = rect(x0, y0 + 14, w, h, 26, C.deep, 'opacity=".1" filter="url(#blur12)"') + rect(x0, y0, w, h, 26, '#fff') + rect(x0, y0, w, 74, 26, C.blue) + rect(x0, y0 + 50, w, 24, 0, C.blue);
       s += ph('calendar-check', x0 + 46, y0 + 38, 34, '#fff', 'bold') + tf(x0 + 78, y0 + 48, 'Agenda vandaag', 28, '#fff', 800, 'start', S);
-      [[d.card1Time || '10:00', d.card1Title || 'Sollicitatiegesprek', .5], [d.card2Time || '14:30', d.card2Title || 'Beoordelingsgesprek', 1.1]].forEach(([tm, ti, t0], i) => {
+      [[d.card1Time || '14:30', d.card1Title || 'Sollicitatiegesprek', .5], [d.card2Time || '16:00', d.card2Title || 'Beoordelingsgesprek', 1.1]].forEach(([tm, ti, t0], i) => {
         const p = spr(u, t0, 2.2, .65); if (p <= 0) return;
         const yy = y0 + 112 + i * 104;
         s += g(`translate(${f1((1 - p) * 40)},0)`, rect(x0 + 28, yy, w - 56, 86, 18, i ? '#FFF3C4' : '#DDF0FF') + tf(x0 + 52, yy + 54, tm, 30, C.ink, 800, 'start', S) + tf(x0 + 160, yy + 54, ti, 28, C.ink, 700, 'start', S) + badge('check', x0 + w - 70, yy + 43, 18, C.green, '#fff', spr(u, t0 + .5, 2.6, .55), 'bold'), cl(p * 1.5));
@@ -243,7 +243,11 @@ TEMPLATES['vacancy-journey'] = {
     // camera through the day (u = t - B[2]); zones: morning x~960, road x~2900, office x~4750, people x~6950
     const DU = [B[3] - B[2], B[4] - B[2], B[5] - B[2]]; // 6.0, 13.6, 19.6
     const KD = [[0, 1.08, 900, 545], [2.4, 1.02, 950, 540], [5.35, 1.05, 1010, 540], [6.35, 1.02, 2880, 540], [8.0, 1.04, 2930, 540], [9.0, 1.02, 4580, 540], [10.7, 1.04, 4610, 540], [11.6, 1.04, 4900, 540], [13.2, 1.05, 4940, 540], [14.2, 1.02, 6930, 540], [19.6, 1.06, 7000, 540]];
-    const CLOCK = [[0, '08:00'], [6.0, '09:15'], [8.6, '11:00'], [11.4, '13:30'], [13.8, '14:30']];
+    // time-of-day chip through the day. In the people zone it shows the first appointment of the agenda, so the two never
+    // contradict; an appointment earlier than the clock already showed (e.g. 10:00 after 13:30) hides the chip there instead.
+    const mins = s2 => { const m = /^(\d{1,2})[:.](\d{2})/.exec(String(s2 || '')); return m ? +m[1] * 60 + +m[2] : null; };
+    const APPT = d.card1Time || '14:30', apptOk = (mins(APPT) ?? 0) > mins('13:30');
+    const CLOCK = [[0, '08:00'], [6.0, '09:15'], [8.6, '11:00'], [11.4, '13:30'], [13.8, apptOk ? APPT : null]];
     const DESKB = [190, 560, .5, -10]; let NODESKBADGE = false;
     function shotDay(t) {
       const u = t - B[2];
@@ -255,9 +259,9 @@ TEMPLATES['vacancy-journey'] = {
       const sc = spr(u, .1, 1.8, .8);
       if (sc > 0) {
         let c = rect(560, 300, 720, 500, 30, C.deep, 'opacity=".1" filter="url(#blur12)"') + rect(560, 286, 720, 500, 30, '#fff') + rect(560, 286, 720, 80, 30, C.blue) + rect(560, 340, 720, 26, 0, C.blue);
-        c += tf(600, 338, (d.scoreLabel || 'Teamscore') + ' · deze week', 28, '#fff', 800, 'start', S);
-        const val = u < 2.6 ? 82 : Math.round(lerp(82, 94, E.out(cl((u - 2.6) / 1.2))));
-        c += tf(1240, 440, val + '%', 72, u > 2.6 ? C.blue : C.ink, 800, 'end', S);
+        // no score figure: the vacancy names none (rule 2: unknown details stay schematic); a number only when the job has one
+        c += tf(600, 338, d.scoreLabel || 'Scores van het team', 28, '#fff', 800, 'start', S);
+        if (d.scoreValue) c += tf(1240, 440, String(d.scoreValue), 72, u > 2.6 ? C.blue : C.ink, 800, 'end', S);
         [...BARS, 0].forEach((h0, i) => { const bx = 610 + i * 120, gp = spr(u, .5 + i * .1, 2.0, .75); let h = h0 * 2.6 * gp; if (i === 4) h = lerp(0, 190, spr(u, 1.1, 1.8, .7)) + lerp(0, 70, spr(u, 2.6, 1.8, .6));
           c += rect(bx, 730 - h, 84, h, 16, i === 4 ? C.blue : C.sky2) + tf(bx + 42, 762, ['ma', 'di', 'wo', 'do', 'vr'][i], 20, C.muted, 600, 'middle', S); });
         const bb = spr(u, 3.4, 2.6, .55); if (bb > 0) c += chip(1040, 520, d.betterLabel || 'beter!', { icon: 'trend-up', bg: C.green, fg: '#fff', size: 28, p: bb, scale: true }).svg;
@@ -265,7 +269,7 @@ TEMPLATES['vacancy-journey'] = {
       }
       s += vignette('highfive', u - 3.3, 1590, 520, 270, [380, 60, 780, 920], spr(u, 3.3, 1.8, .7), '#fff');
       // desk props between zones
-      s += g('translate(2010,820) rotate(24)', rect(-110, -12, 220, 24, 12, C.deep) + rect(80, -12, 30, 24, 0, C.orange)) + g('translate(3780,330) rotate(-8)', rect(-90, -90, 180, 180, 8, '#FFE58A') + tf(0, 10, '✓ route 4', 26, C.ink, 700, 'middle', HAND));
+      s += g('translate(2010,820) rotate(24)', rect(-110, -12, 220, 24, 12, C.deep) + rect(80, -12, 30, 24, 0, C.orange)) + g('translate(3780,330) rotate(-8)', rect(-90, -90, 180, 180, 8, '#FFE58A') + tf(0, 10, d.noteLabel || '✓ planning', 26, C.ink, 700, 'middle', HAND));
       // road: the team is on the road
       const mu = u - 6.3;
       s += g('translate(2900,560) scale(.82) translate(-960,-580)', mapCard(mu));
@@ -279,13 +283,13 @@ TEMPLATES['vacancy-journey'] = {
       s += agenda(6380, 400, u - 14.3);
       s += vignette('interview', u - 14.2, 6960, 640, 290, [300, 100, 960, 900], spr(u, 14.2, 1.8, .72), '#fff');
       const pp = spr(u, 16.9, 1.6, .78);
-      if (pp > 0) s += g(`translate(7520,${f1(lerp(1400, 560, pp))}) rotate(4) scale(.82) translate(-1640,-560)`, phone(1640, 560, [['Sanne', 'Route 4 is klaar!', C.orange], ['Mo', 'Kun je even helpen?', C.blue], ['Lisa', 'Top, dank je!', C.green]], B[2] + 17.3, t));
+      if (pp > 0) s += g(`translate(7520,${f1(lerp(1400, 560, pp))}) rotate(4) scale(.82) translate(-1640,-560)`, phone(1640, 560, [['Sanne', 'Mijn route is klaar!', C.orange], ['Mo', 'Kun je even helpen?', C.blue], ['Lisa', 'Top, dank je!', C.green]], B[2] + 17.3, t));
       if (u > 17.4) s += g('', hand(7520, 190, t, TXT.contact, C.deep, 46, -3), cl((u - 17.4) / .4));
       let out = cam(KD, u, s);
       // time-of-day chip (screen space)
       let cur = CLOCK[0]; for (const c2 of CLOCK) if (u >= c2[0]) cur = c2;
       const fp = cl((u - cur[0]) / .3);
-      out += chip(60, 70, cur[1], { icon: 'clock', bg: '#fff', fg: C.ink, iconCol: C.orange, size: 28, p: u < .3 ? spr(u, 0, 2.4, .7) : 1, shadow: true }).svg.replace('<text', `<text opacity="${f1(.4 + .6 * fp)}"`);
+      if (cur[1]) out += chip(60, 70, cur[1], { icon: 'clock', bg: '#fff', fg: C.ink, iconCol: C.orange, size: 28, p: u < .3 ? spr(u, 0, 2.4, .7) : 1, shadow: true }).svg.replace('<text', `<text opacity="${f1(.4 + .6 * fp)}"`);
       return out;
     }
     // ===================== F: badge flips — who we are looking for =====================
@@ -298,7 +302,8 @@ TEMPLATES['vacancy-journey'] = {
       return cam([[0, 1.0, 960, 540], [5.2, 1.08, 960, 560]], u, s);
     }
     // ===================== G: desk flat-lay — the offer =====================
-    const OFF = [[0, 1.0, 960, 560], [.6, 1.35, 520, 430], [2.9, 1.35, 540, 440], [3.4, 1.4, 1250, 420], [4.8, 1.4, 1260, 430], [5.2, 1.4, 1420, 760], [6.6, 1.4, 1430, 770], [7.0, 1.35, 760, 800], [8.6, 1.3, 770, 800], [9.0, 1.0, 960, 600]];
+    // flat-lay layout: payslip (520,420), calendar (1470,410) kept out of frame while the payslip holds, parcel (1380,900), badge (760,690)
+    const OFF = [[0, 1.0, 960, 560], [.6, 1.35, 520, 430], [2.9, 1.35, 540, 440], [3.4, 1.4, 1470, 420], [4.8, 1.4, 1480, 430], [5.2, 1.4, 1420, 760], [6.6, 1.4, 1430, 770], [7.0, 1.35, 760, 860], [8.6, 1.3, 770, 860], [9.0, 1.0, 960, 620]];
     function shotG(t) {
       const u = t - B[6];
       let s = rect(-900, -900, W + 1800, H + 1800, 0, '#EEF4FA');
@@ -314,14 +319,14 @@ TEMPLATES['vacancy-journey'] = {
         rect(-208, 70, 300, 12, 6, C.line) + rect(-208, 100, 220, 12, 6, C.line));
       // desk calendar
       const cd = Math.round(lerp(1, +(bens[1] && bens[1].big) || 29, E.out(cl((u - 3.4) / 1.0))));
-      s += g('translate(1250,410) rotate(4)', rect(-170, -170, 340, 360, 22, '#000', 'opacity=".08" filter="url(#blur12)"') + rect(-170, -180, 340, 360, 22, '#fff') + rect(-170, -180, 340, 90, 22, C.orange) + rect(-170, -110, 340, 20, 0, C.orange) +
+      s += g('translate(1470,410) rotate(4)', rect(-170, -170, 340, 360, 22, '#000', 'opacity=".08" filter="url(#blur12)"') + rect(-170, -180, 340, 360, 22, '#fff') + rect(-170, -180, 340, 90, 22, C.orange) + rect(-170, -110, 340, 20, 0, C.orange) +
         tf(0, -118, 'vakantie', 30, '#fff', 800, 'middle', S) + tf(0, 70, String(cd), 150, C.ink, 800, 'middle', S) + tf(0, 140, 'dagen', 30, C.muted, 700, 'middle', S));
       // hero parcel with a price tag
       const tg = spr(u, 5.3, 1.6, .35), sw = Math.sin((u - 5.3) * 5) * 10 * Math.exp(-(u - 5.3) * .9);
       const tag = tg > 0 && disc != null ? g(`translate(1450,680) rotate(${f1(-12 + (u > 5.3 ? sw : 0))})`, `<path d="M0,0 L60,${f1(60 * tg)}" stroke="${C.deep}" stroke-width="4"/>` + g(`translate(60,${f1(60 * tg)}) scale(${f4(tg)})`, `<path d="M0,0 L170,0 L210,50 L170,100 L0,100Z" fill="#fff" stroke="${C.orange}" stroke-width="5"/>` + circ(188, 50, 9, C.orange) + tf(20, 46, 'tot €' + countTo(0, disc || 0, cl((u - 5.4) / .8)), 32, C.orange, 800, 'start', S) + tf(20, 82, 'korting', 24, C.ink, 700, 'start', S))) : '';
       s += parcel(1380, 900, 300, 220, {}) + tag;
       // badge (promotion)
-      s += idCard(760, 610, -4, { noLanyard: true, title2: spr(u, 7.4, 2.0, .7) }) + (u > 7.6 ? g(`translate(970,810) scale(${f4(spr(u, 7.6, 2.4, .6))})`, badge('trend-up', 0, 0, 40, C.orange, '#fff', 1, 'bold')) : '');
+      s += idCard(760, 690, -4, { noLanyard: true, title2: spr(u, 7.4, 2.0, .7) }) + (u > 7.6 ? g(`translate(970,890) scale(${f4(spr(u, 7.6, 2.4, .6))})`, badge('trend-up', 0, 0, 40, C.orange, '#fff', 1, 'bold')) : '');
       return cam(OFF, u, s);
     }
     // ===================== H: the parcel opens into the apply button =====================

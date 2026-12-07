@@ -33,7 +33,9 @@ const LOT = {};
   }
   window.lotLoad = function (key, src, opt = {}) {
     const data = JSON.parse(typeof src === 'string' ? src : JSON.stringify(src));
-    if (opt.recolor) recolor(data, opt.recolor.map(r => ({ f: hx(r.from), t: hx(r.to), k: r.k })), opt.tol || .16);
+    // tolerance .10: palette shades sit within ~.07 of their anchor; skin tones of the stock clips sit at .11-.13 from the
+    // red/orange anchors (#c55727 dark skin, #f49856 light skin) and must never be recoloured (rule: no recoloured skin)
+    if (opt.recolor) recolor(data, opt.recolor.map(r => ({ f: hx(r.from), t: hx(r.to), k: r.k })), opt.tol || .10);
     if (opt.hide) hide(data, opt.hide);
     const div = document.createElement('div');
     div.style.cssText = `position:absolute;left:-9000px;top:0;width:${data.w}px;height:${data.h}px;visibility:hidden`;

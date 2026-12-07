@@ -31,6 +31,9 @@ writes a shot list; the QA step checks it before a render goes out.
 11. Brand: the client's colours, font and real logo (SVG). If no logo file, flag it — don't fake one.
 12. Restraint: flat, clean, few colours, consistent line weights, real typography hierarchy.
 12a. Recolouring clips to the brand: clothes and props only. Never touch skin or hair tones (tight tolerance; check the stills).
+     `engine/lottie.js` maps a colour only within .10 of an anchor: palette shades sit within ~.07, but the stock clips' skin
+     tones sit at .11–.13 from the red/orange anchors (#c55727 dark skin became teal, #f49856 light skin turned orange at the
+     old .16; Coolblue v3 render on Railway, 2026-12-07). A new clip: list which colours each anchor catches before using it.
 
 ## Characters
 13. Only in beats about people doing that exact thing, doing a relevant motion. Never as decoration.
@@ -54,8 +57,16 @@ writes a shot list; the QA step checks it before a render goes out.
      numbers (salary, hours, discount) and job facts are never typed into template code. Check with the platform's scene view:
      a schema field "not visible in this template" or a visual text no field changes is a template bug. (Coolblue v3 review, 2026-11-30:
      "Vacature · Coolblue" and the salary were hardcoded, so feedback could not change them.)
+22c. No invented figures or details as decoration: a score, team size, route number or time on screen comes from the job
+     data or is not shown (schematic bars, "je team", "✓ planning"). Times in one frame never contradict each other
+     (the day clock hides when the agenda's first appointment is earlier than it). (Coolblue v3, 2026-12-07: "Teamscore 82%",
+     "12 bezorgers", "route 4" and a 14:30 clock over a 10:00 agenda.)
+22d. A camera hold never shows a neighbouring card cut at the frame edge, and the caption band never covers a character's
+     face or avatar: lay the flat-lay out so neighbours are fully in or fully out at every hold.
 
 ## QA before delivery
 23. Render stills at the busiest moments and mid-transition; look at every one.
+23a. The storyboard still of a beat is taken once its entrances settle (beat start + min(2.4 s, half the beat)): a counter
+     caught mid-count (€2.684 on the way to €3.500) misleads the client and the vision check.
 24. Check every visual against the source (rule 6) and the script (rule 3).
 25. List the assets used (icons, maps, clips, fonts) with their licence/credit in the delivery note.

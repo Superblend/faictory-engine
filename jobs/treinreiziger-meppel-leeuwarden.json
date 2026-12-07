@@ -1,0 +1,137 @@
+{
+  "id": "treinreiziger-meppel-leeuwarden",
+  "template": "news-map",
+  "brand": "../brands/clients/treinreiziger.json",
+  "formats": [
+    "16:9"
+  ],
+  "captions": true,
+  "geo": {
+    "map": "assets/geo/nl-north.json"
+  },
+  "data": {
+    "stations": {
+      "Leeuwarden": [
+        5.7934,
+        53.1964
+      ],
+      "Grou-Jirnsum": [
+        5.8385,
+        53.0927
+      ],
+      "Akkrum": [
+        5.838,
+        53.048
+      ],
+      "Heerenveen": [
+        5.9175,
+        52.9611
+      ],
+      "Wolvega": [
+        5.999,
+        52.8756
+      ],
+      "Steenwijk": [
+        6.1176,
+        52.7905
+      ],
+      "Meppel": [
+        6.1978,
+        52.6913
+      ],
+      "Zwolle": [
+        6.0911,
+        52.5047
+      ]
+    },
+    "railStations": [
+      "Leeuwarden",
+      "Grou-Jirnsum",
+      "Akkrum",
+      "Heerenveen",
+      "Wolvega",
+      "Steenwijk",
+      "Meppel"
+    ],
+    "snelbus": [
+      "Leeuwarden",
+      "Heerenveen",
+      "Meppel"
+    ],
+    "stopbus": [
+      "Leeuwarden",
+      "Grou-Jirnsum",
+      "Heerenveen",
+      "Wolvega",
+      "Steenwijk",
+      "Meppel"
+    ],
+    "hookBig": "9 dagen",
+    "hookSub": "geen treinen",
+    "calTitle": "november 2026",
+    "snelLabel": "Snelbus",
+    "snelSub": "3 stations",
+    "stopLabel": "Stopbus",
+    "stopSub": "6 stations",
+    "brandWord": "Treinreiziger.nl",
+    "endLine": "Meer reisnieuws",
+    "highlight": [
+      "negen",
+      "Meppel",
+      "Leeuwarden",
+      "21",
+      "29",
+      "november",
+      "ProRail",
+      "snelbus",
+      "stopbus",
+      "stil"
+    ],
+    "source": "Treinreiziger.nl, 16 november 2026",
+    "openLine": [
+      "Zwolle",
+      "Meppel"
+    ],
+    "labelLeft": [],
+    "routeLabel": "Meppel – Leeuwarden",
+    "workLabel": "ProRail vernieuwt het spoor",
+    "busTitle": "NS zet bussen in",
+    "beats": [
+      0,
+      3.2,
+      7.4,
+      10.8,
+      16,
+      21.4,
+      25
+    ]
+  },
+  "script": [
+    {
+      "vo": "Negen dagen geen treinen tussen Meppel en Leeuwarden."
+    },
+    {
+      "vo": "Van zaterdag 21 tot en met zondag 29 november ligt het treinverkeer stil."
+    },
+    {
+      "vo": "Spoorbeheerder ProRail vernieuwt in die tijd het spoor."
+    },
+    {
+      "vo": "NS zet vervangende bussen in. Een snelbus rijdt tussen Leeuwarden, Heerenveen en Meppel."
+    },
+    {
+      "vo": "Een stopbus stopt ook in Grou-Jirnsum, Wolvega en Steenwijk."
+    },
+    {
+      "vo": "Meer reisnieuws op Treinreiziger.nl."
+    }
+  ],
+  "voice": {
+    "voice_id": "h6uBOiAjLKklte8hdYio",
+    "name": "Roland - Clear Educational Narrator",
+    "replace": {
+      "Treinreiziger.nl": "treinreiziger punt n l",
+      "ProRail": "Pro-Rail"
+    }
+  }
+}
