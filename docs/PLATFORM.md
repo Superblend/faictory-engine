@@ -35,9 +35,9 @@ Demo accounts (password `eva-demo`, change with `EVA_DEMO_PASSWORD`): `owner@eva
 
 ## Rendering: Railway workers
 Films are rendered on **render workers on Railway**, never on the machine that runs the portal (a film takes every core
-for minutes). The portal puts a task in **Redis**; a worker (`render/worker.py`, image `Dockerfile.worker`, config
-`railway.json`) takes it, renders the storyboard/QA stills and the mp4 per format with the same engine (`render/render.py`),
-uploads the files to the **Railway bucket** and reports progress in Redis; the portal shows that progress on the video
+for minutes). The portal puts a task in **Redis**; a worker (`render/worker.py`, image `Dockerfile.worker`) takes it,
+renders the storyboard/QA stills and the mp4 per format with the same engine (`render/render.py`), hands the files back
+(through Redis for a day, or a bucket when `BUCKET`… is set) and reports progress in Redis; the portal shows that progress on the video
 and downloads the files into `out/`. Scale by adding worker replicas: each replica renders one task at a time on all its
 cores (`EVA_RENDER_WORKERS` = Chrome processes per task). A task carries the job plus the client brand, logo, fonts and
 voice-over (`src/remote.ts` `packFiles`); engine, templates and assets are baked into the image, so a template change
@@ -51,9 +51,10 @@ puts it back after 5 minutes without heartbeat (3 tries). The same job asked twi
 | `python` | this machine | full local render (only on a dedicated render box) |
 Probe (beats, captions), the field map and the scene-editor previews stay local: one Chrome page load each, a second or two.
 
-Railway setup (project `eva-render`): a Redis service, a bucket, and the `render-worker` service deployed from the repo
-root with variables `REDIS_URL=${{Redis.REDIS_URL}}`, the bucket's `BUCKET`/`ENDPOINT`/`ACCESS_KEY_ID`/`SECRET_ACCESS_KEY`/`REGION`
-as references, optional `ELEVENLABS_API_KEY` and `EVA_RENDER_WORKERS`. The portal's `.env` gets `REDIS_URL` = Redis' public URL.
+Railway setup (project `eva-render`): a Redis service and the `worker` service, built from GitHub
+`Superblend/faictory-engine` (`main`, Dockerfile path `Dockerfile.worker`, restart on failure; every push to `main`
+redeploys it), variables `REDIS_URL=${{Redis.REDIS_URL}}`, `EVA_RENDER_WORKERS=4`, optional `ELEVENLABS_API_KEY` and bucket
+credentials. Redis needs its TCP proxy on: the portal's `.env` gets `REDIS_URL` = Redis' public URL.
 
 The job file is the contract: the platform writes `jobs/<client>-<id>.json`; the same file renders anywhere.
 
