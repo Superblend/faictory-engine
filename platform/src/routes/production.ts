@@ -111,6 +111,7 @@ prod.post('/videos/:id/release', async c => {
   const v = get('SELECT * FROM videos WHERE id = ?', c.req.param('id')); if (!v || !orgAccess(c, v.org_id)) return c.json({ error: 'Niet gevonden' }, 404);
   if (!c.get('can').agency || !c.get('can').produce) return c.json({ error: 'Alleen het EVA-team geeft vrij' }, 403);
   if (!['needs_look', 'changes'].includes(v.status)) return c.json({ error: `Vrijgeven kan niet in status ${v.status}` }, 400);
+  if (!v.job_json || !P<any[]>(v.stills_json, []).length) return c.json({ error: 'Er is nog geen video om vrij te geven: de bron paste niet op de template. Kies een andere template of verberg deze aanvraag.' }, 409);
   const b = await c.req.json().catch(() => ({}));
   update('videos', v.id, { status: 'review', step: 'Wacht op review', error: null, updated_at: now() });
   event(v.org_id, 'video', v.id, 'ready_for_review', { by: c.get('user').email, released: true, note: b.note || null }, c.get('user').id);
@@ -143,14 +144,20 @@ prod.post('/videos/:id/retry', async c => {
   const v = get('SELECT * FROM videos WHERE id = ?', c.req.param('id')); if (!v || !orgAccess(c, v.org_id)) return c.json({ error: 'Niet gevonden' }, 404);
   if (!c.get('can').produce) return c.json({ error: 'Alleen het EVA-team' }, 403);
   const b = await c.req.json().catch(() => ({}));
-  const fromDirector = b.from === 'director';
+  let fromDirector = b.from === 'director';
+  if (b.template && b.template !== v.template) {
+    const t = templates().find(x => x.id === b.template);
+    if (!t || t.status === 'planned' || t.product === 'studio') return c.json({ error: 'Onbekende of nog niet gebouwde template' }, 400);
+    update('videos', v.id, { template: t.id, title: v.title.replace(/^[^·]+·/, `${t.label} ·`) });
+    fromDirector = true;
+  }
   if (b.from === 'qa' && v.stills_json && v.job_json) {  // only the automatic checks again, on the stills and files already made
     update('videos', v.id, { status: 'qa', step: 'Automatische QA (opnieuw)', error: null, progress: .9, updated_at: now() });
     event(v.org_id, 'video', v.id, 'retried', { from: 'qa' }, c.get('user').id);
     return c.json({ ok: true });
   }
   update('videos', v.id, { status: 'queued', step: fromDirector ? 'Opnieuw naar de director' : 'Opnieuw renderen', error: null, progress: 0, attempts: (v.attempts || 0) + 1, job_json: fromDirector ? null : v.job_json, updated_at: now() });
-  event(v.org_id, 'video', v.id, 'retried', { from: b.from || 'render' }, c.get('user').id);
+  event(v.org_id, 'video', v.id, 'retried', { from: fromDirector ? 'director' : b.from || 'render', template: b.template || undefined }, c.get('user').id);
   return c.json({ ok: true });
 });
 // producer edits the job (data/script/formats) → re-render

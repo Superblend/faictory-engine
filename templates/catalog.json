@@ -18,7 +18,8 @@
       ],
       "sampleJob": "jobs/coolblue-teamlead-v3.json",
       "fit": "Vacancies in logistics / delivery / warehouse (hero object = parcel, van, route). Other sectors: flag for a template variant.",
-      "description": "One continuous day in the role: hook → team → morning meeting → on route → interviews → profile → offer counted up on the desk → apply button."
+      "description": "One continuous day in the role: hook → team → morning meeting → on route → interviews → profile → offer counted up on the desk → apply button.",
+      "fitClient": "Een vacature in logistiek, bezorging of magazijn: de link naar de vacaturepagina of de vacaturetekst."
     },
     {
       "id": "news-map",
@@ -36,7 +37,8 @@
       ],
       "sampleJob": "jobs/treinreiziger-meppel-leeuwarden.json",
       "fit": "Travel / infrastructure news that happens on a map: a closed line or road, dates, replacement routes with real stops (OpenStreetMap land + real coordinates). Needs a geo cut (tools/geomap.py).",
-      "description": "Hook on the map → calendar with the dates → push into the work → replacement routes light up stop by stop → source + brand."
+      "description": "Hook on the map → calendar with the dates → push into the work → replacement routes light up stop by stop → source + brand.",
+      "fitClient": "Nieuws dat op de kaart speelt: een afgesloten spoorlijn of weg, met data en vervangend vervoer."
     },
     {
       "id": "elearn-scenario",
@@ -53,7 +55,8 @@
       ],
       "sampleJob": "jobs/havenstad-elearning-phishing.json",
       "fit": "Micro-lessons that play out on a screen (email, portal, chat): phishing, data handling, a process in a system. The viewer is the cursor.",
-      "description": "Desk → monitor is the stage → wrong way → rewind → right way → recap on a sticky note → lesson complete."
+      "description": "Desk → monitor is the stage → wrong way → rewind → right way → recap on a sticky note → lesson complete.",
+      "fitClient": "Een korte les die zich op een scherm afspeelt (mail, portaal, chat), zoals phishing herkennen."
     },
     {
       "id": "vacancy-mg",

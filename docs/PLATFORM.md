@@ -65,7 +65,11 @@ tone words + never-say + voice → products → summary. Submit builds the clien
 `brands/clients/<slug>.json`. Nothing is produced before confirmation (agency staff can override).
 
 **FAiCTORY video**: `queued → directing (source → data + script + truth table) → rendering (probe, stills, mp4 where possible) → qa → review`.
-Blocking QA (missing logo, wrong line count, news without source) → `needs_look` (agency queue). Client: approve / request changes (with the second).
+Blocking QA (missing logo, wrong line count, news without source) → `needs_look` (agency queue).
+A source that does not fit the chosen template (a blog as "vacancy", an article without a map story as "news") stops at the
+director: no job, no render, no credits; the video shows the director's reason to EVA with "try another video type" (retry with
+`template`) or "hide", and a plain sentence to the client. Only a video with a job and stills can be released to the client
+(`POST /videos/:id/release`, EVA only). The new-video form says per type what fits (`fitClient` in `templates/catalog.json`). Client: approve / request changes (with the second).
 Approve deducts credits (2 per started minute + 1 per extra format); `delivered` when an mp4 exists, else `approved` until the render server runs it.
 
 **Studio project**: `brief → concept (client gate) → scripting → script_review (gate) → beating → beats (EVA gate) → storyboard_review (gate) →

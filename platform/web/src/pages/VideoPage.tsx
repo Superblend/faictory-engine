@@ -30,6 +30,7 @@ export default function VideoPage() {
   const qa = v.qa || {}; const issues: any[] = qa.issues || [];
   const format = fmt || v.formats[0];
   const canRender = ['python', 'remote'].includes(me.system?.render); // this machine makes the mp4 itself (Python + ffmpeg)
+  const noFit = !v.job && !busyStatus && ['needs_look', 'review', 'changes'].includes(v.status);  // the director refused the source: nothing was made
   const owner = !!me.can?.feedback; const openComments = v.comments.filter((c: any) => !c.resolved).length;
   // open comments first; resolved ones fold away so the work left is what you see
   const openList = v.comments.filter((c: any) => !c.resolved), doneList = v.comments.filter((c: any) => c.resolved);
@@ -52,7 +53,7 @@ export default function VideoPage() {
           <div className={cx('relative mx-auto', format === '9:16' ? 'aspect-[9/16] max-h-[72vh]' : format === '1:1' ? 'aspect-square max-h-[72vh]' : 'aspect-video')}>
             {out ? <video ref={videoRef} key={out.mp4} src={out.mp4} controls playsInline className="h-full w-full bg-black" onTimeUpdate={e => setT((e.target as HTMLVideoElement).currentTime)} />
               : still ? <img src={still.url} alt="" className="h-full w-full object-contain" />
-              : <div className="grid h-full place-items-center text-center text-white/60">{busyStatus ? <div><div className="mx-auto mb-3 size-6 animate-spin rounded-full border-2 border-sky border-t-transparent" />{v.step}</div> : <Film size={28} />}</div>}
+              : <div className="grid h-full place-items-center text-center text-white/60">{busyStatus ? <div><div className="mx-auto mb-3 size-6 animate-spin rounded-full border-2 border-sky border-t-transparent" />{v.step}</div> : noFit ? <div className="max-w-sm px-6"><Film size={28} className="mx-auto mb-3" /><p className="text-[14px]">Nog geen video: de bron paste niet bij dit videotype.</p></div> : <Film size={28} />}</div>}
             {busyStatus ? <div className="absolute inset-x-0 bottom-0 h-1 bg-white/10"><div className="h-full bg-sky transition-all duration-1000" style={{ width: `${Math.max(3, (v.progress || 0) * 100)}%` }} /></div> : null}
             {!out && still ? <div className="absolute left-4 top-4 flex flex-wrap gap-2"><span className="inline-flex h-7 items-center rounded-full bg-black/45 px-3 text-[12px] text-white backdrop-blur-md">Storyboard · {fmtT(still.t)}</span>{!v.hasVideo && !busyStatus ? <span className="inline-flex h-7 items-center rounded-full bg-white/85 px-3 text-[12px] text-ink backdrop-blur-md">{canRender ? 'Nog geen mp4: kies Opnieuw renderen' : 'De mp4 komt van de renderserver'}</span> : null}</div> : null}
           </div>
@@ -74,7 +75,8 @@ export default function VideoPage() {
 
       <div className="min-w-0 space-y-3">
         <div className="panel-dark p-6 rise-2">
-          {canApprove ? <><h3 className="text-[22px] leading-tight">{agency ? 'Klaar voor de klant' : 'Wat vind je ervan?'}</h3><p className="mt-2 text-[13.5px] text-white/55">{agency ? 'De klant keurt goed of vraagt een wijziging. Je kunt ook namens de klant goedkeuren.' : 'Keur goed als alles klopt. Iets anders? Zet de speler op het moment en schrijf wat er moet veranderen.'}</p>
+          {noFit ? <NoFit v={v} agency={agency && !!me.can?.produce} act={act} busy={busy} />
+            : canApprove ? <><h3 className="text-[22px] leading-tight">{agency ? 'Klaar voor de klant' : 'Wat vind je ervan?'}</h3><p className="mt-2 text-[13.5px] text-white/55">{agency ? 'De klant keurt goed of vraagt een wijziging. Je kunt ook namens de klant goedkeuren.' : 'Keur goed als alles klopt. Iets anders? Zet de speler op het moment en schrijf wat er moet veranderen.'}</p>
             <div className="mt-5 grid gap-2"><Btn v="white" busy={busy} onClick={() => act(() => api.post(`/api/videos/${v.id}/approve`), v.hasVideo ? 'Goedgekeurd en opgeleverd' : (canRender ? 'Goedgekeurd. Render de mp4 met Opnieuw renderen.' : 'Goedgekeurd. De renderserver levert de mp4.'))}><Check size={16} /> Goedkeuren</Btn><Btn v="glass" onClick={() => { setBody(''); setChanges(true); }}><MessageSquare size={16} /> Wijziging vragen op {fmtT(t)}</Btn></div></>
             : busyStatus ? <><h3 className="text-[22px] leading-tight">Wordt gemaakt</h3><p className="mt-2 text-[13.5px] text-white/55">{v.step}</p><div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-sky transition-all duration-1000" style={{ width: `${Math.max(4, (v.progress || 0) * 100)}%` }} /></div></>
             : ['approved', 'delivered'].includes(v.status) ? <><span className="grid size-10 place-items-center rounded-full bg-sky"><Check size={18} /></span><h3 className="mt-4 text-[22px] leading-tight">{v.status === 'delivered' ? 'Opgeleverd' : 'Goedgekeurd'}</h3><p className="mt-2 text-[13.5px] text-white/55">{v.status === 'delivered' ? 'Download de bestanden hieronder.' : (canRender ? 'Nog geen mp4: EVA rendert hem met Opnieuw renderen.' : 'De renderserver maakt de mp4, srt en json op dezelfde job.')}</p></>
@@ -97,7 +99,7 @@ export default function VideoPage() {
         </Panel>
 
         <Panel className="rise-4"><h3 className="mb-3 text-[18px]">Bestanden</h3>{v.outputs.length ? <ul className="space-y-2">{v.outputs.map((o: any) => <li key={o.format} className={cx('flex items-center justify-between gap-2 rounded-2xl p-2 pl-4', fmt === o.format ? 'bg-white' : 'hover:bg-white/60')}><button onClick={() => setFmt(o.format)} className="text-[14px] font-medium">{o.format}</button><span className="flex gap-1">{[['mp4', o.mp4], ['srt', o.srt], ['json', o.json]].filter(x => x[1]).map(([l, u]) => <a key={l as string} href={`${u}&download=1`} className="b b-light b-sm h-8 px-3 text-[12px]"><Download size={12} /> {l}</a>)}</span></li>)}</ul>
-          : <p className="text-[13.5px] text-ink-3">{busyStatus ? 'De engine is bezig.' : (canRender ? 'Nog geen mp4 voor deze versie. Kies Opnieuw renderen om mp4, srt en json te maken.' : 'Op deze machine zijn alleen stills gemaakt. De renderserver levert mp4, srt en json op dezelfde job.')}{v.job_id && agency ? <span className="mt-1 block font-[family-name:var(--font-app-mono)] text-[12px]">jobs/{v.job_id}.json</span> : null}</p>}</Panel>
+          : <p className="text-[13.5px] text-ink-3">{busyStatus ? 'De engine is bezig.' : (!agency ? 'De bestanden (mp4, ondertitels) verschijnen hier zodra de video is opgeleverd.' : noFit ? 'Nog geen video: er is niets gerenderd.' : canRender ? 'Nog geen mp4 voor deze versie. Kies Opnieuw renderen om mp4, srt en json te maken.' : 'Op deze machine zijn alleen stills gemaakt. De renderserver levert mp4, srt en json op dezelfde job.')}{v.job_id && agency ? <span className="mt-1 block font-[family-name:var(--font-app-mono)] text-[12px]">jobs/{v.job_id}.json</span> : null}</p>}</Panel>
 
         {owner ? <VersionsPanel v={v} onRestored={msg => { toast(msg); reload(); }} /> : null}
 
@@ -111,6 +113,23 @@ export default function VideoPage() {
     {v.job ? <JobEditor open={edit} onClose={() => setEdit(false)} v={v} onSaved={() => { setEdit(false); reload(); toast('Opgeslagen; opnieuw in productie'); }} /> : null}
     {el}
   </>;
+}
+
+// The director refused the source for this template. EVA sees the reason and can try another template or hide the request;
+// the client gets a plain sentence (nothing was made, EVA follows up), never an approve button for a video that does not exist.
+function NoFit({ v, agency, act, busy }: { v: any; agency: boolean; act: (fn: () => Promise<any>, msg: string) => void; busy: boolean }) {
+  const { data: tpls } = useFetch<any[]>(agency ? '/api/templates' : null, []);
+  const options = (tpls || []).filter(t => t.status === 'production' && t.product !== 'studio' && t.id !== v.template);
+  const [pick, setPick] = useState('');
+  const label = (tpls || []).find(t => t.id === v.template)?.label || v.template;
+  if (!agency) return <><h3 className="text-[22px] leading-tight">Hier kunnen we nog geen video van maken</h3><p className="mt-2 text-[13.5px] text-white/55">Deze bron past niet bij het gekozen videotype. EVA kijkt of een ander type of een maatwerkvideo (Studio) past en laat het je weten. Er zijn geen credits gebruikt.</p></>;
+  return <><h3 className="text-[22px] leading-tight">Bron past niet bij “{label}”</h3>
+    {v.error ? <p className="mt-2 line-clamp-6 text-[13.5px] text-white/60">{v.error}</p> : null}
+    <label className="mt-5 block text-[12.5px] text-white/55">Probeer een ander videotype
+      <select className="inp mt-1.5 w-full" value={pick} onChange={e => setPick(e.target.value)}><option value="">Kies…</option>{options.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
+    <div className="mt-3 grid gap-2"><Btn v="white" busy={busy} disabled={!pick} onClick={() => act(() => api.post(`/api/videos/${v.id}/retry`, { template: pick }), 'Opnieuw naar de director met het nieuwe type')}><RotateCcw size={16} /> Opnieuw met dit type</Btn>
+      <Btn v="glass" busy={busy} onClick={() => act(() => api.post(`/api/videos/${v.id}/hide`), 'Aanvraag verborgen')}>Aanvraag verbergen</Btn></div>
+    <p className="mt-3 text-[12px] text-white/45">Geen passend type? Een Studio-project maakt er een maatwerkvideo van.</p></>;
 }
 
 // QA findings grouped: what blocks delivery first, then what to look at, small notes folded away. Each jumps to its moment.
