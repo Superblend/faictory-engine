@@ -129,6 +129,11 @@ prod.post('/videos/:id/retry', async c => {
   if (!c.get('can').produce) return c.json({ error: 'Alleen het EVA-team' }, 403);
   const b = await c.req.json().catch(() => ({}));
   const fromDirector = b.from === 'director';
+  if (b.from === 'qa' && v.stills_json && v.job_json) {  // only the automatic checks again, on the stills and files already made
+    update('videos', v.id, { status: 'qa', step: 'Automatische QA (opnieuw)', error: null, progress: .9, updated_at: now() });
+    event(v.org_id, 'video', v.id, 'retried', { from: 'qa' }, c.get('user').id);
+    return c.json({ ok: true });
+  }
   update('videos', v.id, { status: 'queued', step: fromDirector ? 'Opnieuw naar de director' : 'Opnieuw renderen', error: null, progress: 0, attempts: (v.attempts || 0) + 1, job_json: fromDirector ? null : v.job_json, updated_at: now() });
   event(v.org_id, 'video', v.id, 'retried', { from: b.from || 'render' }, c.get('user').id);
   return c.json({ ok: true });

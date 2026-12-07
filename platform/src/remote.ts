@@ -17,7 +17,8 @@ export const remoteEnabled = () => !!env.redisUrl;
 async function redis(): Promise<Client> {
   if (client?.isReady) return client;
   if (!connecting) connecting = (async () => {
-    const c = createClient({ url: env.redisUrl, socket: { reconnectStrategy: n => Math.min(n * 500, 5000), connectTimeout: 10_000 } });
+    // pingInterval keeps the public TCP proxy from dropping an idle connection; reconnects back off up to 5 s
+    const c = createClient({ url: env.redisUrl, pingInterval: 20_000, socket: { reconnectStrategy: n => Math.min(n * 500, 5000), connectTimeout: 10_000, keepAlive: 10_000 } });
     c.on('error', e => console.error('[redis]', e.message));
     await c.connect(); client = c; connecting = null; return c;
   })().catch(e => { connecting = null; throw e; });
@@ -52,20 +53,30 @@ export async function renderRemote(jobFile: string, job: any, o: { formats: stri
   const payload = { job: rel(jobFile), files, formats: o.formats, stills: o.stills ? { format: o.stills.format, times: o.stills.times } : null, full: o.full !== false, noVo: !env.elevenKey && !job.vo?.file };
   const tid = `${job.id}-${crypto.createHash('sha1').update(JSON.stringify({ ...payload, files: Object.keys(files).sort().map(k => [k, files[k]]) })).digest('hex').slice(0, 12)}`;
   const cur = await r.hGetAll(TASK + tid);
-  if (!cur.status || cur.status === 'failed') {
+  // a finished task whose files were already collected (they are deleted from Redis after download) is rendered again
+  let collected = false;
+  if (cur.status === 'done') { const res = JSON.parse(cur.result || '{}'); const first = res.outputs?.[0]?.mp4?.redis || res.stills?.[0]?.redis; collected = !!first && !(await r.exists(first)); }
+  if (!cur.status || cur.status === 'failed' || collected) {
     await r.set(PAYLOAD + tid, JSON.stringify(payload), { EX: 2 * 86400 });
     await r.hSet(TASK + tid, { status: 'queued', progress: '0', step: 'In de wachtrij voor een render-worker', heartbeat: String(Math.floor(Date.now() / 1000)), tries: '0' });
     await r.expire(TASK + tid, 7 * 86400);
     await r.lPush(Q, tid);
   }
   // wait: the worker updates the task hash; queued tasks show their place in the queue
+  let lost = 0;
   for (;;) {
-    const h = await r.hGetAll(TASK + tid);
+    let h: Record<string, string>;
+    try { h = await (await redis()).hGetAll(TASK + tid); lost = 0; }
+    catch (e: any) {  // a dropped connection (laptop asleep, network blip) is not a failed render: the worker keeps going
+      if (++lost > 150) throw new Error('Render-worker onbereikbaar (Redis): ' + e.message);
+      o.onProgress?.({ status: 'waiting', progress: 0, step: 'Verbinding met de render-workers herstellen…' });
+      await new Promise(res => setTimeout(res, 4000)); continue;
+    }
     if (h.status === 'done') { o.onProgress?.({ status: 'done', progress: 1, step: 'Bestanden ophalen' }); return download(JSON.parse(h.result || '{}'), job.id, o.stills); }
     if (h.status === 'failed') throw new Error('Render-worker: ' + (h.error || 'mislukt'));
     if (!h.status) throw new Error('Render-taak verdwenen uit Redis');
     let step = h.step || '';
-    if (h.status === 'queued') { const q = await r.lRange(Q, 0, -1); const pos = q.length - q.indexOf(tid); step = q.includes(tid) ? `In de wachtrij (plek ${pos}): wacht op een render-worker` : step; }
+    if (h.status === 'queued') { const q = await (await redis()).lRange(Q, 0, -1).catch(() => [] as string[]); const pos = q.length - q.indexOf(tid); step = q.includes(tid) ? `In de wachtrij (plek ${pos}): wacht op een render-worker` : step; }
     o.onProgress?.({ status: h.status, progress: +(h.progress || 0), step, worker: h.worker });
     await new Promise(res => setTimeout(res, 2000));
   }

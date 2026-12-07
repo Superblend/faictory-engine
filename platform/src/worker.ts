@@ -91,6 +91,7 @@ export async function stepVideo(id: string) {
       // stills + mp4 on a render worker (Railway): this machine only waits and shows the worker's progress
       let last = 0;
       const r = await remote.renderRemote(jobFile, job, { formats: fmts, stills: { format: fmt, times, dir: stillDir }, onProgress: p => {
+        if (p.status === 'waiting') { setStep(id, { step: p.step }); return; }  // connection blip: keep the progress bar where it was
         const prog = +(.4 + .5 * p.progress).toFixed(3);
         if (Math.abs(prog - last) >= .01 || p.status !== 'running') { last = prog; setStep(id, { step: p.step || 'Render-worker bezig', progress: prog }); }
       } });
@@ -123,7 +124,9 @@ export async function stepVideo(id: string) {
     const job = P<any>(v.job_json, null), probe = P<engine.Probe | null>(v.probe_json, null);
     const qa = checkJob(job, probe, brand);
     const stills = P<any[]>(v.stills_json, []);
-    try { const vq = await director.visionQA(stills.filter(s => s.storyboard).map(s => s.file)); for (const i of vq.issues) qa.issues.push({ level: i.severity, rule: i.rule, msg: `Still ${i.still}: ${i.problem}`, t: stills[i.still]?.t }); } catch (e: any) { qa.issues.push({ level: 'info', rule: 'vision', msg: 'Vision-check overgeslagen: ' + e.message }); }
+    // the vision check numbers only the storyboard stills: look the timestamp up in that same list (not in all stills)
+    const board = stills.filter(s => s.storyboard);
+    try { const vq = await director.visionQA(board.map(s => s.file)); for (const i of vq.issues) { const st = board[i.still]; qa.issues.push({ level: i.severity, rule: i.rule, msg: `Scène ${st ? st.beat + 1 : i.still + 1}: ${i.problem}`, t: st?.t }); } } catch (e: any) { qa.issues.push({ level: 'info', rule: 'vision', msg: 'Vision-check overgeslagen: ' + e.message }); }
     const prev = P<any>(v.qa_json, {});
     const credits = Math.max(1, Math.ceil((v.duration || 30) / 60)) * 2 + Math.max(0, (job.formats || ['16:9']).length - 1);
     const blocking = qa.issues.some(i => i.level === 'error');
