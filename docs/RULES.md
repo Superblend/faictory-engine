@@ -33,7 +33,8 @@ writes a shot list; the QA step checks it before a render goes out.
 12a. Recolouring clips to the brand: clothes and props only. Never touch skin or hair tones (tight tolerance; check the stills).
      `engine/lottie.js` maps a colour only within .10 of an anchor: palette shades sit within ~.07, but the stock clips' skin
      tones sit at .11–.13 from the red/orange anchors (#c55727 dark skin became teal, #f49856 light skin turned orange at the
-     old .16; Coolblue v3 render on Railway, 2026-12-07). A new clip: list which colours each anchor catches before using it.
+     old .16; Coolblue v3 render on Railway, 2026-12-07). Layers named head/hair/face/skin are never recoloured (stylised
+     indigo hair became brand blue). A new clip: list which colours each anchor catches before using it.
 
 ## Characters
 13. Only in beats about people doing that exact thing, doing a relevant motion. Never as decoration.

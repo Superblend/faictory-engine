@@ -11,9 +11,13 @@ const LOT = {};
     // keep the shade relationship: scale towards the target by the anchor->colour ratio in each channel
     return [0, 1, 2].map(i => Math.max(0, Math.min(1, best.t[i] + (c[i] - best.f[i]) * (best.k || 1))));
   }
+  // heads keep the illustrator's colours: skin, hair and headwear are never brand-recoloured (rule 12a). The stock clips
+  // name these layers "Character 2_Head" etc.; their palette fills are stylised hair (e.g. indigo #5864ac became brand blue).
+  const KEEP = /head|hair|face|skin/i;
   function recolor(o, A, tol) {
     if (Array.isArray(o)) { o.forEach(v => recolor(v, A, tol)); return; }
     if (!o || typeof o !== 'object') return;
+    if (typeof o.nm === 'string' && KEEP.test(o.nm) && (o.ty !== undefined || o.shapes || o.it)) return;
     if ((o.ty === 'fl' || o.ty === 'st') && o.c) {
       const c = o.c;
       if (c.a === 0 && Array.isArray(c.k)) { const m = mapRGB(c.k, A, tol); c.k = [m[0], m[1], m[2], c.k[3] ?? 1]; }

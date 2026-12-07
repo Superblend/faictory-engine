@@ -302,8 +302,8 @@ TEMPLATES['vacancy-journey'] = {
       return cam([[0, 1.0, 960, 540], [5.2, 1.08, 960, 560]], u, s);
     }
     // ===================== G: desk flat-lay — the offer =====================
-    // flat-lay layout: payslip (520,420), calendar (1470,410) kept out of frame while the payslip holds, parcel (1380,900), badge (760,690)
-    const OFF = [[0, 1.0, 960, 560], [.6, 1.35, 520, 430], [2.9, 1.35, 540, 440], [3.4, 1.4, 1470, 420], [4.8, 1.4, 1480, 430], [5.2, 1.4, 1420, 760], [6.6, 1.4, 1430, 770], [7.0, 1.35, 760, 860], [8.6, 1.3, 770, 860], [9.0, 1.0, 960, 620]];
+    // flat-lay layout: payslip (520,420), calendar (1470,410) and badge (760,780) kept out of frame while the payslip holds, parcel (1380,900)
+    const OFF = [[0, 1.0, 960, 560], [.6, 1.35, 520, 430], [2.9, 1.35, 540, 440], [3.4, 1.4, 1470, 420], [4.8, 1.4, 1480, 430], [5.2, 1.4, 1420, 760], [6.6, 1.4, 1430, 770], [7.0, 1.35, 760, 950], [8.6, 1.3, 770, 950], [9.0, 1.0, 960, 680]];
     function shotG(t) {
       const u = t - B[6];
       let s = rect(-900, -900, W + 1800, H + 1800, 0, '#EEF4FA');
@@ -326,7 +326,7 @@ TEMPLATES['vacancy-journey'] = {
       const tag = tg > 0 && disc != null ? g(`translate(1450,680) rotate(${f1(-12 + (u > 5.3 ? sw : 0))})`, `<path d="M0,0 L60,${f1(60 * tg)}" stroke="${C.deep}" stroke-width="4"/>` + g(`translate(60,${f1(60 * tg)}) scale(${f4(tg)})`, `<path d="M0,0 L170,0 L210,50 L170,100 L0,100Z" fill="#fff" stroke="${C.orange}" stroke-width="5"/>` + circ(188, 50, 9, C.orange) + tf(20, 46, 'tot €' + countTo(0, disc || 0, cl((u - 5.4) / .8)), 32, C.orange, 800, 'start', S) + tf(20, 82, 'korting', 24, C.ink, 700, 'start', S))) : '';
       s += parcel(1380, 900, 300, 220, {}) + tag;
       // badge (promotion)
-      s += idCard(760, 690, -4, { noLanyard: true, title2: spr(u, 7.4, 2.0, .7) }) + (u > 7.6 ? g(`translate(970,890) scale(${f4(spr(u, 7.6, 2.4, .6))})`, badge('trend-up', 0, 0, 40, C.orange, '#fff', 1, 'bold')) : '');
+      s += idCard(760, 780, -4, { noLanyard: true, title2: spr(u, 7.4, 2.0, .7) }) + (u > 7.6 ? g(`translate(970,980) scale(${f4(spr(u, 7.6, 2.4, .6))})`, badge('trend-up', 0, 0, 40, C.orange, '#fff', 1, 'bold')) : '');
       return cam(OFF, u, s);
     }
     // ===================== H: the parcel opens into the apply button =====================
