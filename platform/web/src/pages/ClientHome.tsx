@@ -34,7 +34,7 @@ export default function ClientHome() {
       actions={tab === 'overview' || tab === 'videos' || tab === 'projects' ? <>{canVideo ? <Btn onClick={() => setNewVideo(true)}><Film size={16} /> Nieuwe video</Btn> : null}{canProject ? <Btn v="light" onClick={() => setNewProject(true)}><Sparkles size={16} /> Studio-project</Btn> : null}</> : null}
       bar={tab === 'overview' ? <SegmentBar parts={[{ label: 'In productie', n: n(v => isBusy(v.status) || v.status === 'changes'), kind: 'dark' }, { label: agency ? 'Bij de klant' : 'Wacht op jou', n: waiting.length, kind: 'sky' }, { label: 'EVA kijkt mee', n: n(v => ['needs_look', 'failed'].includes(v.status)), kind: 'hatch' }, { label: 'Opgeleverd', n: n(v => ['approved', 'delivered'].includes(v.status)), kind: 'outline' }]} /> : null} />
 
-    <Tabs tabs={tabs} value={tab} onChange={k => nav(`/app/c/${slug}${k === 'overview' ? '' : '/' + k}`)} />
+    {agency ? <Tabs tabs={tabs} value={tab} onChange={k => nav(`/app/c/${slug}${k === 'overview' ? '' : '/' + k}`)} /> : <div className="mb-6" />}
     {tab === 'overview' && <Overview org={org} videos={V} projects={Pj} agency={agency} />}
     {tab === 'videos' && <VideoList videos={V} client={!agency} />}
     {tab === 'projects' && (Pj.length ? <ProjectList projects={Pj} client={!agency} /> : <Empty icon={<Sparkles size={20} />} title="Nog geen Studio-project" action={canProject ? <Btn onClick={() => setNewProject(true)}>Start een project</Btn> : undefined}>Een explainer op maat begint met een briefing. De director schrijft een concept dat je eerst goedkeurt, dan het script, dan het storyboard.</Empty>)}
@@ -59,7 +59,7 @@ function Overview({ org, videos, projects, agency }: { org: any; videos: any[]; 
     <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4 xl:grid-rows-[minmax(320px,auto)_minmax(300px,auto)]">
       <div className="rise-2 md:col-span-2">
         {featured ? <Link to={`/app/videos/${featured.id}`} className="block h-full"><PosterCard src={featured.poster} aspect="aspect-video xl:aspect-auto xl:h-full" className="lift h-full" title={featured.title} sub={`${featured.template}${featured.duration ? ` · ${Math.round(featured.duration)} s` : ''} · ${fmtDate(featured.updated_at)}`}
-          right={featured.status === 'review' ? <span className="b b-white b-sm">{agency ? 'Bekijk' : 'Bekijk en keur goed'} <ArrowRight size={14} /></span> : <GlassTag>{STATUS_UI[featured.status]?.label}</GlassTag>}>
+          right={featured.status === 'review' ? <span className="b b-white b-sm">{agency ? 'Bekijk' : 'Bekijk en keur goed'} <ArrowRight size={14} /></span> : <GlassTag>{(!agency && STATUS_UI[featured.status]?.client) || STATUS_UI[featured.status]?.label}</GlassTag>}>
           <div className="absolute left-4 top-4"><Status s={featured.status} client={!agency} /></div></PosterCard></Link>
           : <Empty title="Nog geen video’s">Koppel een bron of maak er één met een link naar je eigen pagina.</Empty>}
       </div>
@@ -85,7 +85,7 @@ function Overview({ org, videos, projects, agency }: { org: any; videos: any[]; 
       </Panel>
       <Link to={`/app/c/${org.slug}/brand`} className="panel lift flex flex-col gap-4 p-5 rise-4">
         <div className="flex items-center justify-between"><h3 className="text-[18px]">Merk</h3><span className="b b-white b-icon b-sm"><ArrowUpRight size={15} /></span></div>
-        <div className="grid h-20 place-items-center rounded-2xl bg-white p-3">{bf.logo ? <img src={`/api/orgs/${org.id}/logo`} alt="logo" className="max-h-full max-w-full object-contain" /> : <span className="text-[12.5px] text-amber">Nog geen logo</span>}</div>
+        <div className="flex h-20 items-center justify-center overflow-hidden rounded-2xl bg-white p-3">{bf.logo ? <img src={`/api/orgs/${org.id}/logo`} alt="logo" className="h-full w-full object-contain" /> : <span className="text-[12.5px] text-amber">Nog geen logo</span>}</div>
         <div className="mt-auto flex gap-1.5">{swatches.map(h => <span key={h} className="h-9 flex-1 rounded-xl shadow-[inset_0_0_0_1px_rgba(14,26,32,.08)]" style={{ background: h }} title={h} />)}</div>
       </Link>
     </div>

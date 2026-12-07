@@ -89,12 +89,17 @@ export function Tabs({ tabs, value, onChange }: { tabs: { key: string; label: st
   </div></div>;
 }
 
-export function Modal({ open, onClose, title, children, wide }: { open: boolean; onClose: () => void; title: string; children: ReactNode; wide?: boolean }) {
+// header (title, close, optional toolbar) stays put while the body scrolls: the negative margin + padding pair keeps it in
+// place at rest and lets it cover the dialog's top padding when stuck, so nothing shows through above it
+export function Modal({ open, onClose, title, children, wide, xl, toolbar }: { open: boolean; onClose: () => void; title: string; children: ReactNode; wide?: boolean; xl?: boolean; toolbar?: ReactNode }) {
   useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); document.body.style.overflow = 'hidden'; return () => { window.removeEventListener('keydown', k); document.body.style.overflow = ''; }; }, [open, onClose]);
   if (!open) return null;
   return <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/30 backdrop-blur-sm md:items-center md:p-6" onMouseDown={e => e.target === e.currentTarget && onClose()}>
-    <div className={cx('max-h-[92vh] w-full overflow-y-auto rounded-t-[28px] bg-[#FAFAF8] p-6 shadow-2xl md:rounded-[28px] md:p-7 rise', wide ? 'md:max-w-3xl' : 'md:max-w-xl')} role="dialog" aria-modal="true" aria-label={title}>
-      <div className="mb-5 flex items-center justify-between gap-4"><h3 className="text-[22px]">{title}</h3><button onClick={onClose} aria-label="Sluiten" className="b b-light b-icon b-sm"><X size={16} /></button></div>
+    <div className={cx('max-h-[92vh] w-full overflow-y-auto rounded-t-[28px] bg-[#FAFAF8] p-6 shadow-2xl md:rounded-[28px] md:p-7 rise', xl ? 'md:max-w-6xl' : wide ? 'md:max-w-3xl' : 'md:max-w-xl')} role="dialog" aria-modal="true" aria-label={title}>
+      <div className="sticky -top-6 z-20 -mx-6 -mt-6 mb-4 bg-[#FAFAF8]/95 px-6 pb-3 pt-6 backdrop-blur md:-top-7 md:-mx-7 md:-mt-7 md:px-7 md:pt-7">
+        <div className="flex items-center justify-between gap-4"><h3 className="text-[22px]">{title}</h3><button onClick={onClose} aria-label="Sluiten" className="b b-light b-icon b-sm"><X size={16} /></button></div>
+        {toolbar ? <div className="mt-3">{toolbar}</div> : null}
+      </div>
       {children}
     </div>
   </div>;

@@ -61,7 +61,12 @@ orgs.get('/orgs/:id', c => {
   const users = all('SELECT id, email, name, role, last_seen, created_at FROM users WHERE org_id = ? ORDER BY created_at', o.id);
   const invites = all('SELECT token, email, role, created_at, accepted_at FROM invites WHERE org_id = ? AND accepted_at IS NULL ORDER BY created_at DESC', o.id).map(i => ({ ...i, url: `${env.baseUrl}/invite/${i.token}` }));
   const brandFile = readBrand(o.slug);
-  const activity = all('SELECT * FROM events WHERE org_id = ? ORDER BY created_at DESC LIMIT 30', o.id).map(e => ({ ...e, data: P(e.data_json, null) }));
+  // clients see what concerns them (their actions, what waits for them, what got approved); EVA's production steps
+  // (renders, retries, QA, feedback processing) stay internal. Allow-list, so a new internal event never leaks.
+  const CLIENT_EVENTS = ['created', 'ready_for_review', 'approved', 'delivered', 'changes_requested', 'comment', 'connected', 'invited', 'onboarding_submitted', 'onboarding_confirmed', 'concept_ready', 'script_ready', 'phase_approved'];
+  const agencyView = c.get('can').agency;
+  const activity = all('SELECT * FROM events WHERE org_id = ? ORDER BY created_at DESC LIMIT 60', o.id)
+    .filter(e => agencyView || CLIENT_EVENTS.includes(e.kind)).slice(0, 30).map(e => ({ ...e, data: P(e.data_json, null) }));
   return c.json({ ...orgOut(o), brandFile, users, invites, stats: stats(o.id), activity });
 });
 orgs.patch('/orgs/:id', async c => {

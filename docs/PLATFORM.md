@@ -105,6 +105,9 @@ Automatic polling of feeds is not wired yet (`sources.last_checked` is ready for
 ## Roles
 Agency: owner (everything, and the only role that processes feedback into rules and video versions), admin, producer (produce, fix, approve, confirm onboarding), viewer.
 Client: client_admin (approve, brand, people), client_approver, client_viewer. Everyone with access can still leave comments.
+Clients see the video, not EVA's working tools: the automatic QA (score, vision notes, truth table) and the video's event log are
+left out of the API for client roles, their activity feed shows only client-facing events (allow-list in `routes/orgs.ts`), and
+they approve only a video EVA released for review (`needs_look` / `changes` are EVA's turn; the API answers 409).
 Nobody grants a role above their own; the API checks every request, the UI only hides.
 
 ## Not done yet (honest list)

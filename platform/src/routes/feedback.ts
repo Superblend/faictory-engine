@@ -144,7 +144,7 @@ function sceneView(v: any, job: any, fm: FieldMap) {
   const stills = P<any[]>(v.stills_json, []);
   const story = engine.template(job.template)?.schema?.story || null;
   const comments = all('SELECT * FROM comments WHERE video_id = ? ORDER BY created_at', v.id);
-  return buildScenes(fm, job, story, comments, b => { const i = stills.findIndex(s => s.storyboard && s.beat === b); return i >= 0 ? stillUrl(v, i) : null; });
+  return buildScenes(fm, job, story, comments, b => { let i = stills.findIndex(s => s.storyboard && s.beat === b); if (i < 0) i = stills.findIndex(s => s.beat === b); return i >= 0 ? stillUrl(v, i) : null; });
 }
 const sceneText = (view: ReturnType<typeof buildScenes>, job: any) => view.scenes.map(s =>
   `Scene ${s.i} (${s.t0.toFixed(1)}–${s.t1.toFixed(1)} s)${s.story ? ` ${s.story}` : ''}\n  draws fields: ${s.fields.join(', ') || '(none of its own)'}${s.line ? `\n  script line ${s.i}: ${JSON.stringify(s.line)}` : ''}${s.comments.filter(c => !c.resolved).length ? `\n  comments here: ${s.comments.filter(c => !c.resolved).map(c => `[${c.id}] ${c.body}`).join(' | ')}` : ''}`).join('\n')

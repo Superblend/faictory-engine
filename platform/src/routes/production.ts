@@ -102,11 +102,16 @@ prod.post('/orgs/:id/videos', async c => {
   if (!b.source_url && !b.source_text && !b.job) return c.json({ error: 'Geef een link of plak de brontekst' }, 400);
   try { return c.json(videoOut(createVideo(c, o.id, b))); } catch (e: any) { return c.json({ error: e.message }, 400); }
 });
-prod.get('/videos/:id', c => { const v = get('SELECT * FROM videos WHERE id = ?', c.req.param('id')); if (!v || !orgAccess(c, v.org_id)) return c.json({ error: 'Niet gevonden' }, 404); return c.json(videoOut(v, true)); });
+prod.get('/videos/:id', c => { const v = get('SELECT * FROM videos WHERE id = ?', c.req.param('id')); if (!v || !orgAccess(c, v.org_id)) return c.json({ error: 'Niet gevonden' }, 404); const out: any = videoOut(v, true);
+  // the automatic QA (vision notes, truth table, score) is EVA's working tool: clients get the video, not the findings
+  if (!c.get('can').agency) { delete out.qa; delete out.events; }
+  return c.json(out); });
 prod.post('/videos/:id/approve', c => {
   const v = get('SELECT * FROM videos WHERE id = ?', c.req.param('id')); if (!v || !orgAccess(c, v.org_id)) return c.json({ error: 'Niet gevonden' }, 404);
   if (!c.get('can').approve) return c.json({ error: 'Geen rechten' }, 403);
   if (!['review', 'changes', 'needs_look'].includes(v.status)) return c.json({ error: `Kan niet goedkeuren in status ${v.status}` }, 400);
+  // a client approves only what EVA released for review; needs_look and changes are EVA's turn first
+  if (!c.get('can').agency && v.status !== 'review') return c.json({ error: 'EVA kijkt deze versie nog na; je kunt goedkeuren zodra hij voor review klaarstaat.' }, 409);
   const delivered = P<any[]>(v.outputs_json, []).length > 0;
   update('videos', v.id, { status: delivered ? 'delivered' : 'approved', step: delivered ? 'Opgeleverd' : 'Goedgekeurd; wacht op de renderserver', delivered_at: delivered ? now() : null, updated_at: now() });
   run('UPDATE orgs SET credits_used = credits_used + ? WHERE id = ?', v.credits || 0, v.org_id);

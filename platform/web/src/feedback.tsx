@@ -148,7 +148,13 @@ export function RevisionModal({ open, onClose, v, onApplied }: { open: boolean; 
     setData(d); setScript(sc); setEcho(x => ({ ...x, [i]: [] }));
   };
 
-  return <Modal open={open} onClose={onClose} title="Feedback per scène" wide>
+  // scene strip in the modal header: jump to a scene; blue = changed, amber dot = open comments
+  const strip = view && step !== 'pick' ? <nav aria-label="Scènes" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 py-0.5 [scrollbar-width:none]">{view.scenes.map((s: Scene) => { const d = sceneChanged(s), c = s.comments.some(x => !x.resolved);
+        return <button key={s.i} type="button" title={sceneLabel(s)} onClick={() => listRef.current?.querySelector(`[data-scene="${s.i}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          className={cx('relative h-8 min-w-8 shrink-0 rounded-full px-2.5 text-[12.5px] font-medium transition-colors', d ? 'bg-sky text-white' : 'bg-white text-ink shadow-[inset_0_0_0_1px_rgba(14,26,32,.12)] hover:bg-ink/[0.04]')}>
+          {s.i + 1}{c ? <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-amber ring-2 ring-[#FAFAF8]" /> : null}</button>; })}
+        <span className="ml-auto hidden shrink-0 items-center gap-3 pl-3 text-[11.5px] text-ink-3 sm:flex"><span className="flex items-center gap-1"><span className="size-2 rounded-full bg-sky" />gewijzigd</span><span className="flex items-center gap-1"><span className="size-2 rounded-full bg-amber" />opmerking</span></span></nav> : undefined;
+  return <Modal open={open} onClose={onClose} title="Feedback per scène" xl toolbar={strip}>
     {!view ? (busy === 'scenes' ? <div className="flex items-center gap-3 py-10 text-[14px] text-ink-3"><span className="size-4 animate-spin rounded-full border-2 border-sky border-t-transparent" /> Scènes bepalen: de engine zoekt per scène welke velden je ziet…</div> : <Err error={err} />)
     : step === 'pick' ? <div className="space-y-4">
       <p className="text-[14px] text-ink-2">De video in {view.scenes.length} scènes. Elke opmerking staat bij de scène van zijn tijdstip. Laat de director een voorstel maken, of pas de scènes zelf aan.</p>
@@ -168,6 +174,15 @@ export function RevisionModal({ open, onClose, v, onApplied }: { open: boolean; 
         const cs = s.comments.filter(c => !c.resolved);
         return <section key={s.i} data-scene={s.i} className={cx('scroll-mt-4 rounded-3xl p-4', dirty ? 'bg-sky-soft/60 shadow-[inset_0_0_0_1.5px_var(--color-sky)]' : 'bg-white shadow-[inset_0_0_0_1px_rgba(14,26,32,.08)]')}>
           <div className="mb-3 flex flex-wrap items-center gap-2"><h4 className="text-[16px]">{sceneLabel(s)}</h4>{s.story ? <span className="text-[12.5px] text-ink-3">{s.story}</span> : null}<span className="ml-auto flex gap-1.5">{cs.length ? <span className="chip chip-amber">{cs.length} opmerking{cs.length > 1 ? 'en' : ''}</span> : null}{dirty ? <span className="chip chip-sky">gewijzigd</span> : null}</span></div>
+          <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-5">
+          {/* left: what the scene looks like now, and after the change once there is a preview */}
+          <div className="mb-3 space-y-2 lg:mb-0">
+            <figure><figcaption className="label mb-1">{after ? 'Nu' : 'Zo ziet de scène eruit'}</figcaption><Still src={s.still} alt={`scène ${s.i + 1} nu`} /></figure>
+            {after ? <figure><figcaption className="label mb-1 text-sky">Na je wijziging</figcaption><Still src={after} alt={`scène ${s.i + 1} na`} ring /></figure>
+              : dirty ? <p className="rounded-2xl border border-dashed border-sky/40 px-3 py-2 text-[12px] text-ink-2">{stale || !preview ? 'Gewijzigd. Klik onderaan op "Voorbeeld" om deze scène opnieuw te zien.' : 'Ziet er hetzelfde uit: alleen tekst of stem gewijzigd.'}</p> : null}
+          </div>
+          {/* right: ask, history, comments, the line and the fields of this scene */}
+          <div className="min-w-0">
           <div className="mb-3 flex gap-2"><input className="inp flex-1" value={ask[s.i] || ''} onChange={e => setAsk(a => ({ ...a, [s.i]: e.target.value }))} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); promptScene(s.i); } }} placeholder={`Wat moet er anders in scène ${s.i + 1}? Bijv. "maak de kop korter" of "verander X naar Y"`} aria-label={`opdracht voor scène ${s.i + 1}`} disabled={asking !== null} />
             <Btn type="button" sm busy={asking === s.i} disabled={asking !== null || !(ask[s.i] || '').trim()} onClick={() => promptScene(s.i)}><Wand2 size={14} /> Pas aan</Btn></div>
           {(hist[s.i] || []).length ? <ul className="mb-3 space-y-1.5">{hist[s.i].map((h, k) => <li key={k} className={cx('rounded-2xl bg-white/80 p-2.5 text-[13px]', h.undone && 'opacity-50')}>
@@ -178,17 +193,14 @@ export function RevisionModal({ open, onClose, v, onApplied }: { open: boolean; 
             {h.warnings?.map((w: string, j: number) => <p key={j} className="mt-1 flex gap-1.5 text-[12px] text-amber"><AlertTriangle size={12} className="mt-0.5 shrink-0" />{w}</p>)}</li>)}</ul> : null}
           {echo[s.i]?.length ? <div className="mb-3 flex flex-wrap items-center gap-2 rounded-2xl bg-[#FFF4DE] px-3 py-2.5 text-[13px]"><span className="min-w-0 flex-1">Consistent houden: {[...new Set(echo[s.i].map((e: any) => `“${e.from}” → “${e.to}”`))].join(', ')} staat ook in {[...new Set(echo[s.i].flatMap((e: any) => e.scenes))].sort((a: any, b: any) => a - b).map((x: any) => `scène ${x + 1}`).join(', ') || 'de video'}.</span><Btn type="button" sm v="light" onClick={() => applyEchoes(s.i, echo[s.i])}>Overal aanpassen</Btn><button type="button" onClick={() => setEcho(e => ({ ...e, [s.i]: [] }))} className="text-[12px] text-ink-3">negeren</button></div> : null}
           {cs.length ? <ul className="mb-3 space-y-1.5">{cs.map(c => { const ch = changes.find(x => x.comment_id === c.id); const o = ch ? OUTCOME[ch.outcome] || OUTCOME.declined : null; return <li key={c.id} className="rounded-2xl bg-white/80 p-2.5 text-[13px]"><div className="flex items-start gap-2"><span className="font-[family-name:var(--font-app-mono)] text-[11.5px] text-sky">{c.t != null ? fmtT(c.t) : '–'}</span><span className="min-w-0 flex-1">“{c.body}” <span className="text-ink-3">· {c.author}</span></span>{o ? <span className={cx('chip shrink-0', o.cls)}>{o.label}</span> : null}</div>{ch ? <p className="mt-1 pl-9 text-ink-2">{ch.how}</p> : null}</li>; })}</ul> : null}
-          <div className="grid gap-2 sm:grid-cols-2">
-            <figure><figcaption className="label mb-1">Nu</figcaption>{s.still ? <img src={s.still} alt={`scène ${s.i + 1} nu`} className="aspect-video w-full rounded-2xl object-cover" /> : <div className="grid aspect-video place-items-center rounded-2xl bg-ink/[0.05] text-[12px] text-ink-3">geen still</div>}</figure>
-            <figure><figcaption className="label mb-1">Na je wijziging</figcaption>{after ? <img src={after} alt={`scène ${s.i + 1} na`} className="aspect-video w-full rounded-2xl object-cover ring-2 ring-sky" />
-              : <div className="grid aspect-video place-items-center rounded-2xl border border-dashed border-ink/15 px-4 text-center text-[12px] text-ink-3">{dirty ? (stale || !preview ? 'Klik op "Voorbeeld" om deze scène opnieuw te tekenen' : 'Ziet er hetzelfde uit (alleen tekst of stem gewijzigd)') : 'Ongewijzigd'}</div>}</figure>
-          </div>
-          {s.line ? <div className="mt-3"><div className="mb-1 grid grid-cols-2 gap-2"><Label>Gesproken</Label><Label>Ondertitel</Label></div><div className="grid gap-2 sm:grid-cols-2">
-            <textarea className={cx('inp min-h-[56px] text-[13.5px]', lineChanged(s.i) && 'ring-2 ring-sky')} value={script[s.i]?.vo || ''} onChange={e => setLine(s.i, { ...script[s.i], vo: e.target.value })} aria-label={`gesproken scène ${s.i + 1}`} />
-            <textarea className={cx('inp min-h-[56px] text-[13.5px]', lineChanged(s.i) && 'ring-2 ring-sky')} value={script[s.i]?.caption || ''} onChange={e => setLine(s.i, { ...script[s.i], caption: e.target.value })} aria-label={`ondertitel scène ${s.i + 1}`} /></div>
+          {s.line ? <div className="mt-3"><div className="grid gap-2 sm:grid-cols-2">
+            {/* each box carries its own label, so they stay paired when the columns stack on a phone */}
+            <label className="block"><Label className="mb-1">Gesproken</Label><textarea className={cx('inp min-h-[56px] text-[13.5px]', lineChanged(s.i) && 'ring-2 ring-sky')} value={script[s.i]?.vo || ''} onChange={e => setLine(s.i, { ...script[s.i], vo: e.target.value })} aria-label={`gesproken scène ${s.i + 1}`} /></label>
+            <label className="block"><Label className="mb-1">Ondertitel</Label><textarea className={cx('inp min-h-[56px] text-[13.5px]', lineChanged(s.i) && 'ring-2 ring-sky')} value={script[s.i]?.caption || ''} onChange={e => setLine(s.i, { ...script[s.i], caption: e.target.value })} aria-label={`ondertitel scène ${s.i + 1}`} /></label></div>
             {lineChanged(s.i) ? <p className="mt-1 text-[12px] text-ink-3 line-through">{before.script[s.i]?.vo}</p> : null}</div> : null}
           {s.fields.length ? <div className="mt-3 grid gap-2.5 sm:grid-cols-2">{s.fields.map(k => <DataField key={k} k={k} value={data[k]} was={before.data?.[k]} changed={!!fieldChanged(k)} onChange={val => setField(k, val)} shared={view.scenes.filter((x: Scene) => x.fields.includes(k)).length > 1} />)}</div>
             : <p className="mt-3 text-[12.5px] text-ink-3">Deze scène heeft geen eigen velden: wat je ziet ligt vast in de template{s.line ? ', alleen de tekst hierboven is aan te passen' : ''}. Een visuele wijziging hier vraagt engine-werk.</p>}
+          </div></div>
         </section>; })}</div>
 
       {view.global.length ? <section className="rounded-3xl bg-white p-4 shadow-[inset_0_0_0_1px_rgba(14,26,32,.08)]"><h4 className="mb-1 text-[16px]">Hele video</h4><p className="mb-3 text-[12.5px] text-ink-3">Deze velden zie je in (bijna) elke scène.</p><div className="grid gap-2.5 sm:grid-cols-2">{view.global.map((k: string) => <DataField key={k} k={k} value={data[k]} was={before.data?.[k]} changed={!!fieldChanged(k)} onChange={val => setField(k, val)} />)}</div></section> : null}
@@ -206,6 +218,15 @@ export function RevisionModal({ open, onClose, v, onApplied }: { open: boolean; 
   </Modal>;
 }
 
+/** "choiceA" → "choice A", "hookChip" → "hook chip": readable without a hand-kept list per template. */
+const fieldLabel = (k: string) => { const w = k.replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/_/g, ' ').toLowerCase().replace(/ ([a-z])$/, (_m, c) => ' ' + c.toUpperCase()); return w.charAt(0).toUpperCase() + w.slice(1); };
+/** A scene still that never shows a broken image: a quiet placeholder when there is none or it fails to load. */
+function Still({ src, alt, ring }: { src: string | null | undefined; alt: string; ring?: boolean }) {
+  const [bad, setBad] = useState(false);
+  useEffect(() => setBad(false), [src]);
+  return src && !bad ? <img src={src} alt={alt} onError={() => setBad(true)} className={cx('aspect-video w-full rounded-2xl object-cover', ring && 'ring-2 ring-sky')} />
+    : <div className="grid aspect-video place-items-center rounded-2xl bg-ink/[0.05] text-[12px] text-ink-3">Nog geen beeld van deze scène</div>;
+}
 /** One data field: text, number or (for lists and objects) JSON. Shows the old value when it changed. */
 function DataField({ k, value, was, changed, onChange, shared }: { k: string; value: any; was: any; changed: boolean; onChange: (v: any) => void; shared?: boolean }) {
   const complex = value !== null && typeof value === 'object';
@@ -213,7 +234,7 @@ function DataField({ k, value, was, changed, onChange, shared }: { k: string; va
   useEffect(() => { if (complex) { setText(JSON.stringify(value, null, 1)); setBad(false); } }, [JSON.stringify(value)]);
   const ring = cx(changed && 'ring-2 ring-sky', bad && 'ring-2 ring-rose');
   return <label className={cx('block', complex && 'sm:col-span-2')}>
-    <span className="mb-1 flex items-baseline justify-between gap-2"><span className="font-[family-name:var(--font-app-mono)] text-[12px] text-ink-2">{k}</span>{shared ? <span className="text-[11px] text-ink-3">ook in andere scènes</span> : null}</span>
+    <span className="mb-1 flex items-baseline justify-between gap-2"><span className="text-[12.5px] font-medium text-ink-2" title={k}>{fieldLabel(k)}</span>{shared ? <span className="text-[11px] text-ink-3">ook in andere scènes</span> : null}</span>
     {complex ? <textarea className={cx('inp min-h-[90px] font-[family-name:var(--font-app-mono)] text-[12px]', ring)} value={text} spellCheck={false} onChange={e => { setText(e.target.value); try { onChange(JSON.parse(e.target.value)); setBad(false); } catch { setBad(true); } }} />
       : typeof value === 'number' ? <input type="number" step="any" className={cx('inp', ring)} value={value} onChange={e => onChange(e.target.value === '' ? 0 : +e.target.value)} />
       : typeof value === 'boolean' ? <input type="checkbox" checked={value} onChange={e => onChange(e.target.checked)} />

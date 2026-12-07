@@ -26,7 +26,7 @@ export default function VideoPage() {
   const seek = (x: number) => { setT(x); if (videoRef.current) videoRef.current.currentTime = x; };
   const act = async (fn: () => Promise<any>, msg: string) => { setBusy(true); try { await fn(); toast(msg); reload(); } catch (e: any) { toast(e.message); } finally { setBusy(false); } };
   const busyStatus = isBusy(v.status);
-  const canApprove = me.can?.approve && ['review', 'changes', 'needs_look'].includes(v.status);
+  const canApprove = me.can?.approve && (agency ? ['review', 'changes', 'needs_look'] : ['review']).includes(v.status);
   const qa = v.qa || {}; const issues: any[] = qa.issues || [];
   const format = fmt || v.formats[0];
   const canRender = ['python', 'remote'].includes(me.system?.render); // this machine makes the mp4 itself (Python + ffmpeg)
@@ -62,7 +62,7 @@ export default function VideoPage() {
               {v.comments.map((c: any) => c.t != null ? <span key={c.id} className="absolute top-0.5 size-3 -translate-x-1/2 rounded-full bg-amber ring-2 ring-ink" style={{ left: `${(c.t / dur) * 100}%` }} title={c.body} /> : null)}
               <div className="absolute top-2.5 h-5 w-[3px] -translate-x-1/2 rounded-full bg-white" style={{ left: `${(t / dur) * 100}%` }} />
             </div>
-            <div className="flex items-center justify-between gap-4 text-[12.5px] text-white/60"><span className="font-[family-name:var(--font-app-mono)]">{fmtT(t)} / {fmtT(dur)}</span><span className="truncate">{curBeat >= 0 ? `Beat ${curBeat + 1} · ${beats[curBeat].vo || ''}` : ''}</span></div>
+            <div className="flex items-center justify-between gap-4 text-[12.5px] text-white/60"><span className="shrink-0 whitespace-nowrap font-[family-name:var(--font-app-mono)]">{fmtT(t)} / {fmtT(dur)}</span><span className="truncate">{curBeat >= 0 ? `Beat ${curBeat + 1} · ${beats[curBeat].vo || ''}` : ''}</span></div>
           </div> : null}
         </div>
 
@@ -78,15 +78,15 @@ export default function VideoPage() {
             <div className="mt-5 grid gap-2"><Btn v="white" busy={busy} onClick={() => act(() => api.post(`/api/videos/${v.id}/approve`), v.hasVideo ? 'Goedgekeurd en opgeleverd' : (canRender ? 'Goedgekeurd. Render de mp4 met Opnieuw renderen.' : 'Goedgekeurd. De renderserver levert de mp4.'))}><Check size={16} /> Goedkeuren</Btn><Btn v="glass" onClick={() => { setBody(''); setChanges(true); }}><MessageSquare size={16} /> Wijziging vragen op {fmtT(t)}</Btn></div></>
             : busyStatus ? <><h3 className="text-[22px] leading-tight">Wordt gemaakt</h3><p className="mt-2 text-[13.5px] text-white/55">{v.step}</p><div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-sky transition-all duration-1000" style={{ width: `${Math.max(4, (v.progress || 0) * 100)}%` }} /></div></>
             : ['approved', 'delivered'].includes(v.status) ? <><span className="grid size-10 place-items-center rounded-full bg-sky"><Check size={18} /></span><h3 className="mt-4 text-[22px] leading-tight">{v.status === 'delivered' ? 'Opgeleverd' : 'Goedgekeurd'}</h3><p className="mt-2 text-[13.5px] text-white/55">{v.status === 'delivered' ? 'Download de bestanden hieronder.' : (canRender ? 'Nog geen mp4: EVA rendert hem met Opnieuw renderen.' : 'De renderserver maakt de mp4, srt en json op dezelfde job.')}</p></>
-            : <><h3 className="text-[22px] leading-tight">{v.status === 'changes' ? 'Wijziging bij EVA' : 'EVA kijkt mee'}</h3><p className="mt-2 text-[13.5px] text-white/55">{v.error || v.step}</p></>}
+            : <><h3 className="text-[22px] leading-tight">{v.status === 'changes' ? 'Wijziging bij EVA' : 'EVA kijkt mee'}</h3><p className="mt-2 text-[13.5px] text-white/55">{agency ? (v.error || v.step) : v.status === 'changes' ? 'EVA verwerkt je wijziging. Je krijgt een nieuwe versie om te bekijken.' : 'EVA controleert deze versie nog. Je kunt hem goedkeuren zodra hij voor review klaarstaat.'}</p></>}
         </div>
 
-        <Panel className="rise-3"><div className="flex items-center justify-between"><h3 className="text-[18px]">Kwaliteitscheck</h3><Label>automatisch</Label></div>
+        {agency ? <Panel className="rise-3"><div className="flex items-center justify-between"><h3 className="text-[18px]">Kwaliteitscheck</h3><Label>automatisch</Label></div>
           {qa.score != null ? <><div className="flex items-center gap-4"><Ring value={qa.score / 100} size={124} label={qa.score} color={qa.score >= 80 ? '#15936A' : qa.score >= 50 ? '#B87708' : '#CF4F3A'} /><div className="text-[14px] text-ink-2">{qa.summary}{qa.truthCheck ? <div className="mt-2 flex items-center gap-1.5 text-[13px]"><CheckCircle2 size={14} className={qa.truthCheck.ok ? 'text-good' : 'text-amber'} />{qa.truthCheck.ok ? 'Alle feiten uit de bron' : `${qa.truthCheck.issues.length} feit(en) nakijken`}</div> : null}</div></div>
             <IssueList issues={issues} seek={seek} />
             {qa.truth?.length ? <details className="mt-2 rounded-2xl bg-white/60 p-3 text-[13px]"><summary className="cursor-pointer font-medium">Feitentabel · {qa.truth.length}</summary><ul className="mt-2 space-y-1.5 text-ink-2">{qa.truth.map((x: any, i: number) => <li key={i}><span className="font-medium text-ink">{x.claim}</span> ← {x.source}</li>)}</ul></details> : null}</>
             : <p className="mt-2 text-[13.5px] text-ink-3">Nog niet gecontroleerd.</p>}
-        </Panel>
+        </Panel> : null}
 
         <Panel className="rise-3"><h3 className="mb-4 text-[18px]">Opmerkingen <span className="text-ink-3">{openComments ? `${openComments} open` : ''}</span></h3>
           <ul className="mb-4 space-y-4">{openList.length ? openList.map(commentRow) : <li className="text-[13.5px] text-ink-3">{v.comments.length ? 'Alles is verwerkt.' : 'Zet de speler op een moment en schrijf wat je ziet.'}</li>}</ul>
@@ -135,7 +135,7 @@ function JobEditor({ open, onClose, v, onSaved }: { open: boolean; onClose: () =
   return <Modal open={open} onClose={onClose} title="Script en data" wide><form onSubmit={save} className="space-y-5">
     <p className="text-[13.5px] text-ink-2">Gesproken vorm links (wat de stem zegt), geschreven vorm rechts (de ondertitel). Beats rekken mee met de voice-over.</p>
     <Field label="Titel"><input className="inp" value={title} onChange={e => setTitle(e.target.value)} /></Field>
-    <div><div className="mb-2 grid grid-cols-2 gap-2"><Label>Gesproken</Label><Label>Ondertitel</Label></div><div className="space-y-2">{script.map((l, i) => <div key={i} className="grid gap-2 sm:grid-cols-2"><textarea className="inp min-h-[64px] text-[13.5px]" value={l.vo} onChange={e => setScript(script.map((x, j) => j === i ? { ...x, vo: e.target.value } : x))} aria-label={`gesproken ${i + 1}`} /><textarea className="inp min-h-[64px] text-[13.5px]" value={l.caption} onChange={e => setScript(script.map((x, j) => j === i ? { ...x, caption: e.target.value } : x))} aria-label={`ondertitel ${i + 1}`} /></div>)}</div></div>
+    <div><div className="mb-2 hidden grid-cols-2 gap-2 sm:grid"><Label>Gesproken</Label><Label>Ondertitel</Label></div><div className="space-y-3">{script.map((l, i) => <div key={i} className="grid gap-2 sm:grid-cols-2"><label className="block"><Label className="mb-1 sm:hidden">Gesproken {i + 1}</Label><textarea className="inp min-h-[64px] text-[13.5px]" value={l.vo} onChange={e => setScript(script.map((x, j) => j === i ? { ...x, vo: e.target.value } : x))} aria-label={`gesproken ${i + 1}`} /></label><label className="block"><Label className="mb-1 sm:hidden">Ondertitel {i + 1}</Label><textarea className="inp min-h-[64px] text-[13.5px]" value={l.caption} onChange={e => setScript(script.map((x, j) => j === i ? { ...x, caption: e.target.value } : x))} aria-label={`ondertitel ${i + 1}`} /></label></div>)}</div></div>
     <Field label="Data (JSON)"><textarea className="inp min-h-[240px] font-[family-name:var(--font-app-mono)] text-[12px]" value={data} onChange={e => setData(e.target.value)} spellCheck={false} /></Field>
     <Err error={err} /><div className="flex justify-end gap-2"><Btn type="button" v="light" onClick={onClose}>Annuleer</Btn><Btn type="submit" busy={busy}>Opslaan en renderen</Btn></div></form></Modal>;
 }
