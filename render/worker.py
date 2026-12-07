@@ -35,8 +35,11 @@ KEEP = 7 * 86400     # task state and links live for a week
 WRITABLE = ('jobs/', 'brands/', 'cache/')  # a payload may only write inputs here, never engine or template code
 
 env = lambda *names, default=None: next((os.environ[n] for n in names if os.environ.get(n)), default)
-r = redis.Redis.from_url(env('REDIS_URL', 'REDIS_PRIVATE_URL', 'REDIS_PUBLIC_URL'), decode_responses=True)
-rb = redis.Redis.from_url(env('REDIS_URL', 'REDIS_PRIVATE_URL', 'REDIS_PUBLIC_URL'))  # binary client for result files
+# timeouts longer than the 20 s blocking wait, keep-alive checks, retry on timeouts: the private network may drop idle sockets
+_RCFG = dict(socket_connect_timeout=10, socket_timeout=45, socket_keepalive=True, health_check_interval=25, retry_on_timeout=True)
+REDIS_URL = env('REDIS_URL', 'REDIS_PRIVATE_URL', 'REDIS_PUBLIC_URL')
+r = redis.Redis.from_url(REDIS_URL, decode_responses=True, **_RCFG)
+rb = redis.Redis.from_url(REDIS_URL, **_RCFG)  # binary client for result files
 BUCKET = env('BUCKET', 'AWS_S3_BUCKET_NAME', 'S3_BUCKET')
 FILE = 'eva:render:file:'   # result files go through Redis (1 day) when no bucket is configured; the portal deletes them after download
 s3 = None
@@ -147,8 +150,11 @@ def main():
     log('render worker ready; chrome processes per task =', render.default_workers())
     last_reap = 0
     while True:
-        if time.time() - last_reap > 60: requeue_stale(); last_reap = time.time()
-        tid = r.blmove(Q, PROC, 20, 'RIGHT', 'LEFT')
+        try:
+            if time.time() - last_reap > 60: requeue_stale(); last_reap = time.time()
+            tid = r.blmove(Q, PROC, 20, 'RIGHT', 'LEFT')
+        except (redis.exceptions.ConnectionError, redis.exceptions.TimeoutError) as e:
+            log('redis not reachable, retrying in 3 s:', e); time.sleep(3); continue
         if not tid: continue
         raw = r.get(PAYLOAD + tid)
         if not raw:
