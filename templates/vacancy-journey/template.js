@@ -232,10 +232,15 @@ TEMPLATES['vacancy-journey'] = {
       const w = 560, h = 330, x0 = x - w / 2, y0 = y - h / 2;
       let s = rect(x0, y0 + 14, w, h, 26, C.deep, 'opacity=".1" filter="url(#blur12)"') + rect(x0, y0, w, h, 26, '#fff') + rect(x0, y0, w, 74, 26, C.blue) + rect(x0, y0 + 50, w, 24, 0, C.blue);
       s += ph('calendar-check', x0 + 46, y0 + 38, 34, '#fff', 'bold') + tf(x0 + 78, y0 + 48, 'Agenda vandaag', 28, '#fff', 800, 'start', S);
-      [[d.card1Time || '14:30', d.card1Title || 'Sollicitatiegesprek', .5], [d.card2Time || '16:00', d.card2Title || 'Beoordelingsgesprek', 1.1]].forEach(([tm, ti, t0], i) => {
+      const items = [[d.card1Time || '14:30', d.card1Title || 'Sollicitatiegesprek', .5], [d.card2Time || '16:00', d.card2Title || 'Beoordelingsgesprek', 1.1]];
+      // one title size for both rows (the smallest that fits), so a long title never breaks the hierarchy
+      const tsz = Math.min(28, ...items.map(([, ti]) => (w - 56 - 132 - 64) / Math.max(1, twF(ti, 1, 700, S))));
+      // "done" only for an appointment earlier than the day clock shows in this zone; later ones are still to come (rule 22c)
+      const clockNow = apptOk ? mins(APPT) : null;
+      items.forEach(([tm, ti, t0], i) => {
         const p = spr(u, t0, 2.2, .65); if (p <= 0) return;
-        const yy = y0 + 112 + i * 104;
-        s += g(`translate(${f1((1 - p) * 40)},0)`, rect(x0 + 28, yy, w - 56, 86, 18, i ? '#FFF3C4' : '#DDF0FF') + tf(x0 + 52, yy + 54, tm, 30, C.ink, 800, 'start', S) + tf(x0 + 160, yy + 54, ti, Math.min(28, (w - 56 - 132 - 64) / Math.max(1, twF(ti, 1, 700, S))), C.ink, 700, 'start', S) + badge('check', x0 + w - 70, yy + 43, 18, C.green, '#fff', spr(u, t0 + .5, 2.6, .55), 'bold'), cl(p * 1.5));
+        const yy = y0 + 112 + i * 104, done = clockNow != null && mins(tm) != null && mins(tm) < clockNow;
+        s += g(`translate(${f1((1 - p) * 40)},0)`, rect(x0 + 28, yy, w - 56, 86, 18, i ? '#FFF3C4' : '#DDF0FF') + tf(x0 + 52, yy + 54, tm, 30, C.ink, 800, 'start', S) + tf(x0 + 160, yy + 54, ti, tsz, C.ink, 700, 'start', S) + (done ? badge('check', x0 + w - 70, yy + 43, 18, C.green, '#fff', spr(u, t0 + .5, 2.6, .55), 'bold') : ''), cl(p * 1.5));
       });
       return s;
     }
