@@ -31,11 +31,19 @@ export default function VideoPage() {
   const format = fmt || v.formats[0];
   const canRender = ['python', 'remote'].includes(me.system?.render); // this machine makes the mp4 itself (Python + ffmpeg)
   const owner = !!me.can?.feedback; const openComments = v.comments.filter((c: any) => !c.resolved).length;
+  // open comments first; resolved ones fold away so the work left is what you see
+  const openList = v.comments.filter((c: any) => !c.resolved), doneList = v.comments.filter((c: any) => c.resolved);
+  const commentRow = (c: any) => <li key={c.id} className="flex gap-3"><Avatar name={c.author} size={30} /><div className="min-w-0 flex-1">
+    <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-ink-3"><span className="font-medium text-ink">{c.author}</span>{c.t != null ? <button onClick={() => seek(c.t)} className="rounded-full bg-sky-soft px-2 font-[family-name:var(--font-app-mono)] text-[11.5px] text-sky">{fmtT(c.t)}</button> : null}<span>{fmtDate(c.created_at)}</span>{agency && c.rule_id ? <span className="chip chip-violet">regel</span> : null}</div>
+    <div className={cx('mt-0.5 text-[14px]', c.resolved && 'text-ink-3')}>{c.body}</div>
+    <div className="mt-1 flex gap-3">{me.can?.produce ? <button onClick={() => act(() => api.post(`/api/comments/${c.id}/resolve`), c.resolved ? 'Heropend' : 'Opgelost')} className="text-[12px] text-ink-3 hover:text-ink">{c.resolved ? 'heropen' : 'markeer opgelost'}</button> : null}{owner ? <button onClick={() => setRuleFor(c)} className="inline-flex items-center gap-1 text-[12px] text-ink-3 hover:text-ink"><BookPlus size={12} /> maak regel</button> : null}</div>
+  </div></li>;
   const comment = async (e: FormEvent) => { e.preventDefault(); if (!cbody.trim()) return; await act(() => api.post('/api/comments', { video_id: v.id, t: +t.toFixed(1), beat: curBeat >= 0 ? curBeat : null, body: cbody }), 'Opmerking geplaatst'); setCbody(''); };
   return <>
     <div className="mb-5 flex flex-wrap items-center gap-2 rise"><button onClick={() => nav(-1)} className="b b-light b-sm"><ArrowLeft size={14} /> Terug</button><Status s={v.status} client={!agency} /><span className="text-[13px] text-ink-3">{v.template} · {v.formats.join(' · ')}</span></div>
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4 rise"><div className="min-w-0"><h1 className="text-[30px] leading-[1.05] sm:text-[40px]">{v.title}</h1><p className="mt-2 text-[14px] text-ink-2">{v.duration ? `${Math.round(v.duration)} seconden · ` : ''}{v.credits || 0} credits · bijgewerkt {fmtDate(v.updated_at)}</p></div>
-      {agency && me.can?.produce ? <div className="flex flex-wrap gap-2">{owner ? <Btn onClick={() => setRevise(true)} disabled={!v.job || busyStatus}><Sparkles size={15} /> Feedback per scène{openComments ? ` (${openComments})` : ''}</Btn> : null}<Btn v="light" onClick={() => setEdit(true)} disabled={!v.job}><Wand2 size={15} /> Script en data</Btn><Btn v="light" busy={busy} disabled={busyStatus} onClick={() => act(() => api.post(`/api/videos/${v.id}/retry`, { from: 'render' }), 'Opnieuw in productie')}><RotateCcw size={15} /> Opnieuw renderen</Btn></div> : null}
+      {agency && me.can?.produce ? <div className="flex flex-wrap gap-2">{owner ? <Btn onClick={() => setRevise(true)} disabled={!v.job || busyStatus}><Sparkles size={15} /> Feedback per scène{openComments ? ` (${openComments})` : ''}</Btn> : null}<Btn v="light" onClick={() => setEdit(true)} disabled={!v.job}><Wand2 size={15} /> Script en data</Btn><Btn v="light" busy={busy} disabled={busyStatus} onClick={() => act(() => api.post(`/api/videos/${v.id}/retry`, { from: 'render' }), 'Opnieuw in productie')}><RotateCcw size={15} /> Opnieuw renderen</Btn>{v.stills.length ? <Btn v="light" disabled={busyStatus} onClick={() => act(() => api.post(`/api/videos/${v.id}/retry`, { from: 'qa' }), 'Kwaliteitscheck loopt opnieuw')} title="Alleen de automatische checks opnieuw, zonder te renderen"><CheckCircle2 size={15} /> Opnieuw controleren</Btn> : null}
+        {busyStatus ? <p className="basis-full text-right text-[12.5px] text-ink-3">De video wordt gemaakt ({Math.round((v.progress || 0) * 100)}%). Aanpassen kan zodra hij klaar is.</p> : null}</div> : null}
     </div>
 
     <div className="grid gap-3 lg:grid-cols-3">
@@ -75,14 +83,14 @@ export default function VideoPage() {
 
         <Panel className="rise-3"><div className="flex items-center justify-between"><h3 className="text-[18px]">Kwaliteitscheck</h3><Label>automatisch</Label></div>
           {qa.score != null ? <><div className="flex items-center gap-4"><Ring value={qa.score / 100} size={124} label={qa.score} color={qa.score >= 80 ? '#15936A' : qa.score >= 50 ? '#B87708' : '#CF4F3A'} /><div className="text-[14px] text-ink-2">{qa.summary}{qa.truthCheck ? <div className="mt-2 flex items-center gap-1.5 text-[13px]"><CheckCircle2 size={14} className={qa.truthCheck.ok ? 'text-good' : 'text-amber'} />{qa.truthCheck.ok ? 'Alle feiten uit de bron' : `${qa.truthCheck.issues.length} feit(en) nakijken`}</div> : null}</div></div>
-            <ul className="mt-2 space-y-1">{issues.map((i, k) => <li key={k} onClick={() => i.t != null && seek(i.t)} className={cx('flex gap-2.5 rounded-2xl p-2.5 text-[13px]', i.t != null && 'cursor-pointer hover:bg-white/60')}>{i.level === 'error' ? <AlertTriangle size={15} className="mt-0.5 shrink-0 text-rose" /> : i.level === 'warn' ? <AlertTriangle size={15} className="mt-0.5 shrink-0 text-amber" /> : <Info size={15} className="mt-0.5 shrink-0 text-ink-3" />}<span className="text-ink-2">{i.msg}</span></li>)}</ul>
+            <IssueList issues={issues} seek={seek} />
             {qa.truth?.length ? <details className="mt-2 rounded-2xl bg-white/60 p-3 text-[13px]"><summary className="cursor-pointer font-medium">Feitentabel · {qa.truth.length}</summary><ul className="mt-2 space-y-1.5 text-ink-2">{qa.truth.map((x: any, i: number) => <li key={i}><span className="font-medium text-ink">{x.claim}</span> ← {x.source}</li>)}</ul></details> : null}</>
             : <p className="mt-2 text-[13.5px] text-ink-3">Nog niet gecontroleerd.</p>}
         </Panel>
 
-        <Panel className="rise-3"><h3 className="mb-4 text-[18px]">Opmerkingen <span className="text-ink-3">{v.comments.length || ''}</span></h3>
-          <ul className="mb-4 space-y-4">{v.comments.length ? v.comments.map((c: any) => <li key={c.id} className="flex gap-3"><Avatar name={c.author} size={30} /><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2 text-[12.5px] text-ink-3"><span className="font-medium text-ink">{c.author}</span>{c.t != null ? <button onClick={() => seek(c.t)} className="rounded-full bg-sky-soft px-2 font-[family-name:var(--font-app-mono)] text-[11.5px] text-sky">{fmtT(c.t)}</button> : null}<span>{fmtDate(c.created_at)}</span>{c.resolved ? <span className="chip chip-good">opgelost</span> : null}{agency && c.rule_id ? <span className="chip chip-violet">regel</span> : null}</div><div className={cx('mt-0.5 text-[14px]', c.resolved && 'text-ink-3 line-through')}>{c.body}</div><div className="mt-1 flex gap-3">{me.can?.produce ? <button onClick={() => act(() => api.post(`/api/comments/${c.id}/resolve`), c.resolved ? 'Heropend' : 'Opgelost')} className="text-[12px] text-ink-3 hover:text-ink">{c.resolved ? 'heropen' : 'markeer opgelost'}</button> : null}{owner ? <button onClick={() => setRuleFor(c)} className="inline-flex items-center gap-1 text-[12px] text-ink-3 hover:text-ink"><BookPlus size={12} /> maak regel</button> : null}</div></div></li>)
-            : <li className="text-[13.5px] text-ink-3">Zet de speler op een moment en schrijf wat je ziet.</li>}</ul>
+        <Panel className="rise-3"><h3 className="mb-4 text-[18px]">Opmerkingen <span className="text-ink-3">{openComments ? `${openComments} open` : ''}</span></h3>
+          <ul className="mb-4 space-y-4">{openList.length ? openList.map(commentRow) : <li className="text-[13.5px] text-ink-3">{v.comments.length ? 'Alles is verwerkt.' : 'Zet de speler op een moment en schrijf wat je ziet.'}</li>}</ul>
+          {doneList.length ? <details className="mb-4 rounded-2xl bg-white/50 px-3 py-2"><summary className="cursor-pointer text-[13px] text-ink-2">{doneList.length} opgeloste opmerking{doneList.length > 1 ? 'en' : ''}</summary><ul className="mt-3 space-y-4 pb-1">{doneList.map(commentRow)}</ul></details> : null}
           <form onSubmit={comment} className="space-y-2"><textarea className="inp min-h-[80px]" value={cbody} onChange={e => setCbody(e.target.value)} placeholder={`Opmerking op ${fmtT(t)}${curBeat >= 0 ? ` · beat ${curBeat + 1}` : ''}`} /><div className="flex justify-end"><Btn sm type="submit" busy={busy} disabled={!cbody.trim()}>Plaats op {fmtT(t)}</Btn></div></form>
         </Panel>
 
@@ -101,6 +109,23 @@ export default function VideoPage() {
     {v.job ? <JobEditor open={edit} onClose={() => setEdit(false)} v={v} onSaved={() => { setEdit(false); reload(); toast('Opgeslagen; opnieuw in productie'); }} /> : null}
     {el}
   </>;
+}
+
+// QA findings grouped: what blocks delivery first, then what to look at, small notes folded away. Each jumps to its moment.
+function IssueList({ issues, seek }: { issues: any[]; seek: (t: number) => void }) {
+  const row = (i: any, k: number) => <li key={k}>
+    <button type="button" disabled={i.t == null} onClick={() => i.t != null && seek(i.t)} className={cx('flex w-full gap-2.5 rounded-2xl p-2.5 text-left text-[13px]', i.t != null && 'hover:bg-white/70')}>
+      {i.level === 'error' ? <AlertTriangle size={15} className="mt-0.5 shrink-0 text-rose" /> : i.level === 'warn' ? <AlertTriangle size={15} className="mt-0.5 shrink-0 text-amber" /> : <Info size={15} className="mt-0.5 shrink-0 text-ink-3" />}
+      <span className="min-w-0 flex-1 text-ink-2">{i.msg}</span>
+      {i.t != null ? <span className="shrink-0 self-start rounded-full bg-sky-soft px-2 font-[family-name:var(--font-app-mono)] text-[11px] leading-5 text-sky">{fmtT(i.t)}</span> : null}
+    </button></li>;
+  const errs = issues.filter(i => i.level === 'error'), warns = issues.filter(i => i.level === 'warn'), infos = issues.filter(i => i.level !== 'error' && i.level !== 'warn');
+  if (!issues.length) return null;
+  return <div className="mt-3 space-y-3">
+    {errs.length ? <div><div className="mb-0.5 px-2.5 text-[12px] font-medium text-rose">Blokkerend · {errs.length}</div><ul>{errs.map(row)}</ul></div> : null}
+    {warns.length ? <div><div className="mb-0.5 px-2.5 text-[12px] font-medium text-amber">Nakijken · {warns.length}</div><ul>{warns.map(row)}</ul></div> : null}
+    {infos.length ? <details className="rounded-2xl bg-white/50 px-2.5 py-2"><summary className="cursor-pointer text-[12.5px] text-ink-3">{infos.length} kleine opmerking{infos.length > 1 ? 'en' : ''}</summary><ul className="mt-1">{infos.map(row)}</ul></details> : null}
+  </div>;
 }
 
 function JobEditor({ open, onClose, v, onSaved }: { open: boolean; onClose: () => void; v: any; onSaved: () => void }) {

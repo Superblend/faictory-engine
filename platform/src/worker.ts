@@ -8,7 +8,7 @@ import { env, OUT, DATA_DIR, BRANDS, tools } from './config.ts';
 import * as engine from './engine.ts';
 import * as director from './director.ts';
 import * as remote from './remote.ts';
-import { checkJob } from './qa.ts';
+import { checkJob, scoreOf } from './qa.ts';
 
 const WORKING = new Set<string>();
 let timer: NodeJS.Timeout | null = null;
@@ -127,6 +127,7 @@ export async function stepVideo(id: string) {
     // the vision check numbers only the storyboard stills: look the timestamp up in that same list (not in all stills)
     const board = stills.filter(s => s.storyboard);
     try { const vq = await director.visionQA(board.map(s => s.file)); for (const i of vq.issues) { const st = board[i.still]; qa.issues.push({ level: i.severity, rule: i.rule, msg: `Scène ${st ? st.beat + 1 : i.still + 1}: ${i.problem}`, t: st?.t }); } } catch (e: any) { qa.issues.push({ level: 'info', rule: 'vision', msg: 'Vision-check overgeslagen: ' + e.message }); }
+    Object.assign(qa, scoreOf(qa.issues));  // vision findings count in the score and summary too
     const prev = P<any>(v.qa_json, {});
     const credits = Math.max(1, Math.ceil((v.duration || 30) / 60)) * 2 + Math.max(0, (job.formats || ['16:9']).length - 1);
     const blocking = qa.issues.some(i => i.level === 'error');

@@ -50,8 +50,13 @@ export function checkJob(job: any, probe: Probe | null, brand: any): QA {
     if (def.max && typeof v === 'string' && v.length > def.max) issues.push({ level: 'warn', rule: 'template', msg: `Veld ${k} is ${v.length} tekens (max ${def.max}): kan buiten zijn kaart vallen.` });
     if (def.len && Array.isArray(v) && v.length !== def.len) issues.push({ level: 'warn', rule: 'template', msg: `Veld ${k} heeft ${v.length} items, de template toont er ${def.len}.` });
   }
+  return { ...scoreOf(issues), issues, checked_at: new Date().toISOString() };
+}
+/** Score + summary from all issues (job checks and the vision check on the stills): recomputed after every merge, so the
+ *  ring never says "all green" next to blocking findings. */
+export function scoreOf(issues: Issue[]) {
   const errs = issues.filter(i => i.level === 'error').length, warns = issues.filter(i => i.level === 'warn').length;
   const score = Math.max(0, 100 - errs * 25 - warns * 8);
   const summary = errs ? `${errs} blokkerend, ${warns} aandachtspunt(en)` : warns ? `${warns} aandachtspunt(en), niets blokkerends` : 'Alle automatische checks groen';
-  return { score, issues, checked_at: new Date().toISOString(), summary };
+  return { score, summary };
 }

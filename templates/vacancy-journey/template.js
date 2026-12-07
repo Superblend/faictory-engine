@@ -302,8 +302,9 @@ TEMPLATES['vacancy-journey'] = {
       return cam([[0, 1.0, 960, 540], [5.2, 1.08, 960, 560]], u, s);
     }
     // ===================== G: desk flat-lay — the offer =====================
-    // flat-lay layout: payslip (520,420), calendar (1470,410) and badge (760,780) kept out of frame while the payslip holds, parcel (1380,900)
-    const OFF = [[0, 1.0, 960, 560], [.6, 1.35, 520, 430], [2.9, 1.35, 540, 440], [3.4, 1.4, 1470, 420], [4.8, 1.4, 1480, 430], [5.2, 1.4, 1420, 760], [6.6, 1.4, 1430, 770], [7.0, 1.35, 760, 950], [8.6, 1.3, 770, 950], [9.0, 1.0, 960, 680]];
+    // flat-lay layout, spaced so every camera stop shows its item whole and its neighbours not at all (rule 22d):
+    // payslip (520,420), calendar (1470,290), parcel (1640,900), badge (760,920, lanyard included)
+    const OFF = [[0, 1.0, 960, 560], [.6, 1.35, 520, 430], [2.9, 1.35, 540, 440], [3.4, 1.4, 1470, 284], [4.8, 1.4, 1480, 290], [5.2, 1.4, 1680, 862], [6.6, 1.4, 1690, 868], [7.0, 1.35, 700, 1090], [8.6, 1.3, 710, 1090], [9.0, 1.0, 960, 750]];
     function shotG(t) {
       const u = t - B[6];
       let s = rect(-900, -900, W + 1800, H + 1800, 0, '#EEF4FA');
@@ -319,14 +320,14 @@ TEMPLATES['vacancy-journey'] = {
         rect(-208, 70, 300, 12, 6, C.line) + rect(-208, 100, 220, 12, 6, C.line));
       // desk calendar
       const cd = Math.round(lerp(1, +(bens[1] && bens[1].big) || 29, E.out(cl((u - 3.4) / 1.0))));
-      s += g('translate(1470,410) rotate(4)', rect(-170, -170, 340, 360, 22, '#000', 'opacity=".08" filter="url(#blur12)"') + rect(-170, -180, 340, 360, 22, '#fff') + rect(-170, -180, 340, 90, 22, C.orange) + rect(-170, -110, 340, 20, 0, C.orange) +
+      s += g('translate(1470,290) rotate(4)', rect(-170, -170, 340, 360, 22, '#000', 'opacity=".08" filter="url(#blur12)"') + rect(-170, -180, 340, 360, 22, '#fff') + rect(-170, -180, 340, 90, 22, C.orange) + rect(-170, -110, 340, 20, 0, C.orange) +
         tf(0, -118, 'vakantie', 30, '#fff', 800, 'middle', S) + tf(0, 70, String(cd), 150, C.ink, 800, 'middle', S) + tf(0, 140, 'dagen', 30, C.muted, 700, 'middle', S));
       // hero parcel with a price tag
       const tg = spr(u, 5.3, 1.6, .35), sw = Math.sin((u - 5.3) * 5) * 10 * Math.exp(-(u - 5.3) * .9);
-      const tag = tg > 0 && disc != null ? g(`translate(1450,680) rotate(${f1(-12 + (u > 5.3 ? sw : 0))})`, `<path d="M0,0 L60,${f1(60 * tg)}" stroke="${C.deep}" stroke-width="4"/>` + g(`translate(60,${f1(60 * tg)}) scale(${f4(tg)})`, `<path d="M0,0 L170,0 L210,50 L170,100 L0,100Z" fill="#fff" stroke="${C.orange}" stroke-width="5"/>` + circ(188, 50, 9, C.orange) + tf(20, 46, 'tot €' + countTo(0, disc || 0, cl((u - 5.4) / .8)), 32, C.orange, 800, 'start', S) + tf(20, 82, 'korting', 24, C.ink, 700, 'start', S))) : '';
-      s += parcel(1380, 900, 300, 220, {}) + tag;
+      const tag = tg > 0 && disc != null ? g(`translate(1710,680) rotate(${f1(-12 + (u > 5.3 ? sw : 0))})`, `<path d="M0,0 L60,${f1(60 * tg)}" stroke="${C.deep}" stroke-width="4"/>` + g(`translate(60,${f1(60 * tg)}) scale(${f4(tg)})`, `<path d="M0,0 L170,0 L210,50 L170,100 L0,100Z" fill="#fff" stroke="${C.orange}" stroke-width="5"/>` + circ(188, 50, 9, C.orange) + tf(20, 46, 'tot €' + countTo(0, disc || 0, cl((u - 5.4) / .8)), 32, C.orange, 800, 'start', S) + tf(20, 82, 'korting', 24, C.ink, 700, 'start', S))) : '';
+      s += parcel(1640, 900, 300, 220, {}) + tag;
       // badge (promotion)
-      s += idCard(760, 780, -4, { noLanyard: true, title2: spr(u, 7.4, 2.0, .7) }) + (u > 7.6 ? g(`translate(970,980) scale(${f4(spr(u, 7.6, 2.4, .6))})`, badge('trend-up', 0, 0, 40, C.orange, '#fff', 1, 'bold')) : '');
+      s += idCard(760, 920, -4, { noLanyard: true, title2: spr(u, 7.4, 2.0, .7) }) + (u > 7.6 ? g(`translate(970,1120) scale(${f4(spr(u, 7.6, 2.4, .6))})`, badge('trend-up', 0, 0, 40, C.orange, '#fff', 1, 'bold')) : '');
       return cam(OFF, u, s);
     }
     // ===================== H: the parcel opens into the apply button =====================
