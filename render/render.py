@@ -157,7 +157,12 @@ async def stills(spec, ts, outdir, ext='jpg'):
         b, pg, info = await open_page(p, spec)
         for t in ts:
             await pg.evaluate(f'render({t})')
-            if ext == 'png': await pg.screenshot(path=f'{outdir}/still_{t:05.1f}.png', type='png')
+            if ext == 'png':  # PNG screenshots on the worker's Chromium come out with reduced colour depth (RGB565):
+                # take the same JPEG path as the film frames and convert, so stills match the mp4's colours
+                tmp = f'{outdir}/still_{t:05.1f}.tmp.jpg'
+                await pg.screenshot(path=tmp, type='jpeg', quality=95)
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, f'{outdir}/still_{t:05.1f}.png'], check=True)
+                os.remove(tmp)
             else: await pg.screenshot(path=f'{outdir}/still_{t:05.1f}.jpg', type='jpeg', quality=88)
         await b.close()
 
